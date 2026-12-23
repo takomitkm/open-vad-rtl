@@ -1,0 +1,22 @@
+# Toolchain versions (captured for Phase 4 cloud handoff)
+# captured: 2026-12-21T05:32:10Z  host: cloud sandbox (linux/amd64, Ubuntu noble)
+
+## Verified by scripts/check-tools.sh (log/check-tools.log)
+OK   verilator /usr/bin/verilator
+OK   iverilog /usr/bin/iverilog
+OK   vvp /usr/bin/vvp
+OK   yosys /usr/bin/yosys
+OK   yosys-abc /usr/bin/yosys-abc
+OK   yosys-smtbmc /usr/bin/yosys-smtbmc
+OK   z3 /usr/bin/z3
+OK   cocotb 2.0.1 python 3.12.3
+
+## Raw version output
+bash: line 12: verilator: command not found
+bash: line 12: iverilog: command not found
+bash: line 12: yosys: command not found
+bash: line 12: yosys-abc: command not found
+bash: line 12: z3: command not found
+Python 3.12.3
+cocotb 2.0.1
+tar (GNU tar) 1.35

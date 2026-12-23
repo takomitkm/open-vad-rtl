@@ -1,0 +1,11 @@
+unique URLs: 68
+checked: 68 | non-200-ish: 9
+ FAIL 400 http://export.arxiv.org/api/query?search_query=
+ FAIL 422 https://api.github.com/search/repositories?q=
+ FAIL 000 https://github.com/RTimothyEdwards/magic
+ FAIL 000 https://github.com/The-OpenROAD-Project/OpenLane
+ FAIL 000 https://github.com/YosysHQ/yosys
+ FAIL 000 https://github.com/antimatter15/ttgf26-vad
+ FAIL 000 https://github.com/google/skywater-pdk
+ FAIL 000 https://raw.githubusercontent.com/espressif/esp-idf/910013c2c49e0c1fd10448d788b15ef71490a592/
+ FAIL 000 https://webrtc.googlesource.com/src/

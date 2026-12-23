@@ -1,0 +1,96 @@
+# ---------------------------------------------------------------------------
+# Open VAD RTL — ignore rules for HDL / EDA projects
+# ---------------------------------------------------------------------------
+
+# --- Simulation and build artifacts ---
+*.o
+*.a
+*.so
+*.d
+*.dpi
+*.vpi
+*.vvp
+*.vcd
+*.fst
+*.ghw
+*.wlf
+*.shm
+*.trn
+*.saif
+*.log
+*.jou
+*.pbw
+*.rpt
+build/
+obj_dir/
+sim_build/
+sim/
+results.xml
+coverage.dat
+
+# --- Synthesis and implementation outputs ---
+*.blif
+*.edif
+*.asc
+*.bit
+*.bin
+*.netlist.v
+*.mapped.v
+*.sdf
+*.spef
+*.def
+*.gds
+*.gdsii
+*.mag
+*.magic
+*.ext
+synth/
+pnr/
+flow/
+openlane/
+orfs/
+reports/
+
+# --- PDK and toolchain installations (never commit) ---
+pdk/
+pdks/
+sky130*/
+gf180*/
+oss-cad-suite/
+tools/
+.venv/
+venv/
+requirements-freeze.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# --- Session workspace scaffolding (platform-owned, not project content) ---
+outputs/
+uploads/
+.skills/
+skills/
+.session-meta/
+
+# --- Phase 5 evaluation: audio payloads stay out of Git; scripts/manifests/results stay in ---
+analysis/datasets/prepared/
+analysis/benchmark/results/*.vvp
+
+# --- Phase 10A/10B: track ASIC wrappers/configs, ignore generated LibreLane run dirs ---
+!asic/
+!asic/sky130/
+!asic/sky130/*/
+!asic/sky130/*/*.sv
+!asic/sky130/*/*.yaml
+asic/sky130/*/runs/

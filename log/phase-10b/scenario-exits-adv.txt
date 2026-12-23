@@ -1,0 +1,11 @@
+=== advanced period=20 ===
+advanced-20ns exit=2
+=== advanced period=50 ===
+advanced-50ns exit=0
+=== advanced period=100 ===
+advanced-100ns exit=0
+=== advanced period=500 ===
+advanced-500ns exit=0
+=== advanced period=488 ===
+advanced-488ns exit=0
+ADVANCED_DONE

@@ -1,0 +1,5 @@
+# Phase 5 evaluation pipeline dependencies (installed into tools/venv on top of docs/python-dependencies.txt)
+numpy==2.2.6
+soundfile==0.13.1
+webrtcvad-wheels==2.0.14
+matplotlib==3.10.3

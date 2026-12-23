@@ -1,0 +1,27 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  fonts-font-awesome libjs-sphinxdoc libjs-underscore python3-click
+  python3-colorama sphinx-rtd-theme-common yosys-abc
+Suggested packages:
+  gtkwave
+Recommended packages:
+  javascript-common libsystemc-dev xdot
+The following NEW packages will be installed:
+  fonts-font-awesome iverilog libjs-sphinxdoc libjs-underscore python3-click
+  python3-colorama sphinx-rtd-theme-common verilator yosys yosys-abc z3
+0 upgraded, 11 newly installed, 0 to remove and 29 not upgraded.
+Need to get 25.9 MB of archives.
+After this operation, 83.8 MB of additional disk space will be used.
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/f/fonts-font-awesome/fonts-font-awesome_5.0.10%2breally4.7.0%7edfsg-4.1_all.deb' fonts-font-awesome_5.0.10+really4.7.0~dfsg-4.1_all.deb 515616 MD5Sum:57605edafdca438506d2443b20896849
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/i/iverilog/iverilog_12.0-2build2_amd64.deb' iverilog_12.0-2build2_amd64.deb 2125764 MD5Sum:74fa17dfe0d157a6568e2213cce2da5c
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/u/underscore/libjs-underscore_1.13.4%7edfsg%2b%7e1.11.4-3_all.deb' libjs-underscore_1.13.4~dfsg+~1.11.4-3_all.deb 117876 MD5Sum:fef398fcc563c32ee9cc981fae2e87ca
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/s/sphinx/libjs-sphinxdoc_7.2.6-6_all.deb' libjs-sphinxdoc_7.2.6-6_all.deb 149488 MD5Sum:d7127d4eeb43edad3ba60d3468a821e0
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/p/python-colorama/python3-colorama_0.4.6-4_all.deb' python3-colorama_0.4.6-4_all.deb 32082 MD5Sum:6286caaa0dbb4e5f077b712832943dd1
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/p/python-click/python3-click_8.1.6-2_all.deb' python3-click_8.1.6-2_all.deb 79018 MD5Sum:60ed762b1197dcf701412c8ccbe7d954
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/s/sphinx-rtd-theme/sphinx-rtd-theme-common_2.0.0%2bdfsg-1_all.deb' sphinx-rtd-theme-common_2.0.0+dfsg-1_all.deb 1012210 MD5Sum:3b434dff0109fa12d847a6613c768b0c
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/v/verilator/verilator_5.020-1_amd64.deb' verilator_5.020-1_amd64.deb 6940528 MD5Sum:4f36686378552220c7d9f6e962af8ca6
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/y/yosys/yosys-abc_0.33-5build2_amd64.deb' yosys-abc_0.33-5build2_amd64.deb 5829332 MD5Sum:357a5eb8de46a99fad8eb3e17f5159dd
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/y/yosys/yosys_0.33-5build2_amd64.deb' yosys_0.33-5build2_amd64.deb 3222052 MD5Sum:60ffa3000390918bda9cbc4e237902b4
+'http://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/z/z3/z3_4.8.12-3.1build1_amd64.deb' z3_4.8.12-3.1build1_amd64.deb 5910556 MD5Sum:a62bb4f044cd3d7aad78ac854017f186

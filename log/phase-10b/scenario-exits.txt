@@ -1,0 +1,16 @@
+baseline-20ns exit=2
+baseline-50ns exit=2
+baseline-100ns exit=2
+baseline-500ns exit=2
+baseline-488ns exit=2
+=== baseline period=20 ===
+baseline-20ns exit=0
+=== baseline period=50 ===
+baseline-50ns exit=0
+=== baseline period=100 ===
+baseline-100ns exit=0
+=== baseline period=500 ===
+baseline-500ns exit=0
+=== baseline period=488 ===
+baseline-488ns exit=0
+=== advanced period=20 ===

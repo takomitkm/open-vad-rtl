@@ -1,0 +1,7 @@
+# Phase 10B baseline timing-scenario config (CLOCK_PERIOD overridden per run via CLI).
+DESIGN_NAME: pcm_vad_top
+VERILOG_FILES:
+  - dir::pcm_vad_top.sv
+  - dir::../../../rtl/pcm_vad.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100

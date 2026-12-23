@@ -1,0 +1,14 @@
+== 1/4 Verilator lint (pdm_frontend)
+   lint_exit=0 warnings/errors=0
+== 2/4 Icarus compile
+   compile_exit=0
+== 3/4 Yosys synthesis
+   synth_exit=0
+   Number of memories:               0
+   Number of cells:               1344
+   Number of memories:               0
+   Number of cells:               1344
+   yosys_warnings=6
+== 4/4 cocotb differential (RTL vs model/pdm_cic_model.py)
+   cocotb_exit=0  pdm cocotb failures=0
+run-pdm-tests exit=0

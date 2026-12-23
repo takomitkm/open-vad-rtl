@@ -1,0 +1,6 @@
+{
+  "onset_thresh": 500000,
+  "offset_thresh": 125000,
+  "tuned_on": "dev split only",
+  "dev_f1_mean": 0.6734
+}

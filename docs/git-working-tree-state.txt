@@ -1,0 +1,148 @@
+# Git working-tree state (Phase 4 handoff snapshot)
+captured: 2026-12-21T05:32:12Z
+
+## Branch
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+
+## HEAD / commits
+no commits: 'git log' reports 'your current branch cloud/eda-bootstrap does not have any commits yet'
+
+## Refs
+(empty: no refs exist)
+
+## Remotes
+origin	https://github.com/takomitkm/open-vad-rtl.git (fetch)
+origin	https://github.com/takomitkm/open-vad-rtl.git (push)
+
+## Tracked files
+count=0 (0 - nothing is committed)
+
+## Untracked files (porcelain=v1 --untracked-files=all)
+?? .gitignore
+?? .scratch/codeact-capture/242933d6b213427599f1ec63a9ee4185/complete.json
+?? .scratch/codeact-capture/242933d6b213427599f1ec63a9ee4185/result_repr
+?? .scratch/codeact-capture/242933d6b213427599f1ec63a9ee4185/stderr
+?? .scratch/codeact-capture/242933d6b213427599f1ec63a9ee4185/stdout
+?? .scratch/codeact-capture/242933d6b213427599f1ec63a9ee4185/traceback
+?? .scratch/codeact-capture/7ac1df7a39df46bcbda14af69d7e245b/complete.json
+?? .scratch/codeact-capture/7ac1df7a39df46bcbda14af69d7e245b/result_repr
+?? .scratch/codeact-capture/7ac1df7a39df46bcbda14af69d7e245b/stderr
+?? .scratch/codeact-capture/7ac1df7a39df46bcbda14af69d7e245b/stdout
+?? .scratch/codeact-capture/7ac1df7a39df46bcbda14af69d7e245b/traceback
+?? .scratch/codeact-capture/84636cc6daa04ef793a4891b0258f126/complete.json
+?? .scratch/codeact-capture/84636cc6daa04ef793a4891b0258f126/result_repr
+?? .scratch/codeact-capture/84636cc6daa04ef793a4891b0258f126/stderr
+?? .scratch/codeact-capture/84636cc6daa04ef793a4891b0258f126/stdout
+?? .scratch/codeact-capture/84636cc6daa04ef793a4891b0258f126/traceback
+?? .scratch/codeact-capture/9ab0c8d4046d417ca1bac5f3de041016/complete.json
+?? .scratch/codeact-capture/9ab0c8d4046d417ca1bac5f3de041016/result_repr
+?? .scratch/codeact-capture/9ab0c8d4046d417ca1bac5f3de041016/stderr
+?? .scratch/codeact-capture/9ab0c8d4046d417ca1bac5f3de041016/stdout
+?? .scratch/codeact-capture/9ab0c8d4046d417ca1bac5f3de041016/traceback
+?? .scratch/codeact-capture/d8f3b099275646d09c4c5c3cad0acb3d/complete.json
+?? .scratch/codeact-capture/d8f3b099275646d09c4c5c3cad0acb3d/result_repr
+?? .scratch/codeact-capture/d8f3b099275646d09c4c5c3cad0acb3d/stderr
+?? .scratch/codeact-capture/d8f3b099275646d09c4c5c3cad0acb3d/stdout
+?? .scratch/codeact-capture/d8f3b099275646d09c4c5c3cad0acb3d/traceback
+?? .scratch/codeact-capture/de0e4086e0304a608911f984593f2e82/complete.json
+?? .scratch/codeact-capture/de0e4086e0304a608911f984593f2e82/result_repr
+?? .scratch/codeact-capture/de0e4086e0304a608911f984593f2e82/stderr
+?? .scratch/codeact-capture/de0e4086e0304a608911f984593f2e82/stdout
+?? .scratch/codeact-capture/de0e4086e0304a608911f984593f2e82/traceback
+?? .scratch/tool-results/64904e497772f620cddf0409b667d8d092fd3e5c9855f44c24a39b7179e0472b.txt
+?? .scratch/tool-results/b4ae2414c640f3d1f110b382aa37a9237e6c9d489b610a115b196aad538e2fbc.txt
+?? .scratch/tool-results/bb636f82778df037c926155355aa4dae7f7ee32679e4b1d7ed13d2d8c0ffd441.txt
+?? .scratch/tool-results/d3746edb8744b2277b28ee20293bacbcbe62869941c8844604532319bb35b0c3.txt
+?? .scratch/tool-results/f922c41d512f20b2a964c7b9fd6651a5ca52b6254b3bfeda77cd7a2c9a6f667c.txt
+?? .scratch/webfetch_122f7494_b9d608665026f8712c4f7740.txt
+?? .scratch/webfetch_4df745e6_04bd4250a236bf223a093218.txt
+?? .scratch/webfetch_53f0a1ba_1ab9052a5ea273789a0b534b.txt
+?? .scratch/webfetch_5f3296d5_e4da1b7a963cf5386c901304.txt
+?? .scratch/webfetch_76212bc1_4c387bc39a7ae9f40ddb54a4.txt
+?? .scratch/webfetch_f83c14aa_a29a096bfdbc8901c1e4863d.txt
+?? README.md
+?? docs/architecture-options.md
+?? docs/architecture.md
+?? docs/asic-toolchain-audit.md
+?? docs/baseline-algorithm.md
+?? docs/cloud-environment.md
+?? docs/esp32p4-audit.md
+?? docs/fixed-point.md
+?? docs/git-working-tree-state.txt
+?? docs/interfaces.md
+?? docs/license-and-provenance.md
+?? docs/license-decision.md
+?? docs/phase-3.1-adversarial-review.md
+?? docs/project-status.md
+?? docs/python-dependencies.txt
+?? docs/reference-audit.md
+?? docs/tinytapeout-audit.md
+?? docs/toolchain-validation.md
+?? docs/toolchain-versions-handoff.txt
+?? docs/toolchain.md
+?? docs/verification.md
+?? docs/webrtcvad-audit.md
+?? formal/vad_formal.sv
+?? formal/vad_formal_arith.sv
+?? formal/vad_formal_arith64.sv
+?? formal/vad_formal_bad.sv
+?? log/apt-uris.txt
+?? log/git-status-review.txt
+?? log/handoff-git-status.txt
+?? log/linkcheck.txt
+?? log/run-formal-2.out
+?? log/run-formal-3.out
+?? log/run-formal-4.out
+?? log/run-formal-5.out
+?? log/run-formal-6.out
+?? log/run-formal-7.out
+?? log/run-formal.out
+?? log/run-tests-2.out
+?? log/run-tests-3.out
+?? log/run-tests-4.out
+?? log/run-tests.out
+?? log/sby-dl.err
+?? log/sby-extract.err
+?? log/suite-sha256.txt
+?? log/versions.txt
+?? model/pcm_vad_model.py
+?? rtl/pcm_vad.sv
+?? runs/formal/vad_formal.smt2
+?? runs/formal/vad_formal_arith.smt2
+?? runs/formal/vad_formal_arith64.smt2
+?? runs/formal/vad_formal_bad.smt2
+?? runs/smoke-2a/counter.sv
+?? runs/smoke-2a/design.smt2
+?? runs/smoke-2a/design_bad.smt2
+?? runs/smoke-2a/formal_counter.sv
+?? runs/smoke-2a/formal_counter_bad.sv
+?? runs/smoke-2a/run_cocotb.py
+?? runs/smoke-2a/tb.sv
+?? runs/smoke-2a/test_counter.py
+?? scripts/bootstrap-apt.sh
+?? scripts/bootstrap.sh
+?? scripts/check-tools.sh
+?? scripts/run-formal.sh
+?? scripts/run-tests.sh
+?? scripts/timed_run.py
+?? scripts/versions.sh
+?? tb/pcm_vad_edge_tb.sv
+?? tb/pcm_vad_tb.sv
+?? tests/run_cocotb.py
+?? tests/test_alt_params.py
+?? tests/test_boundaries_one.py
+?? tests/test_boundaries_wide.py
+?? tests/test_energy.py
+?? tests/test_frame.py
+?? tests/test_fsm.py
+?? tests/test_random.py
+?? tests/vad_utils.py
+
+## Totals
+untracked_entries=119
+## Config
+user.name: (unset)
+user.email: (unset)

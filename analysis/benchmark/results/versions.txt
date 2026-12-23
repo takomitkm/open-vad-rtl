@@ -1,0 +1,6 @@
+numpy 2.2.6
+soundfile 0.13.1
+webrtcvad-wheels 2.0.14 (py-webrtcvad; MIT license per github.com/wiseman/py-webrtcvad; wraps the WebRTC VAD C module from the BSD-3-clause licensed chromium WebRTC project)
+LibriSpeech dev-clean md5 42e2234ba48799c1f50f24a7926300a1 (CC BY 4.0)
+MUSAN tar.gz expected size 11086114085 (CC BY 4.0)
+matplotlib==3.10.3

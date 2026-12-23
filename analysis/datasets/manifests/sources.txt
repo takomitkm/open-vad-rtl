@@ -1,0 +1,2 @@
+LibriSpeech dev-clean: https://www.openslr.org/12/ ; dev-clean.tar.gz md5=42e2234ba48799c1f50f24a7926300a1 size=337926286 ; license CC BY 4.0
+MUSAN: https://www.openslr.org/17/ ; musan.tar.gz expected size=11086114085 ; license CC BY 4.0 ; music subset (660 files) extracted from the official archive while the full download was in progress

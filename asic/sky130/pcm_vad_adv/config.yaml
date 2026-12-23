@@ -1,0 +1,7 @@
+# Phase 10B advanced VAD mapping (timing scenario set via librelane CLI per run).
+DESIGN_NAME: pcm_vad_adv_top
+VERILOG_FILES:
+  - dir::pcm_vad_adv_top.sv
+  - dir::../../../rtl/pcm_vad_adv.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100

@@ -1,0 +1,13 @@
+== vad_formal (depth 24)
+   yosys_exit=0
+   wall=5.3s  max_rss=49.2MB  log=/app/workspace/2166494169/sessions/382505411221221/log/formal-vad_formal-smtbmc.log
+   smtbmc_exit=0  ##   0:00:05  Status: PASSED
+== vad_formal_bad (depth 24)
+   yosys_exit=0
+   wall=0.6s  max_rss=35.8MB  log=/app/workspace/2166494169/sessions/382505411221221/log/formal-vad_formal_bad-smtbmc.log
+   smtbmc_exit=1  ##   0:00:00  Status: FAILED
+== vad_formal_arith64 (depth 72)
+   yosys_exit=0
+   wall=131.1s  max_rss=132.6MB  log=/app/workspace/2166494169/sessions/382505411221221/log/formal-vad_formal_arith64-smtbmc.log
+   smtbmc_exit=1  ##   0:02:11  Status: FAILED
+run-formal exit=1

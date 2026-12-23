@@ -1,0 +1,22 @@
+error:
+       … while calling the 'import' builtin
+         at «string»:1:2:
+            1| (import <nixpkgs> {}).bashInteractive
+             |  ^
+
+       … while realising the context of a path
+
+       … while calling the 'findFile' builtin
+         at «string»:1:9:
+            1| (import <nixpkgs> {}).bashInteractive
+             |         ^
+
+       error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+uses bash from your environment
+librelane: LibreLane v3.0.19
+openroad: dcf36133a369abc8f3c5e5738cd4d82e4903c0e0 
+yosys: Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+magic: 8.3.623
+klayout: KLayout 0.30.7
+python3: Python 3.13.9
+netgen_pkg: netgen-1.5.316

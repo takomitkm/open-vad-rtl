@@ -1,0 +1,14 @@
+== 1/4 Verilator lint (pcm_vad_adv)
+   lint_exit=0 warnings/errors=0
+== 2/4 Icarus compile
+   compile_exit=0
+== 3/4 Yosys synthesis
+   synth_exit=0
+   Number of memories:               0
+   Number of cells:                  4
+   Number of memories:               0
+   Number of cells:               3705
+   yosys_warnings=0
+== 4/4 cocotb differential (RTL vs model/candidate_vad.py)
+   cocotb_exit=0  adv cocotb failures=0
+run-adv-tests exit=0

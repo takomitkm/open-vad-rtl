@@ -1,0 +1,17 @@
+theoretical CIC response (R=128, N=3, f_pdm=2.048MHz, f_pcm=16kHz):
+      0 Hz:    0.00 dB
+    500 Hz:   -0.04 dB
+   1000 Hz:   -0.17 dB
+   2000 Hz:   -0.67 dB
+   3400 Hz:   -1.97 dB
+   4000 Hz:   -2.74 dB
+   6000 Hz:   -6.33 dB
+   8000 Hz:  -11.77 dB
+  10000 Hz:  -19.64 dB
+  12000 Hz:  -31.36 dB
+  15000 Hz:  -70.73 dB
+  16000 Hz: -300.00 dB
+empirical SDM output (after settling):
+   1000 Hz: rms= 18467.0 expected~ 18181.5 ratio=1.016
+   4000 Hz: rms= 12207.9 expected~ 13527.1 ratio=0.902
+   8000 Hz: rms=    56.4 expected~  4782.8 ratio=0.012

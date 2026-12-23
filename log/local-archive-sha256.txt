@@ -1,0 +1,1 @@
+f8115b3928cceca5aa93922e50faf7086b335d0fc3a8957fadb90a0e79e7be19  /home/takomi/workspace/handoff-archive/open-vad-rtl-cloud-handoff.tar.gz

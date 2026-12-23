@@ -1,0 +1,23 @@
+== 1/4 Verilator lint
+   lint_exit=0  warnings/errors=0
+== 2/4 Icarus Verilog simulation
+   compile_exit=0
+   run_exit=0  TB_RESULT=PASS frames=7 starts=1 ends=1 errors=0
+== 3/4 cocotb suite
+   cocotb_exit=0  == cocotb summary: modules=7 failing=0
+== 4/4 Yosys synthesis
+   synth_exit=0
+     $_XOR_                        404
+   Number of wires:               2035
+   Number of memories:               0
+   Number of cells:               2135
+     $_ANDNOT_                     689
+     $_AND_                        134
+     $_MUX_                          2
+     $_NOT_                         69
+     $_SDFFE_PN0P_                  84
+     $_SDFF_PN0_                     2
+     $_SDFF_PP0_                     1
+     $_XOR_                        404
+   yosys_warnings=0
+run-tests exit=0

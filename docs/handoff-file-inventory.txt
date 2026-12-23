@@ -1,0 +1,168 @@
+# Handoff archive file inventory
+# archive : open-vad-rtl-cloud-handoff.tar.gz
+# generated: 2026-12-21T05:35:34Z
+# size    : see open-vad-rtl-cloud-handoff.sha256 (not embedded here: this file is inside the archive)
+# entries : 153 (files 129, directories 24)
+# sha256  : see open-vad-rtl-cloud-handoff.sha256 (not embedded here: this file is inside the archive)
+
+## Excluded (regenerable binaries / scratch) - see docs/cloud-handoff.md section 2
+tools/venv/   44MB  python virtualenv binaries -> python3.12 -m venv tools/venv; pip install -r docs/python-dependencies.txt
+tools/sby-src/ 1.5MB unpacked SymbiYosys 0.53 sources, never built or used -> re-download if ever needed
+runs/         1.1MB regenerated build artifacts + solver inputs -> scripts/run-tests.sh, scripts/run-formal.sh (results kept in log/)
+.scratch/     296KB session-internal tool-capture/webfetch scratch -> not project content
+__pycache__/, *.pyc, .DS_Store, *.egg-info/ -> caches and OS temp files (none present)
+
+## Contents (tar -tzvf: mode, owner/group, size, mtime, path)
+drwx------ root/root         0 2026-12-21 13:35 ./
+drwxr-xr-x root/root         0 2026-12-21 13:32 ./.git/
+-rw-r--r-- root/root        36 2026-12-21 11:15 ./.git/HEAD
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/branches/
+-rw-r--r-- root/root       208 2026-12-21 07:42 ./.git/config
+-rw-r--r-- root/root        73 2026-12-21 07:42 ./.git/description
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/hooks/
+-rwxr-xr-x root/root       478 2026-12-21 07:42 ./.git/hooks/applypatch-msg.sample
+-rwxr-xr-x root/root       896 2026-12-21 07:42 ./.git/hooks/commit-msg.sample
+-rwxr-xr-x root/root      4726 2026-12-21 07:42 ./.git/hooks/fsmonitor-watchman.sample
+-rwxr-xr-x root/root       189 2026-12-21 07:42 ./.git/hooks/post-update.sample
+-rwxr-xr-x root/root       424 2026-12-21 07:42 ./.git/hooks/pre-applypatch.sample
+-rwxr-xr-x root/root      1643 2026-12-21 07:42 ./.git/hooks/pre-commit.sample
+-rwxr-xr-x root/root       416 2026-12-21 07:42 ./.git/hooks/pre-merge-commit.sample
+-rwxr-xr-x root/root      1374 2026-12-21 07:42 ./.git/hooks/pre-push.sample
+-rwxr-xr-x root/root      4898 2026-12-21 07:42 ./.git/hooks/pre-rebase.sample
+-rwxr-xr-x root/root       544 2026-12-21 07:42 ./.git/hooks/pre-receive.sample
+-rwxr-xr-x root/root      1492 2026-12-21 07:42 ./.git/hooks/prepare-commit-msg.sample
+-rwxr-xr-x root/root      2783 2026-12-21 07:42 ./.git/hooks/push-to-checkout.sample
+-rwxr-xr-x root/root      2308 2026-12-21 07:42 ./.git/hooks/sendemail-validate.sample
+-rwxr-xr-x root/root      3650 2026-12-21 07:42 ./.git/hooks/update.sample
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/info/
+-rw-r--r-- root/root       240 2026-12-21 07:42 ./.git/info/exclude
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/objects/
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/objects/info/
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/objects/pack/
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/refs/
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/refs/heads/
+drwxr-xr-x root/root         0 2026-12-21 07:42 ./.git/refs/tags/
+-rw-r--r-- root/root      1027 2026-12-21 07:43 ./.gitignore
+-rw-r--r-- root/root      1808 2026-12-21 07:43 ./README.md
+drwx------ root/root         0 2026-12-21 07:34 ./data/
+drwxr-xr-x root/root         0 2026-12-21 13:35 ./docs/
+-rw-r--r-- root/root     13335 2026-12-21 09:33 ./docs/architecture-options.md
+-rw-r--r-- root/root      5821 2026-12-21 11:44 ./docs/architecture.md
+-rw-r--r-- root/root     48176 2026-12-21 09:05 ./docs/asic-toolchain-audit.md
+-rw-r--r-- root/root      5076 2026-12-21 11:44 ./docs/baseline-algorithm.md
+-rw-r--r-- root/root     16025 2026-12-21 07:43 ./docs/cloud-environment.md
+-rw-r--r-- root/root      6543 2026-12-21 13:35 ./docs/cloud-handoff.md
+-rw-r--r-- root/root     43291 2026-12-21 09:26 ./docs/esp32p4-audit.md
+-rw-r--r-- root/root      4459 2026-12-21 11:44 ./docs/fixed-point.md
+-rw-r--r-- root/root      5795 2026-12-21 13:32 ./docs/git-working-tree-state.txt
+-rw-r--r-- root/root     12065 2026-12-21 13:32 ./docs/handoff-file-inventory.txt
+-rw-r--r-- root/root      4523 2026-12-21 11:44 ./docs/interfaces.md
+-rw-r--r-- root/root     16138 2026-12-21 09:32 ./docs/license-and-provenance.md
+-rw-r--r-- root/root      2640 2026-12-21 07:43 ./docs/license-decision.md
+-rw-r--r-- root/root     10612 2026-12-21 13:35 ./docs/local-wsl2-migration.md
+-rw-r--r-- root/root     16270 2026-12-21 13:14 ./docs/phase-3.1-adversarial-review.md
+-rw-r--r-- root/root      5410 2026-12-21 07:43 ./docs/project-status.md
+-rw-r--r-- root/root       114 2026-12-21 13:32 ./docs/python-dependencies.txt
+-rw-r--r-- root/root     37139 2026-12-21 09:35 ./docs/reference-audit.md
+-rw-r--r-- root/root     21304 2026-12-21 09:08 ./docs/tinytapeout-audit.md
+-rw-r--r-- root/root      7917 2026-12-21 11:23 ./docs/toolchain-validation.md
+-rw-r--r-- root/root       718 2026-12-21 13:32 ./docs/toolchain-versions-handoff.txt
+-rw-r--r-- root/root      5026 2026-12-21 11:23 ./docs/toolchain.md
+-rw-r--r-- root/root      6993 2026-12-21 11:45 ./docs/verification.md
+-rw-r--r-- root/root     36198 2026-12-21 09:33 ./docs/webrtcvad-audit.md
+drwxr-xr-x root/root         0 2026-12-21 13:02 ./formal/
+-rw-r--r-- root/root      3605 2026-12-21 11:41 ./formal/vad_formal.sv
+-rw-r--r-- root/root      3360 2026-12-21 13:02 ./formal/vad_formal_arith.sv
+-rw-r--r-- root/root      3094 2026-12-21 13:10 ./formal/vad_formal_arith64.sv
+-rw-r--r-- root/root      1032 2026-12-21 11:32 ./formal/vad_formal_bad.sv
+drwxr-xr-x root/root         0 2026-12-21 13:32 ./log/
+-rw-r--r-- root/root      2036 2026-12-21 11:21 ./log/2a-cocotb.log
+-rw-r--r-- root/root       337 2026-12-21 11:21 ./log/2a-formal-bad-smtbmc.log
+-rw-r--r-- root/root         0 2026-12-21 11:21 ./log/2a-formal-bad-yosys.log
+-rw-r--r-- root/root        47 2026-12-21 11:19 ./log/2a-formal-sat.log
+-rw-r--r-- root/root       984 2026-12-21 11:21 ./log/2a-formal-smtbmc.log
+-rw-r--r-- root/root         0 2026-12-21 11:20 ./log/2a-formal-yosys.log
+-rw-r--r-- root/root        71 2026-12-21 11:21 ./log/2a-iverilog.log
+-rw-r--r-- root/root       160 2026-12-21 11:19 ./log/2a-sby-install.log
+-rw-r--r-- root/root         0 2026-12-21 11:18 ./log/2a-verilator-lint.log
+-rw-r--r-- root/root      2712 2026-12-21 11:21 ./log/2a-verilator-sim.log
+-rw-r--r-- root/root     18519 2026-12-21 11:19 ./log/2a-yosys.log
+-rw-r--r-- root/root      4098 2026-12-21 11:15 ./log/apt-install.log
+-rw-r--r-- root/root      4098 2026-12-21 11:16 ./log/apt-install2.log
+-rw-r--r-- root/root      5037 2026-12-21 11:17 ./log/apt-install3.log
+-rw-r--r-- root/root       956 2026-12-21 11:15 ./log/apt-update.log
+-rw-r--r-- root/root      2795 2026-12-21 11:17 ./log/apt-uris.txt
+-rw-r--r-- root/root       321 2026-12-21 12:50 ./log/check-tools.log
+-rw-r--r-- root/root     27802 2026-12-21 13:07 ./log/cocotb.log
+-rw-r--r-- root/root       142 2026-12-21 10:12 ./log/extract.log
+-rw-r--r-- root/root       142 2026-12-21 10:17 ./log/extract2.log
+-rw-r--r-- root/root      1172 2026-12-21 13:10 ./log/formal-vad_formal-smtbmc.log
+-rw-r--r-- root/root      1160 2026-12-21 13:10 ./log/formal-vad_formal-yosys.log
+-rw-r--r-- root/root     43046 2026-12-21 13:02 ./log/formal-vad_formal_arith-smtbmc.log
+-rw-r--r-- root/root      1262 2026-12-21 13:02 ./log/formal-vad_formal_arith-yosys.log
+-rw-r--r-- root/root      9105 2026-12-21 13:12 ./log/formal-vad_formal_arith64-smtbmc.log
+-rw-r--r-- root/root      1296 2026-12-21 13:10 ./log/formal-vad_formal_arith64-yosys.log
+-rw-r--r-- root/root       628 2026-12-21 13:10 ./log/formal-vad_formal_bad-smtbmc.log
+-rw-r--r-- root/root      1228 2026-12-21 13:10 ./log/formal-vad_formal_bad-yosys.log
+-rw-r--r-- root/root       223 2026-12-21 13:14 ./log/git-status-review.txt
+-rw-r--r-- root/root      4927 2026-12-21 13:32 ./log/handoff-git-status-review.txt
+-rw-r--r-- root/root      4927 2026-12-21 13:30 ./log/handoff-git-status.txt
+-rw-r--r-- root/root       471 2026-12-21 13:06 ./log/iverilog.log
+-rw-r--r-- root/root       565 2026-12-21 09:49 ./log/linkcheck.txt
+-rw-r--r-- root/root         0 2026-12-21 11:33 ./log/lint.log
+-rw-r--r-- root/root         0 2026-12-21 10:09 ./log/pip-install.log
+-rw-r--r-- root/root      1121 2026-12-21 12:50 ./log/review-edge-iverilog.log
+-rw-r--r-- root/root       176 2026-12-21 12:50 ./log/run-formal-2.out
+-rw-r--r-- root/root      2455 2026-12-21 13:02 ./log/run-formal-3.out
+-rw-r--r-- root/root       663 2026-12-21 13:05 ./log/run-formal-4.out
+-rw-r--r-- root/root       663 2026-12-21 13:09 ./log/run-formal-5.out
+-rw-r--r-- root/root       438 2026-12-21 13:10 ./log/run-formal-6.out
+-rw-r--r-- root/root       663 2026-12-21 13:12 ./log/run-formal-7.out
+-rw-r--r-- root/root       176 2026-12-21 11:41 ./log/run-formal.out
+-rw-r--r-- root/root       792 2026-12-21 11:41 ./log/run-tests-2.out
+-rw-r--r-- root/root       792 2026-12-21 12:50 ./log/run-tests-3.out
+-rw-r--r-- root/root       792 2026-12-21 13:07 ./log/run-tests-4.out
+-rw-r--r-- root/root       792 2026-12-21 11:37 ./log/run-tests.out
+-rw-r--r-- root/root         0 2026-12-21 11:15 ./log/sby-dl.err
+-rw-r--r-- root/root         0 2026-12-21 11:17 ./log/sby-extract.err
+-rw-r--r-- root/root         0 2026-12-21 10:01 ./log/suite-download.log
+-rw-r--r-- root/root       109 2026-12-21 10:14 ./log/suite-sha256.txt
+-rw-r--r-- root/root     31753 2026-12-21 13:07 ./log/synth.log
+-rw-r--r-- root/root      1042 2026-12-21 11:23 ./log/versions.txt
+drwxr-xr-x root/root         0 2026-12-21 11:30 ./model/
+-rw-r--r-- root/root      5353 2026-12-21 11:30 ./model/pcm_vad_model.py
+drwx------ root/root         0 2026-12-21 13:15 ./outputs/
+-rw-r--r-- root/root     34351 2026-12-21 13:14 ./outputs/phase-3.1-review-bundle.zip
+-rw------- root/root     10404 2026-12-21 13:15 ./outputs/tests.zip
+drwxr-xr-x root/root         0 2026-12-21 11:33 ./rtl/
+-rw-r--r-- root/root      7386 2026-12-21 11:33 ./rtl/pcm_vad.sv
+drwx------ root/root         0 2026-12-21 12:52 ./scripts/
+-rwxr-xr-x root/root      2122 2026-12-21 11:22 ./scripts/bootstrap-apt.sh
+-rwxr-xr-x root/root      2394 2026-12-21 10:29 ./scripts/bootstrap.sh
+-rwxr-xr-x root/root      2002 2026-12-21 11:22 ./scripts/check-tools.sh
+-rwxr-xr-x root/root      1949 2026-12-21 13:10 ./scripts/run-formal.sh
+-rwxr-xr-x root/root      1684 2026-12-21 11:32 ./scripts/run-tests.sh
+-rwxr-xr-x root/root       459 2026-12-21 13:02 ./scripts/timed_run.py
+-rwxr-xr-x root/root      2098 2026-12-21 11:23 ./scripts/versions.sh
+drwx------ root/root         0 2026-12-21 13:30 ./skills/
+drwxr-xr-x root/root         0 2026-12-21 08:50 ./skills/.seed/
+lrwxrwxrwx root/root         0 2026-12-21 13:30 ./skills/company-deep-dive-docx -> ../../../skills/company-deep-dive-docx
+lrwxrwxrwx root/root         0 2026-12-21 13:30 ./skills/dcf-excel-model -> ../../../skills/dcf-excel-model
+lrwxrwxrwx root/root         0 2026-12-21 13:30 ./skills/prose-vocab-gate -> ../../../skills/prose-vocab-gate
+lrwxrwxrwx root/root         0 2026-12-21 13:30 ./skills/ste-word-gate -> ../../../skills/ste-word-gate
+lrwxrwxrwx root/root         0 2026-12-21 13:30 ./skills/wenku-ppt-finance-company-research -> ../../../skills/wenku-ppt-finance-company-research
+drwxr-xr-x root/root         0 2026-12-21 12:41 ./tb/
+-rw-r--r-- root/root      4516 2026-12-21 12:41 ./tb/pcm_vad_edge_tb.sv
+-rw-r--r-- root/root      2454 2026-12-21 11:32 ./tb/pcm_vad_tb.sv
+drwxr-xr-x root/root         0 2026-12-21 13:07 ./tests/
+-rw-r--r-- root/root       944 2026-12-21 13:07 ./tests/results.xml
+-rw-r--r-- root/root      3257 2026-12-21 12:52 ./tests/run_cocotb.py
+-rw-r--r-- root/root      1005 2026-12-21 11:31 ./tests/test_alt_params.py
+-rw-r--r-- root/root      2477 2026-12-21 13:02 ./tests/test_boundaries_one.py
+-rw-r--r-- root/root      2207 2026-12-21 13:02 ./tests/test_boundaries_wide.py
+-rw-r--r-- root/root      4102 2026-12-21 11:36 ./tests/test_energy.py
+-rw-r--r-- root/root      3069 2026-12-21 11:31 ./tests/test_frame.py
+-rw-r--r-- root/root      5667 2026-12-21 11:36 ./tests/test_fsm.py
+-rw-r--r-- root/root      2369 2026-12-21 11:36 ./tests/test_random.py
+-rw-r--r-- root/root      3534 2026-12-21 11:36 ./tests/vad_utils.py
+drwxr-xr-x root/root         0 2026-12-21 11:17 ./tools/

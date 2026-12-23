@@ -1,0 +1,34 @@
+{
+  "docs/phase-10a-toolchain.md": {
+    "sha256": "e74b8b031c62eb00c810e240aab5ebd7ff3c949ee35c891d86e99467be423091",
+    "size": 2755
+  },
+  "docs/phase-10a-sky130-smoke-test.md": {
+    "sha256": "894b98899f5bd41bc9516940a91e46ee17485b76aef9bf4e1fcc5ca741a9efa6",
+    "size": 2593
+  },
+  "docs/phase-10a-vad-mapping.md": {
+    "sha256": "f3749205b9ccd6a9b2e6112031cc228d5b9d368097355f68651995b10ff676c5",
+    "size": 3869
+  },
+  "analysis/asic/pinned-manifest.json": {
+    "sha256": "6c11e8d1d53f39b13a16ec8a33d119b39120ea44b485d3e94c43a0b0f825ec69",
+    "size": 1780
+  },
+  "log/phase-10a/vad-metrics.json": {
+    "sha256": "02c859b3b30f12c20b8a7a14ec60a9d9c00a9063e35e916c5a4dac3c49ec587c",
+    "size": 17437
+  },
+  "log/phase-10a/spm-metrics.json": {
+    "sha256": "8594ed1281c65d73ee2b46e9567e72b64fe24318c93d8723528bde57db3b177d",
+    "size": 16867
+  },
+  "/home/takomi/workspace/open-vad-rtl/asic/sky130/pcm_vad/runs/RUN_2026-12-23_11-08-11/final/metrics.json": {
+    "sha256": "02c859b3b30f12c20b8a7a14ec60a9d9c00a9063e35e916c5a4dac3c49ec587c",
+    "size": 17437
+  },
+  "/home/takomi/workspace/open-vad-rtl/asic/sky130/pcm_vad/runs/RUN_2026-12-23_11-08-11/06-yosys-synthesis/yosys-synthesis.log": {
+    "sha256": "84ad5f4485bfa2a31278adb9541aed0c894a6a15f37c7cce6d7a84b6fc599a54",
+    "size": 67782
+  }
+}

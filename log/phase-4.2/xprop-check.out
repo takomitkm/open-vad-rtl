@@ -1,0 +1,5 @@
+compile_rc=0
+
+run_rc=0
+XPROP_RESULT=PASS checks=3 errors=0
+/home/takomi/workspace/open-vad-rtl/log/phase-4.2/xprop_tb.sv:65: $finish called at 126000 (1ps)

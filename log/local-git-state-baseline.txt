@@ -1,0 +1,29 @@
+## captured_utc: 2026-12-22T11:59:21Z
+## pwd: /home/takomi/workspace/open-vad-rtl
+## git: git version 2.53.0
+## symbolic-ref: cloud/eda-bootstrap
+## rev-parse-work-tree: true
+## status --short --branch:
+## No commits yet on cloud/eda-bootstrap
+?? .gitignore
+?? README.md
+?? docs/
+?? formal/
+?? log/
+?? model/
+?? rtl/
+?? scripts/
+?? tb/
+?? tests/
+## branch --all:
+## remote -v:
+origin	https://github.com/takomitkm/open-vad-rtl.git (fetch)
+origin	https://github.com/takomitkm/open-vad-rtl.git (push)
+## log --oneline --all -10:
+## show-ref:
+show_ref_exit=1
+## ls-files count: 0
+## untracked-all count: 70
+## local user.name=[] local user.email=[]
+## global user.name=[] global user.email=[]
+## .git/HEAD: ref: refs/heads/cloud/eda-bootstrap

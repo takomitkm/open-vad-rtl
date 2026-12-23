@@ -1,0 +1,9 @@
+# Phase 10A initial mapping assessment configuration (not a tapeout sign-off).
+DESIGN_NAME: pcm_vad_top
+VERILOG_FILES:
+  - dir::pcm_vad_top.sv
+  - dir::../../../rtl/pcm_vad.sv
+CLOCK_PORT: clk
+# Assumed target clock for the mapping assessment: 50 MHz (20 ns).
+# This is a documented assumption, not a product requirement or a forced pass.
+CLOCK_PERIOD: 20

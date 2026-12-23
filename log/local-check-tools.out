@@ -1,0 +1,10 @@
+backend=apt (Ubuntu packages; no environment script required)
+OK   verilator /usr/bin/verilator
+OK   iverilog /usr/bin/iverilog
+OK   vvp /usr/bin/vvp
+OK   yosys /usr/bin/yosys
+OK   yosys-abc /usr/bin/yosys-abc
+OK   yosys-smtbmc /usr/bin/yosys-smtbmc
+OK   z3 /usr/bin/z3
+OK   cocotb 2.0.1 python 3.12.11
+backend=apt exit=0

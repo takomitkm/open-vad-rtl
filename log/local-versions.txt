@@ -1,0 +1,16 @@
+backend=apt
+host_os=Ubuntu 26.04 LTS x86_64
+verilator=5.032-1
+iverilog=12.0-3
+yosys=0.52-2
+yosys-abc=0.52-2
+z3=4.13.3-1build1
+verilator_version=Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+iverilog_version=Icarus Verilog version 12.0 (stable) ()
+yosys_version=Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+z3_version=Z3 version 4.13.3 - 64 bit
+formal_engine=/usr/bin/yosys-smtbmc
+sby=NOT_INSTALLED
+python=3.12.11
+cocotb=2.0.1
+pytest=8.4.2

@@ -1,0 +1,9 @@
+== vad_formal (depth 24)
+   yosys_exit=0
+   wall=1.8s  max_rss=44.3MB  log=/home/takomi/workspace/open-vad-rtl/log/formal-vad_formal-smtbmc.log
+   smtbmc_exit=0  ##   0:00:00  Status: PASSED
+== vad_formal_bad (depth 24)
+   yosys_exit=0
+   wall=0.1s  max_rss=44.0MB  log=/home/takomi/workspace/open-vad-rtl/log/formal-vad_formal_bad-smtbmc.log
+   smtbmc_exit=0  ##   0:00:00  Status: PASSED
+run-formal exit=1

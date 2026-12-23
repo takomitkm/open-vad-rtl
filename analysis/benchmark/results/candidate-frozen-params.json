@@ -1,0 +1,10 @@
+{
+  "onset_thresh": 1000000,
+  "offset_thresh": 250000,
+  "zcr_max": 122,
+  "mod_shift": 3,
+  "ema_shift": 6,
+  "onset_frames": 3,
+  "offset_frames": 5,
+  "tuned_on": "dev split only"
+}

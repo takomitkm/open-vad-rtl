@@ -1,0 +1,49 @@
+== model parameter domain
+OK   CHECKFAIL_FRAME_LEN {'frame_len': 1}
+OK   CHECKFAIL_FRAME_LEN {'frame_len': 3}
+OK   CHECKFAIL_FRAME_LEN {'frame_len': 0}
+OK   CHECKFAIL_SAMPLE_W {'sample_width': 15}
+OK   CHECKFAIL_ONSET_THRESH {'onset_thresh': 2147483648}
+OK   CHECKFAIL_ONSET_THRESH {'onset_thresh': -1}
+OK   CHECKFAIL_HYSTERESIS {'onset_thresh': 1000000, 'offset_thresh': 2000000}
+OK   CHECKFAIL_HYSTERESIS {'onset_thresh': 0, 'offset_thresh': -1}
+OK   CHECKFAIL_ONSET_FRAMES {'onset_frames': 0}
+OK   CHECKFAIL_OFFSET_FRAMES {'offset_frames': 0}
+OK   legal {'frame_len': 2, 'onset_thresh': 0, 'offset_thresh': 0}
+OK   legal {'frame_len': 256, 'onset_thresh': 2147483647, 'offset_thresh': 2147483647}
+OK   legal {'frame_len': 64, 'onset_thresh': 1000000, 'offset_thresh': 1000000}
+OK   legal {'onset_frames': 1, 'offset_frames': 1}
+model_parameter_tests failing= 0
+invalid frame_len_1            verilator: OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_1            icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_1            yosys:     OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_3            verilator: OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_3            icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_3            yosys:     OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_0            verilator: OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_0            icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_FRAME_LEN
+invalid frame_len_0            yosys:     OK rc=1 token=CHECKFAIL_FRAME_LEN
+invalid sample_width_15        verilator: OK rc=1 token=CHECKFAIL_SAMPLE_W
+invalid sample_width_15        icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_SAMPLE_W
+invalid sample_width_15        yosys:     OK rc=1 token=CHECKFAIL_SAMPLE_W
+invalid onset_too_large        verilator: OK rc=1 token=CHECKFAIL_ONSET_THRESH
+invalid onset_too_large        icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_ONSET_THRESH
+invalid onset_too_large        yosys:     OK rc=1 token=CHECKFAIL_ONSET_THRESH
+invalid hysteresis_reversed    verilator: OK rc=1 token=CHECKFAIL_HYSTERESIS
+invalid hysteresis_reversed    icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_HYSTERESIS
+invalid hysteresis_reversed    yosys:     OK rc=1 token=CHECKFAIL_HYSTERESIS
+invalid onset_frames_0         verilator: OK rc=1 token=CHECKFAIL_ONSET_FRAMES
+invalid onset_frames_0         icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_ONSET_FRAMES
+invalid onset_frames_0         yosys:     OK rc=1 token=CHECKFAIL_ONSET_FRAMES
+invalid offset_frames_0        verilator: OK rc=1 token=CHECKFAIL_OFFSET_FRAMES
+invalid offset_frames_0        icarus:    OK rc_compile=0 rc_vvp=1 token=CHECKFAIL_OFFSET_FRAMES
+invalid offset_frames_0        yosys:     OK rc=1 token=CHECKFAIL_OFFSET_FRAMES
+legal   frame_len_min          verilator=0 icarus=0/0 yosys=0 OK
+legal   frame_len_default      verilator=0 icarus=0/0 yosys=0 OK
+legal   frame_len_64           verilator=0 icarus=0/0 yosys=0 OK
+legal   thresholds_min_equal   verilator=0 icarus=0/0 yosys=0 OK
+legal   thresholds_max_onset   verilator=0 icarus=0/0 yosys=0 OK
+legal   thresholds_max_equal   verilator=0 icarus=0/0 yosys=0 OK
+legal   confirmation_one       verilator=0 icarus=0/0 yosys=0 OK
+parameter_tests failing=0
+exit=0
