@@ -1,0 +1,17 @@
+{
+  "note": "true-audio raw per-frame ZCR tails vs Phase-6 gate threshold zcr_max=122 (v3-dev). Prepared by hand from a read-only pass over prepared-v3-dev (diag10b5_followup). Raw single-frame ZCR, NOT the EMA-smoothed zema the gate uses.",
+  "populations": {
+    "speech_clean_gtactive": {"n": 29657, "p99": 198, "p999": 218, "max": 234, "frac_gt_122": 0.082881},
+    "speech_mixed_gtactive": {"n": 118628, "p99": 182, "p999": 210, "max": 232, "frac_gt_122": 0.077461},
+    "noise_only_all": {"n": 137319, "p99": 159, "p999": 199, "max": 232, "frac_gt_122": 0.037868},
+    "music_only_all": {"n": 1438520, "p99": 96, "p999": 161, "max": 229, "frac_gt_122": 0.004683}
+  },
+  "central_tendencies_from_diagnostics_json": {
+    "music_stuck_frames": {"p10": 3, "p50": 16, "p90": 44, "mean": 20.8},
+    "noise_stuck_frames": {"p10": 4, "p50": 21, "p90": 88, "mean": 35.4},
+    "speech_clean": {"p10": 6, "p50": 18, "p90": 107, "mean": 35.8},
+    "speech_mixed": {"p10": 5, "p50": 21, "p90": 82, "mean": 33.1}
+  },
+  "finding": "music is LOW-ZCR (harmonic/tonal), only 0.47% of music frames exceed 122, vs 8.3% of clean speech frames (fricative tails). Phase-6 'music_like = high ZCR (>122)' is inverted on true audio; the gate was empirically inert (10B.4R advanced==baseline within 2 events) because EMA+steady rarely sustains >122 and music essentially never reaches it.",
+  "measured_utc": "2026-12-25"
+}

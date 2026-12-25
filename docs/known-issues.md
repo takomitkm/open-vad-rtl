@@ -128,3 +128,28 @@
 - Heldout-v2 sealed (manifest `25e6dd39…`, 919 entries, 10 speakers) and NOT run. No Hybrid
   design/tuning, no Phase 10C. Next: user review; candidate/Hybrid work would be fresh on
   corrected dev with new pre-registered gates.
+
+## Phase 10B.5 (2026-12-25) — failure modes understood (diagnostics only)
+
+- **METRIC-1 — RESOLVED (10B.5):** `event_metrics_v2.py` semantics validated with 18
+  hand-computed synthetic cases (all pass; `test_metric_semantics_10b5.py`). No bug; no metric/
+  protocol version change. Two behaviours documented for correct reading: (a) activation spanning
+  a GT onset => TP with NEGATIVE onset latency and NO extra fp event (false coverage shows in
+  false_active_ratio/longest_false/stuck_on); (b) capacity-1 matching => a never-releasing detector
+  caps event recall at ~1 tp/recording vs multi-segment heuristic GT (music: 308/308 covered, 88 tp).
+- **GT-1 — LIMITATION CONFIRMED (not a bug):** labels are heuristic energy-activity, NOT human.
+  Sung speech in music-only unlabelled; boundaries ±1 frame + smoothing; onset conservative-early
+  (60/80 recordings' first GT frame below ONSET_T). No dataset version bump (no build bug found).
+  docs/phase-10b.5-ground-truth-review.md.
+- **BASELINE-1 — mechanism diagnosed:** frozen energy thresholds are misplaced on TRUE audio
+  (calibrated on corrupted DATA-1 corpus): 36.3% of speech frames < ONSET_T (weak-onset misses +
+  onset tail p95 1228 ms), while 68%/92% of noise/music frames >= ONSET_T and 81%/96% >= OFFSET_T
+  (latch-in => music stuck-on 67/100, longest FA 962 s). No parameter changed.
+  docs/phase-10b.5-baseline-mechanism-analysis.md, -clean-onset-analysis.md, -mixed-failure-analysis.md.
+- **HYBRID-1 — original plan REJECTED:** planned ZCR stuck-on breaker premise is INVERTED on true
+  audio (music LOW-ZCR p50 16, only 0.47% frames >122; speech HIGH-ZCR-TAIL, 8.3% >122 => a >122
+  gate is anti-speech). Energy level + modulation DO separate (music E p50 24.2M vs speech 2.3M).
+  Redefined research target: release-policy + onset mechanism (fresh gates on v3-dev).
+  docs/phase-10b.5-hybrid-feasibility.md, results-10b.5-diagnostics/zcr-tails.json.
+- Next: baseline reparameterisation (option B) then, if fixed thresholds insufficient, onset/release
+  mechanism redesign (option D). heldout-v2 SEALED & never evaluated; Phase 10B.4R results untouched.

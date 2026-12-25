@@ -1,6 +1,31 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.4R — COMPLETE (data pipeline repaired & baseline revalidated)
+## Current phase: Phase 10B.5 — COMPLETE (PASS — metrics & failure modes understood; diagnostics only)
+
+- §1 re-check: aggregates recomputed from raw per-recording rows (22 groups, 0 mismatches vs
+  results-v3-dev/summary.csv) — recheck-aggregates.json.
+- §2 metric audit: event_metrics_v2 proven by 18 hand-computed synthetic cases
+  (test_metric_semantics_10b5.py 18/18 PASS) — no bug, no version change; spanning→TP-with-
+  negative-latency-no-extra-fp and capacity-1-multi-segment-GT effects documented.
+- §3 mixed: A–E taxonomy over 2,464 GT events — 84.8% class A (already active at onset; music
+  96–99%, 79–80/80 recordings cross-onset); music event recall 0.47–0.49 = never-release +
+  capacity-1 (308/308 covered, 0 missed), noise adds real B/C/D. docs/phase-10b.5-mixed-failure-analysis.md.
+- §4 clean onset tail: median 48 ms = confirmation floor; p95 1228/worst 2736 ms; 62.6% of events
+  have E < ONSET_T at GT onset (weak beginnings); pre-roll irrelevant; worst-12 timelines CSV.
+- §5 GT: structural checks vs true PCM all pass; heuristic limitations confirmed (sung speech
+  unlabelled, ±1 frame, session-vs-segment). No build bug, no version bump. No GT modified.
+- §6 baseline mechanism: thresholds misplaced on TRUE audio (speech 36.3% < ONSET; noise/music
+  68/92% ≥ ONSET, 81/96% ≥ OFFSET → latch-in stuck-on). Calibration was on DATA-1 corrupted corpus.
+- §7 hybrid feasibility: ZCR stuck-on breaker REJECTED — premise inverted on true audio (music
+  LOW ZCR 0.47%>122 vs speech 8.3%>122); energy level separates instead (music E p50 24.2M vs
+  speech 2.3M). Research target redefined. results-10b.5-diagnostics/zcr-tails.json.
+- Decision: B (dev-only baseline reparameterisation) first, then D (onset/release mechanism
+  redesign) if fixed absolute thresholds prove insufficient; A rejected; C not needed.
+- Discipline: no RTL/model/param change (hashes re-verified), heldout-v2 NEVER opened (diagnostics
+  touch only prepared-v3-dev), 10B.4R outputs untouched; new artifacts in
+  analysis/benchmark/results-10b.5-diagnostics/ + 7 docs.
+
+## Previous phase: Phase 10B.4R — COMPLETE (data pipeline repaired & baseline revalidated)
 
 - §1 ingestion audit (docs/phase-10b.4r-ingestion-audit.md): all raw sources PCM_16/16 kHz/mono;
   only corruption path was the shared buggy load_mono16k (4 copies); evaluation reads .npy only.
