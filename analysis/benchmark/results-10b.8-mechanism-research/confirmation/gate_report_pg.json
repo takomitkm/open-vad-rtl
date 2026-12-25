@@ -1,0 +1,610 @@
+{
+  "reference": "A-B0frozen",
+  "gates": {
+    "A-B0frozen": {
+      "PG1_bg_fa<=B0": {
+        "music": 235.87,
+        "music_B0": 235.87,
+        "noise": 522.69,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 67,
+        "music_cap": 40.2,
+        "noise": 60,
+        "noise_cap": 48.0,
+        "pass": false
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.9935,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0065,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.8423,
+        "cov_B0": 0.8423,
+        "fa": 887.2,
+        "fa_B0": 887.2,
+        "credit": 0.8312,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.2305,
+        "B0_max": 0.2305,
+        "clean_frag": 0.3084,
+        "reentry_fast_max": 0.1955,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0,
+        "frac_much_worse": 0.0,
+        "max_snr_credit_drop": 0.0,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.8027,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.562,
+        "pass": true
+      },
+      "ALL": false
+    },
+    "A-static": {
+      "PG1_bg_fa<=B0": {
+        "music": 235.87,
+        "music_B0": 235.87,
+        "noise": 522.69,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 67,
+        "music_cap": 40.2,
+        "noise": 60,
+        "noise_cap": 48.0,
+        "pass": false
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.9935,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0065,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.8423,
+        "cov_B0": 0.8423,
+        "fa": 887.2,
+        "fa_B0": 887.2,
+        "credit": 0.8312,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.2305,
+        "B0_max": 0.2305,
+        "clean_frag": 0.3084,
+        "reentry_fast_max": 0.1955,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0,
+        "frac_much_worse": 0.0,
+        "max_snr_credit_drop": 0.0,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.8027,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.562,
+        "pass": true
+      },
+      "ALL": false
+    },
+    "F1W128k32": {
+      "PG1_bg_fa<=B0": {
+        "music": 1831.57,
+        "music_B0": 235.87,
+        "noise": 1282.96,
+        "noise_B0": 522.69,
+        "pass": false
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 3,
+        "music_cap": 40.2,
+        "noise": 18,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.5974,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.1299,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.7014,
+        "cov_B0": 0.8423,
+        "fa": 1774.4,
+        "fa_B0": 887.2,
+        "credit": 0.8506,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.3442,
+        "B0_max": 0.2305,
+        "clean_frag": 0.4675,
+        "reentry_fast_max": 0.2342,
+        "pass": false
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.3547,
+        "frac_much_worse": 0.0734,
+        "max_snr_credit_drop": 0.0,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.4709,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 2.118,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "F1W128k8": {
+      "PG1_bg_fa<=B0": {
+        "music": 1332.31,
+        "music_B0": 235.87,
+        "noise": 1189.57,
+        "noise_B0": 522.69,
+        "pass": false
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 4,
+        "music_cap": 40.2,
+        "noise": 24,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.8279,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0844,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.8397,
+        "cov_B0": 0.8423,
+        "fa": 905.56,
+        "fa_B0": 887.2,
+        "credit": 0.8344,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.3312,
+        "B0_max": 0.2305,
+        "clean_frag": 0.3117,
+        "reentry_fast_max": 0.3063,
+        "pass": false
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.3641,
+        "frac_much_worse": 0.0359,
+        "max_snr_credit_drop": 0.0,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.6123,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 1.839,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "F1W64k1H16": {
+      "PG1_bg_fa<=B0": {
+        "music": 267.78,
+        "music_B0": 235.87,
+        "noise": 389.97,
+        "noise_B0": 522.69,
+        "pass": false
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 41,
+        "music_cap": 40.2,
+        "noise": 54,
+        "noise_cap": 48.0,
+        "pass": false
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.9091,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0032,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.9579,
+        "cov_B0": 0.8423,
+        "fa": 0.0,
+        "fa_B0": 887.2,
+        "credit": 0.5,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.1299,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0097,
+        "reentry_fast_max": 0.1255,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0797,
+        "frac_much_worse": 0.1203,
+        "max_snr_credit_drop": 0.0552,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.7324,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.6082,
+        "pass": true
+      },
+      "ALL": false
+    },
+    "M3H16EV1": {
+      "PG1_bg_fa<=B0": {
+        "music": 1069.85,
+        "music_B0": 235.87,
+        "noise": 958.53,
+        "noise_B0": 522.69,
+        "pass": false
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 3,
+        "music_cap": 40.2,
+        "noise": 18,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.6721,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0584,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.9345,
+        "cov_B0": 0.8423,
+        "fa": 79.54,
+        "fa_B0": 887.2,
+        "credit": 0.5584,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.2208,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0714,
+        "reentry_fast_max": 0.2115,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.2828,
+        "frac_much_worse": 0.1297,
+        "max_snr_credit_drop": 0.0292,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.5647,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 1.398,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "M3H16RC8": {
+      "PG1_bg_fa<=B0": {
+        "music": 243.53,
+        "music_B0": 235.87,
+        "noise": 422.74,
+        "noise_B0": 522.69,
+        "pass": false
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 33,
+        "music_cap": 40.2,
+        "noise": 49,
+        "noise_cap": 48.0,
+        "pass": false
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.9708,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0032,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.9637,
+        "cov_B0": 0.8423,
+        "fa": 0.0,
+        "fa_B0": 887.2,
+        "credit": 0.4773,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.1299,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0032,
+        "reentry_fast_max": 0.1238,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0859,
+        "frac_much_worse": 0.0969,
+        "max_snr_credit_drop": 0.0811,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.839,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.6245,
+        "pass": true
+      },
+      "ALL": false
+    },
+    "RISE128F1H16": {
+      "PG1_bg_fa<=B0": {
+        "music": 223.82,
+        "music_B0": 235.87,
+        "noise": 221.2,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 31,
+        "music_cap": 40.2,
+        "noise": 19,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.5974,
+        "pass": false
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0227,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.9403,
+        "cov_B0": 0.8423,
+        "fa": 6.12,
+        "fa_B0": 887.2,
+        "credit": 0.4773,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.1071,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0065,
+        "reentry_fast_max": 0.1272,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0531,
+        "frac_much_worse": 0.3328,
+        "max_snr_credit_drop": 0.0974,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.436,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.5355,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "RISE192F1H16": {
+      "PG1_bg_fa<=B0": {
+        "music": 152.34,
+        "music_B0": 235.87,
+        "noise": 167.13,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 25,
+        "music_cap": 40.2,
+        "noise": 12,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.461,
+        "pass": true
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0195,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.8768,
+        "cov_B0": 0.8423,
+        "fa": 12.24,
+        "fa_B0": 887.2,
+        "credit": 0.4416,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.0974,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0065,
+        "reentry_fast_max": 0.1299,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0281,
+        "frac_much_worse": 0.4344,
+        "max_snr_credit_drop": 0.1071,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.2983,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.4979,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "RISE192static": {
+      "PG1_bg_fa<=B0": {
+        "music": 215.06,
+        "music_B0": 235.87,
+        "noise": 258.89,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 60,
+        "music_cap": 40.2,
+        "noise": 13,
+        "noise_cap": 48.0,
+        "pass": false
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.4708,
+        "pass": true
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0195,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.6987,
+        "cov_B0": 0.8423,
+        "fa": 636.34,
+        "fa_B0": 887.2,
+        "credit": 0.7208,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.1299,
+        "B0_max": 0.2305,
+        "clean_frag": 0.2468,
+        "reentry_fast_max": 0.2629,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0031,
+        "frac_much_worse": 0.3656,
+        "max_snr_credit_drop": 0.0681,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.2352,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.6118,
+        "pass": false
+      },
+      "ALL": false
+    },
+    "X-RISE128lo500H16R64": {
+      "PG1_bg_fa<=B0": {
+        "music": 197.39,
+        "music_B0": 235.87,
+        "noise": 185.15,
+        "noise_B0": 522.69,
+        "pass": true
+      },
+      "PG2_stuck<=0.6/0.8*B0": {
+        "music": 29,
+        "music_cap": 40.2,
+        "noise": 21,
+        "noise_cap": 48.0,
+        "pass": true
+      },
+      "PG3_pre_active<=0.55": {
+        "val": 0.5325,
+        "pass": true
+      },
+      "PG4_credit>=0.30&B0+0.15": {
+        "min_credit": 0.0162,
+        "B0_min": 0.0065,
+        "pass": false
+      },
+      "PG5_clean_retention": {
+        "cov": 0.8514,
+        "cov_B0": 0.8423,
+        "fa": 0.0,
+        "fa_B0": 887.2,
+        "credit": 0.3019,
+        "credit_B0": 0.8312,
+        "pass": false
+      },
+      "PG6_no_frag_gaming": {
+        "frag_max": 0.0227,
+        "B0_max": 0.2305,
+        "clean_frag": 0.0032,
+        "reentry_fast_max": 0.0909,
+        "pass": true
+      },
+      "PG7_paired_stability": {
+        "n_mixed": 640,
+        "frac_better": 0.0437,
+        "frac_much_worse": 0.3563,
+        "max_snr_credit_drop": 0.1039,
+        "pass": false
+      },
+      "PG8_no_latch_coverage": {
+        "min_cov": 0.4086,
+        "B0_min": 0.8027,
+        "min_runs_per_gt": 0.5453,
+        "pass": false
+      },
+      "ALL": false
+    }
+  }
+}

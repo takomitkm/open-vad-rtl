@@ -1,0 +1,225 @@
+{
+  "populations": {
+    "onset_clean": {
+      "n": 303,
+      "rise_p10_p50_p90": [
+        2.881,
+        5.37,
+        7.927
+      ],
+      "rel_p10_p50_p90": [
+        0.748,
+        3.813,
+        7.707
+      ],
+      "a1_p50": 4.501,
+      "energy_p50": 507625,
+      "frac_energy_ge_1M": 0.3531
+    },
+    "onset_clean_weak": {
+      "n": 196,
+      "rise_p10_p50_p90": [
+        2.547,
+        4.756,
+        6.585
+      ],
+      "rel_p10_p50_p90": [
+        0.252,
+        3.176,
+        6.547
+      ],
+      "a1_p50": 3.952,
+      "energy_p50": 261189,
+      "frac_energy_ge_1M": 0.0
+    },
+    "onset_mixed_noise": {
+      "n": 1232,
+      "rise_p10_p50_p90": [
+        -0.854,
+        0.199,
+        4.061
+      ],
+      "rel_p10_p50_p90": [
+        -0.538,
+        0.483,
+        4.516
+      ],
+      "a1_p50": 0.518,
+      "energy_p50": 4990655,
+      "frac_energy_ge_1M": 0.7159
+    },
+    "onset_mixed_music": {
+      "n": 1232,
+      "rise_p10_p50_p90": [
+        -0.736,
+        -0.048,
+        0.98
+      ],
+      "rel_p10_p50_p90": [
+        -0.685,
+        0.191,
+        1.864
+      ],
+      "a1_p50": 0.247,
+      "energy_p50": 27107522,
+      "frac_energy_ge_1M": 0.9489
+    },
+    "lead_noise_frames": {
+      "n": 24037,
+      "rise_p10_p50_p90": [
+        -0.703,
+        0.017,
+        1.02
+      ],
+      "rel_p10_p50_p90": [
+        -0.395,
+        0.265,
+        3.012
+      ],
+      "a1_p50": 0.28,
+      "energy_p50": 22073249,
+      "frac_energy_ge_1M": 1.0
+    },
+    "lead_music_frames": {
+      "n": 37679,
+      "rise_p10_p50_p90": [
+        -0.736,
+        -0.051,
+        0.79
+      ],
+      "rel_p10_p50_p90": [
+        -0.575,
+        0.251,
+        1.886
+      ],
+      "a1_p50": 0.24,
+      "energy_p50": 31800453,
+      "frac_energy_ge_1M": 1.0
+    },
+    "speech_interior": {
+      "n": 29349,
+      "rise_p10_p50_p90": [
+        -2.342,
+        -0.092,
+        2.452
+      ],
+      "rel_p10_p50_p90": [
+        -1.941,
+        1.161,
+        5.32
+      ],
+      "a1_p50": 0.42,
+      "energy_p50": 2321538,
+      "frac_energy_ge_1M": 0.64
+    },
+    "music_interior": {
+      "n": 1317794,
+      "rise_p10_p50_p90": [
+        -0.711,
+        -0.049,
+        0.773
+      ],
+      "rel_p10_p50_p90": [
+        -0.559,
+        0.253,
+        1.9
+      ],
+      "a1_p50": 0.243,
+      "energy_p50": 28686944,
+      "frac_energy_ge_1M": 1.0
+    },
+    "noise_interior": {
+      "n": 93489,
+      "rise_p10_p50_p90": [
+        -0.762,
+        0.035,
+        0.908
+      ],
+      "rel_p10_p50_p90": [
+        -0.45,
+        0.313,
+        1.522
+      ],
+      "a1_p50": 0.361,
+      "energy_p50": 10933631,
+      "frac_energy_ge_1M": 1.0
+    }
+  },
+  "auc_onset_local": {
+    "clean-onset_vs_lead_noise": {
+      "auc_rise": 0.9769,
+      "auc_rel": 0.844,
+      "auc_absd1": 0.9728,
+      "pos_n": 303,
+      "neg_n": 24037
+    },
+    "clean-onset_vs_music_int": {
+      "auc_rise": 0.9933,
+      "auc_rel": 0.8886,
+      "auc_absd1": 0.9862,
+      "pos_n": 303,
+      "neg_n": 1317794
+    },
+    "clean-onset_vs_noise_int": {
+      "auc_rise": 0.9933,
+      "auc_rel": 0.8928,
+      "auc_absd1": 0.9782,
+      "pos_n": 303,
+      "neg_n": 93489
+    },
+    "WEAK-onset_vs_lead_noise": {
+      "auc_rise": 0.9733,
+      "auc_rel": 0.7988,
+      "auc_absd1": 0.9635,
+      "pos_n": 196,
+      "neg_n": 24037
+    },
+    "WEAK-onset_vs_music_int": {
+      "auc_rise": 0.991,
+      "auc_rel": 0.8425,
+      "auc_absd1": 0.9798,
+      "pos_n": 196,
+      "neg_n": 1317794
+    },
+    "WEAK-onset_vs_noise_int": {
+      "auc_rise": 0.9915,
+      "auc_rel": 0.8469,
+      "auc_absd1": 0.9679,
+      "pos_n": 196,
+      "neg_n": 93489
+    },
+    "mixednoise-onset_vs_lead_noise": {
+      "auc_rise": 0.5941,
+      "auc_rel": 0.5452,
+      "auc_absd1": 0.6352,
+      "pos_n": 1232,
+      "neg_n": 24037
+    },
+    "mixedmusic-onset_vs_lead_music": {
+      "auc_rise": 0.5057,
+      "auc_rel": 0.4753,
+      "auc_absd1": 0.5183,
+      "pos_n": 1232,
+      "neg_n": 37679
+    },
+    "mixedmusic-onset_vs_music_int": {
+      "auc_rise": 0.5034,
+      "auc_rel": 0.4738,
+      "auc_absd1": 0.5142,
+      "pos_n": 1232,
+      "neg_n": 1317794
+    }
+  },
+  "definitions": {
+    "rise": "logE[t] - median(logE[t-4:t]) (causal, 4-frame history, 0 added delay)",
+    "rel": "logE[t] - p30(logE[t-30:t]) (causal, 30-frame history = 480 ms observation for floor)",
+    "a1": "|logE[t]-logE[t-1]|",
+    "weak_onset": "GT onset frame with energy < 1,000,000 (frozen ONSET_T)"
+  },
+  "causality_note": "all features use history only -> implementable streaming; rel floor needs a 30-frame (480 ms) circular buffer of log-energies, rise a 4-frame window.",
+  "gt_caveats": [
+    "mixed lead ends exactly at speech window start by construction; onset_mixed_* includes intra-utterance segment starts whose preceding frame is inside labelled speech",
+    "music/noise interiors are energy-gated (E>=1M) so they represent the frames a loudness onset WOULD fire on",
+    "labels heuristic (derived energy activity), not human"
+  ]
+}

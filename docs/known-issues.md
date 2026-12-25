@@ -197,3 +197,34 @@
 - Next (requires user go): Phase 10B.8 implementation of the M1(min-tracker)+M3 refined candidate
   + second onset-evidence dimension (NOT high-ZCR) -> RTL ladder + fresh gates; mixed-GT question
   routed to user decision.
+
+
+## Phase 10B.8 (2026-12-26) — refined candidates: B (PARTIAL IMPROVEMENT)
+
+- **FLOOR-1 — RESOLVED bounded:** F1 min-tracker (W128, k-th=8th multiset smallest) bounds floor
+  absorption (+179k) vs EMA F2 (+992k, rejected) and gated F3 (no tracking -> latch kept,
+  rejected). Music stuck 67->4, noise 60->24 (confirmation 919). docs/phase-10b.8-adaptive-floor.md.
+- **RELEASE-1 — H16 plateau + RC8 free gain:** hangover 16 frames zeroes clean event FA (887->0),
+  fragmentation (0.31->0.003), coverage 0.84->0.97; two-stage RELEASING confirm 8 cuts bg FA/h
+  ~17% at equal stuck; EV1 (release-vs-thr_on) is the fragmentation-gaming extreme (stuck 1 but
+  FA 1001/1054) -- documented, not adopted. docs/phase-10b.8-release-refinement.md.
+- **ONSET-EVIDENCE-1:** rise (E vs median pre-run history, causal 0-delay) onset-local AUC
+  0.97-0.99 clean/WEAK onsets vs loud background; ~0.50 mixed-music because the corpus has NO
+  physical jump at music-mixed onsets (construction fact, onset-features.json). RISE192F1H16 =
+  only full-dev family passing PG1+PG2+PG3+PG6 (bg FA 152/167<=B0, stuck 25/12<=0.6/0.8*B0,
+  pre_active<=0.55) BUT fails PG4/7/8 (mixed coverage 0.80->0.30; much-worse 43%): the onset
+  evidence trades music-mixed speech. R2=M3H16RC8 keeps coverage (0.84) without rise (PG6/PG8).
+  Frontier R1/R2 documented; NO config passes all PG gates (both stages, none hidden).
+  docs/phase-10b.8-onset-evidence.md, docs/phase-10b.8-mechanism-decision.md.
+- **AUDIT-1:** 10B.7 raw results re-verified (0 recompute mismatches; uniform denominators; subset
+  rule exact; static==frozen 69,844/0). "music stuck 25/41" clarified = per-condition 25/100 music,
+  41/99 noise (99 = declared build length filter). Two audit-script bugs found+documented in
+  docs/phase-10b.8-10b7-result-audit.md (10B.7 data untouched).
+- **PROCESS-LOG:** confirmation shortlist manifest revised once BEFORE any confirmation run
+  (v1 auto-ranking degenerate); original preserved as confirmation-shortlist-v1.json, revision
+  logged in the manifest. No gate relaxed after seeing results.
+- Hardware (s8): +~1.3-1.8x baseline est., zero multipliers for k=4/2 (shifts), no DSP/division;
+  sole design item = min-tracker representation (ring vs histogram), spec'd.
+  docs/phase-10b.8-hardware-feasibility.md.
+- Heldout-v2 SEALED untouched; frozen baseline/metrics/GT/protocols unchanged (hashes verified);
+  10B.4R-10B.7 outputs unmodified. Next = user scope decision (decision doc s3).

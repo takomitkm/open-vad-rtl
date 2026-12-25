@@ -1,0 +1,6 @@
+# per-recording.csv (explore ~6M + confirm ~4M) deterministic-regenerable:
+#   tools/venv/bin/python analysis/benchmark/run10b8_candidates.py --stage explore|confirm --jobs 6
+# aggregate.csv / gate_report_pg.json / configs.json / floor-diagnostics.json / shortlist+SHAs /
+# trajectories committed. (10B.6/10B.7 precedent.)
+exploratory/per-recording.csv
+confirmation/per-recording.csv

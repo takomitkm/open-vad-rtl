@@ -1,6 +1,29 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.7 — COMPLETE (B — PARTIAL MECHANISM EVIDENCE)
+## Current phase: Phase 10B.8 — COMPLETE (B — PARTIAL IMPROVEMENT; dual frontier R1/R2)
+
+- s1 10B.7 audit: recompute 0 mismatches, denominators uniform (music 100 / noise 99 declared),
+  static==frozen 69,844 comparisons 0 diffs; "25/41" = 25/100 music + 41/99 noise; audit-script
+  bugs logged; 10B.7 data untouched. docs/phase-10b.8-10b7-result-audit.md.
+- s2 floors: F1 min-tracker bounded absorption (EMA/gated variants rejected on evidence);
+  music stuck 67->4. docs/phase-10b.8-adaptive-floor.md.
+- s3 release: H16 plateau (clean FA 887->0, frag->0.003, cov 0.97), RC8 free gain, EV1 gaming
+  extreme documented. docs/phase-10b.8-release-refinement.md.
+- s4 second onset evidence: rise causal AUC 0.97-0.99 clean/weak, ~0.5 mixed-music = construction
+  fact; implemented as integer gate; results-10b.8-onset-evidence/.
+  docs/phase-10b.8-onset-evidence.md.
+- s5/s6/s7 unified runner (guard 0 mismatch; 39 cfg explore -> 11 frozen shortlist [one logged
+  pre-confirmation revision] -> 919 confirm write-once), PG-10b.8 gates (PG7 paired replaces
+  retired hard RG7; history RG/G untouched): NONE pass all PGs in either stage.
+  R1=RISE192F1H16 (PG1/2/3/6 pass; mixed-coverage fail), R2=M3H16RC8 (coverage+stability keepers).
+  candidate-sha256.json + trajectories/ (replay10b8.py). results-10b.8-mechanism-research/.
+- s8 hardware: +1.3-1.8x baseline, no multipliers (k=4/2 = shifts), no DSP; min-tracker ring vs
+  histogram is the only design item. docs/phase-10b.8-hardware-feasibility.md.
+- Decision B — PARTIAL IMPROVEMENT. RTL-spec scope per
+  docs/phase-10b.8-mechanism-decision.md; music-mixed onset gap needs user scope decision
+  (options a/b/c). No RTL written; heldout sealed & unread; frozen objects intact.
+
+## Previous phase: Phase 10B.7 — COMPLETE (B — PARTIAL MECHANISM EVIDENCE)
 
 - Research-only; frozen baseline/advanced/RTL/metrics/GT untouched (hashes re-verified);
   heldout-v2 SEALED, never opened; exploratory vs confirmation strictly separated (shortlist +

@@ -1,0 +1,120 @@
+{
+  "modulation_depth": {
+    "onset_clean": {
+      "n": 217,
+      "ratio_p10_p50_p90": [
+        0.203,
+        0.829,
+        1.23
+      ],
+      "s16_p50": 1.853
+    },
+    "onset_clean_weak": {
+      "n": 133,
+      "ratio_p10_p50_p90": [
+        0.177,
+        0.851,
+        1.232
+      ],
+      "s16_p50": 1.687
+    },
+    "onset_mixed_noise": {
+      "n": 1232,
+      "ratio_p10_p50_p90": [
+        0.274,
+        0.818,
+        1.204
+      ],
+      "s16_p50": 0.679
+    },
+    "onset_mixed_music": {
+      "n": 1232,
+      "ratio_p10_p50_p90": [
+        0.352,
+        0.797,
+        1.227
+      ],
+      "s16_p50": 0.525
+    },
+    "lead_noise_frames": {
+      "n": 11659,
+      "ratio_p10_p50_p90": [
+        0.416,
+        0.886,
+        1.18
+      ],
+      "s16_p50": 0.457
+    },
+    "lead_music_frames": {
+      "n": 18359,
+      "ratio_p10_p50_p90": [
+        0.345,
+        0.787,
+        1.224
+      ],
+      "s16_p50": 0.523
+    },
+    "speech_interior": {
+      "n": 26368,
+      "ratio_p10_p50_p90": [
+        0.294,
+        0.75,
+        1.182
+      ],
+      "s16_p50": 1.664
+    },
+    "music_interior": {
+      "n": 1313912,
+      "ratio_p10_p50_p90": [
+        0.328,
+        0.779,
+        1.229
+      ],
+      "s16_p50": 0.504
+    },
+    "noise_interior": {
+      "n": 89907,
+      "ratio_p10_p50_p90": [
+        0.505,
+        0.876,
+        1.148
+      ],
+      "s16_p50": 0.491
+    }
+  },
+  "auc": {
+    "clean-onset_vs_lead_noise": {
+      "auc_mod_ratio": 0.4374,
+      "auc_s16": 0.8421
+    },
+    "WEAK-onset_vs_lead_noise": {
+      "auc_mod_ratio": 0.44,
+      "auc_s16": 0.815
+    },
+    "WEAK-onset_vs_music_int": {
+      "auc_mod_ratio": 0.4718,
+      "auc_s16": 0.8284
+    },
+    "mixednoise-onset_vs_lead_noise": {
+      "auc_mod_ratio": 0.449,
+      "auc_s16": 0.6214
+    },
+    "mixedmusic-onset_vs_music_int": {
+      "auc_mod_ratio": 0.5062,
+      "auc_s16": 0.5171
+    },
+    "speech-int_vs_music-int": {
+      "auc_mod_ratio": 0.472,
+      "auc_s16": 0.8777
+    },
+    "speech-int_vs_noise-int": {
+      "auc_mod_ratio": 0.4008,
+      "auc_s16": 0.9045
+    }
+  },
+  "definitions": {
+    "s16": "std(logE trailing 16 frames) (256 ms, syllabic scale)",
+    "s64": "std(logE trailing 64 frames) (1.02 s)",
+    "ratio": "s16/s64 \u2014 local modulation concentration vs slower scale (causal)"
+  }
+}
