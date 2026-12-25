@@ -1,6 +1,68 @@
 # Roadmap Status
 
-## Current phase: Phase 10B — COMPLETE (PPA comparison, timing analysis, clock architecture, full-MUSAN addendum); stopped per Phase 10B stop condition
+## Current phase: Phase 10B.2 — COMPLETE (evaluation integrity repair, GT rebuild, re-evaluation, sampling-rate prep)
+
+- EVAL-1 done: `event_metrics_v2.py` (configurable matching rules, stuck-on views, canonical
+  `false_positive_frames_per_hour` + deprecated legacy alias preserved). 16 regression tests
+  (`test_event_metrics_v2.py`) all pass; legacy `test_event_metrics.py` 8/8 still pass.
+- EVAL-2 done: `prepare_corpus_v2.py` -> `prepared-v2/` (1120 entries; mixed GT now has
+  constructed pure-noise boundaries + utterance-relative activity labels; degenerate cases
+  flagged). v1 staging and all historical results untouched. Label audit in
+  `docs/phase-10b.2-ground-truth-audit.md`.
+- EVAL-3/4 done: `run_benchmark_v2.py` (single-read, parallel) -> `results-v2/`
+  (per-recording.csv 3360 rows = 1120 x 3 detectors, summary.csv/json with mean/median/P95/worst).
+  Tables + verdict: `docs/phase-10b.2-benchmark-results.md`.
+  Headline honest finding (TEST, event-level): the advanced candidate does NOT beat the baseline
+  on event false activations — noise-only 134.13 vs 107.3 /h, music-only 84.62 vs 16.53 /h;
+  its frame-FPR win (music 0.0784 vs 0.9911) comes with far more short false events and lower
+  mixed-condition event F1 (noise0 0.6511 vs 0.9126). It does cut stuck-on recordings on
+  noise-only (40 vs 87). Frame-level vs event-level give opposite rankings on some conditions —
+  the reason both are now reported separately.
+- SAMP-1 prepared (decision table only, product rate NOT chosen): `samp_experiment.py` measured
+  per-frame ZCR is near rate-robust 16k->8k (music p50 127->125), naive x2 threshold scaling
+  disproven (244 gates 0% of music), energy p50 halves, frame durations double; `eval_config.py`
+  scaffolds SPEC_16K (frozen) + SPEC_8K_START (requires dev revalidation). Full table:
+  `docs/phase-10b.2-sampling-rate-decision.md`.
+- Methodology doc: `docs/phase-10b.2-evaluation-methodology.md`. Known issues updated
+  (EVAL-1/2/3 FIXED, EVAL-4 RE-EVALUATED, SAMP-1 ANALYZED).
+- No RTL/algorithm/ASIC-config changes; dataset raw archives untouched.
+
+
+## Git state
+
+- Phase 10B state was committed and pushed on user request: root commit `1ec38a2`
+  ("Initial Open VAD RTL project import: Phase 3 baseline through Phase 10B", 229 files) on
+  branch `cloud/eda-bootstrap` → origin (`github.com/takomitkm/open-vad-rtl`).
+- Phase 10B.1 audit artifacts (4 docs + event_metrics.py/run_audit_eval.py/test_event_metrics.py
+  + results-audit/) and all Phase 10B.2 artifacts (metrics v2 + tests, corpus v2 prep + audit,
+  results-v2 benchmark, docs, known-issues/roadmap updates, SAMP-1 experiment + decision table)
+  are being committed as one independent commit on `cloud/eda-bootstrap` and pushed to origin,
+  per the user's Phase 10B.2 instruction (sections 6-7).
+
+## Phase 10B.1 result (completed 2026-12-23, independent audit, no RTL/algorithm change)
+
+- **Part A (eval integrity):** confirmed a metric bug — historical `false_alarms_per_hour` is
+  FP-frame-rate not event-rate (~2000× inflated; noise-only 220,405 frame-FA/h vs 108.47
+  event-FA/h). Added correct event metrics (`event_metrics.py`, `run_audit_eval.py`,
+  `test_event_metrics.py` 8/8 pass) and separated confusion tables in `results-audit/`. Found
+  mixed-condition GT is all-speech (no non-speech intervals) — a dataset limitation, documented.
+- **Part B (sampling consistency):** RTL/model/eval internally consistent at 16 kHz; PDM profiles
+  2.048 MHz/R128→16 kHz, 1.024 MHz/R128→8 kHz, 1.024 MHz/R64→16 kHz all correct. Flagged the
+  8 kHz (documented) vs 16 kHz (evaluated) product-rate mismatch (endpoint durations, zcr_max).
+- **Part C (electrical):** 290/585 "slew" = OpenSTA max-transition DRC vs fixed 0.75 ns limit,
+  input pins at 1.3–1.4 ns, independent of clock period; cap/fanout ≈0; distinct from physical
+  DRC (0) and setup/hold (clean ≥100 ns). Mis-scaled DRT target; correction options listed, none applied.
+- **Part D (power):** OpenSTA default-activity estimate in watts, no SAIF/VCD supplied (verified),
+  ≈∝ clock freq; NOT measured silicon, NOT representative of ~1/256 audio duty cycle. Relative use only.
+- Reports: `docs/phase-10b.1-evaluation-integrity.md`,
+  `docs/phase-10b.1-sampling-consistency.md`, `docs/phase-10b.1-electrical-constraints.md`,
+  `docs/phase-10b.1-power-assumptions.md`. Known issues updated (EVAL-1..4, SAMP-1, ELEC-1, PWR-1).
+- Stop: did NOT start Phase 10C, did NOT modify functional RTL or Phase 6 algorithm, did NOT begin
+  a second PDK. Awaiting human review of algorithm evidence and ASIC electrical constraints.
+
+---
+
+## Previous phase: Phase 10B — COMPLETE (PPA comparison, timing analysis, clock architecture, full-MUSAN addendum)
 
 - Phase 4.2 Parameter Safety and Verification Hardening: **COMPLETE, acceptance passed**
   (docs/phase-4.2-parameter-hardening.md; F1–F3 fixed with tool-portable checks; Python↔RTL

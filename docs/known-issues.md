@@ -40,5 +40,47 @@
 - Advanced formal harness has only a positive bounded proof (no negative control yet).
 - Real-audio RTL simulation is limited to a 4-recording × 120-frame subset; full-corpus RTL
   simulation was not run.
-- MUSAN noise subset still not extracted (archive download in progress); Phase 5/6/7 evaluation
-  non-speech is MUSAN music only.
+- ~~MUSAN noise subset not extracted~~ — RESOLVED in Phase 10B/10B.1: full archive verified
+  (gzip -t OK, 2050 entries, no unsafe paths/links) and noise subset (930 wav) extracted;
+  full-MUSAN evaluation in `analysis/benchmark/results-full/` and `results-audit/`.
+
+## Phase 10B.1 audit findings (2026-12-23) — statuses updated by Phase 10B.2 (2026-12-25)
+
+- **EVAL-1 (metric bug) — FIXED (10B.2):** `event_metrics_v2.py` exposes canonical
+  `false_positive_frames_per_hour` (value identical to the old number, explicitly labeled
+  frame-level) and true configurable event metrics (merge gap, short-event rules, 1:1
+  overlap matching, `false_events_per_hour`). Legacy alias kept, never re-pointed. 16-case
+  regression `test_event_metrics_v2.py` (incl. stuck-on/merge/boundary) — pass. Historical
+  `event_metrics.py`/`results-audit/` preserved. See `docs/phase-10b.2-evaluation-methodology.md`.
+- **EVAL-2 (dataset limitation) — FIXED (10B.2):** `prepare_corpus_v2.py` rebuilds mixed GT
+  with CONSTRUCTED pure-noise lead/tail (exact boundaries, offsets recorded) plus
+  utterance-relative activity labels (0.25×median, min-run/gap smoothing, degenerate cases
+  flagged not fabricated). v2 label audit shows mixed speech_frac p50≈0.6–0.7 (was 1.000),
+  all-one mixed = 0. v1 staging/results untouched. Residual limitation (derived labels, not
+  word-level; 57/80 clean files pause-free) documented in `docs/phase-10b.2-ground-truth-audit.md`.
+- **EVAL-3 (stuck-on edge case) — FIXED (10B.2):** v2 always reports event count AND
+  `false_active_ratio`, `fp_event_frame_mass`, `longest_false_activation_s`,
+  `detector_stuck_on`; never-turn-off cannot hide behind 1 event.
+- **EVAL-4 — RE-EVALUATED (10B.2) with corrected GT:** v2 benchmark pending final tables in
+  `docs/phase-10b.2-benchmark-results.md`.
+- **SAMP-1 (Part B) — ANALYZED (10B.2):** measured 8k-vs-16k features
+  (`samp_experiment.json`): per-frame ZCR is nearly rate-robust (music >122 fraction
+  71.7%→61.2%), the ×2 scaling model is DISPROVEN (scaled 244 would zero the gate — 0.0%
+  music frames above). Energy p50 halves; frame/latency durations double; EMA tau doubles
+  unless shift 5. 8k scaffold config in `eval_config.py` (revalidation required; NOT run
+  against test split). Decision prep: `docs/phase-10b.2-sampling-rate-decision.md`. Product
+  rate remains a USER decision.
+- **ELEC-1 (Part C):** unchanged status — mis-scaled DRT target; correction options listed,
+  none applied. `docs/phase-10b.1-electrical-constraints.md`.
+- **PWR-1 (Part D):** unchanged status — default-activity tool estimate; supply SAIF/VCD
+  before quoting absolute power. `docs/phase-10b.1-power-assumptions.md`.
+- **ELEC-1 (Part C):** 290 (baseline) / 585 (advanced) "max slew" are OpenSTA max-transition
+  design-rule hits against a fixed `MAX_TRANSITION_CONSTRAINT=0.75 ns` (absolute, not
+  clock-scaled); violators are gate input pins at 1.3–1.4 ns, cap/fanout violations ~0, and the
+  count is identical at 100/488 ns. NOT physical DRC (Magic/KLayout = 0) and NOT setup/hold
+  (clean ≥100 ns). Mis-scaled DRT target for a low-frequency audio core.
+  `docs/phase-10b.1-electrical-constraints.md`.
+- **PWR-1 (Part D):** reported power is OpenSTA default-activity estimate (no SAIF/VCD supplied,
+  verified empty), in watts, roughly ∝ clock frequency. Not measured silicon and not
+  representative of the ~1/256 duty-cycle audio workload. Treat as relative only; supply real
+  VCD/SAIF before quoting absolute power. `docs/phase-10b.1-power-assumptions.md`.
