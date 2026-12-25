@@ -1,6 +1,22 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.5 — COMPLETE (PASS — metrics & failure modes understood; diagnostics only)
+## Current phase: Phase 10B.6 — COMPLETE (C — NO FEASIBLE OPERATING POINT; mechanism research needed)
+
+- §0/§1: state verified at 44ae272; frozen baseline params + acceptance gates restored from repo
+  files (docs/phase-10b.6-frozen-baseline-and-gates.md); gate rationale noted as DATA-1-era.
+- §2/§3/§4: bounded 3-stage envelope (43+72+18 = 133 configs) on prepared-v3-dev only;
+  fast-FSM equivalence selftest vs frozen model 0 mismatches; results in
+  analysis/benchmark/results-10b.6-parameter-envelope/ (search-space, candidate-configs,
+  per-recording, aggregate, search-summary, sensitivity, stability).
+- Findings: 0/133 all-pass (G1 0/133; every G2+G3+G4+G5 passer is a never-release latch artefact:
+  music stuck 94-100/100); no threshold/counter/hysteresis region improves weak onsets AND
+  suppresses background starts; B0 unstable (neighbour delta up to 0.343).
+- Decision: C — recommend Phase 10B.7 (adaptive floor / separate onset-sustain / release-hangover
+  / modulation features). Constraints: no high-ZCR music gate; heldout sealed; add release/
+  fragmentation criterion to next protocol version; GATE-1 limitation recorded.
+- Heldout-v2 SEALED & never read; frozen RTL/model/params/GT/metrics untouched (hashes verified).
+
+## Previous phase: Phase 10B.5 — COMPLETE (PASS — metrics & failure modes understood; diagnostics only)
 
 - §1 re-check: aggregates recomputed from raw per-recording rows (22 groups, 0 mismatches vs
   results-v3-dev/summary.csv) — recheck-aggregates.json.

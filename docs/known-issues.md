@@ -153,3 +153,23 @@
   docs/phase-10b.5-hybrid-feasibility.md, results-10b.5-diagnostics/zcr-tails.json.
 - Next: baseline reparameterisation (option B) then, if fixed thresholds insufficient, onset/release
   mechanism redesign (option D). heldout-v2 SEALED & never evaluated; Phase 10B.4R results untouched.
+
+## Phase 10B.6 (2026-12-26) — parameter envelope verdict: C (NO FEASIBLE OPERATING POINT)
+
+- **PARAM-1 — CLOSED as C:** bounded envelope over the frozen FSM's 4 parameters (133 configs,
+  v3-dev only; fast-FSM == frozen-model selftest 0 mismatches) finds **0 configs passing all
+  frozen gates** — G1 mixed event recall >=0.90 @ every SNR passes 0/133 (absolute ceiling
+  0.70-0.76 only in configs exploding FA/h to 1668-2152). Weak-onset vs background separation is
+  a monotone trade with no sweet spot (<=65k: false-triggers 3-20% clean gaps & 87-97% background;
+  >=250k: misses 20-36% speech). The failures are therefore NOT merely DATA-1 mis-calibration:
+  the energy+FSM mechanism itself fails the goals => Phase 10B.7 mechanism research recommended.
+  docs/phase-10b.6-parameter-sensitivity.md, -feasibility-and-redesign-decision.md.
+- **GATE-1 — recorded limitation (gates NOT changed):** G2/G3/G4 as written can be satisfied by
+  a never-release detector (all 24 G2+G3+G4+G5 passers have music stuck-on 94-100/100 and negative
+  onset latencies). Next protocol version should add an explicit release/fragmentation criterion;
+  stuck-on/longest-FA/coverage must be reported alongside event FA/h.
+- Stability: B0 sits on a cliff (one-step neighbour delta clean event recall up to 0.343); the
+  only stable plateau is the never-release state.
+- Positive temporal fact for 10B.7: speech intermittency (GT gaps p50 17 frames, 377/378 >=3) vs
+  quasi-continuous loud music (below-250k fraction 4.55%) — envelope differs even where per-frame
+  energy levels fully overlap. High-ZCR music gate stays rejected (10B.5 §7).

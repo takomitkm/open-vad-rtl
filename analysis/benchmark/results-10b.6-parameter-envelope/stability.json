@@ -1,0 +1,1152 @@
+{
+  "S1_1000000_250000": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.8777,
+        "evt_recall_p10_p50_p90": [
+          0.6328,
+          1.0,
+          1.0
+        ],
+        "evt_recall_std": 0.1799,
+        "coverage_mean": 0.9296,
+        "fp_per_rec_mean": 1.812
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 15.08
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 3.222
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.6112,
+        "evt_recall_p10_p50_p90": [
+          0.25,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3181,
+        "coverage_mean": 0.9308,
+        "fp_per_rec_mean": 2.612
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.615,
+        "evt_recall_p10_p50_p90": [
+          0.2277,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3256,
+        "coverage_mean": 0.9576,
+        "fp_per_rec_mean": 3.138
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.5659,
+        "evt_recall_p10_p50_p90": [
+          0.1654,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3443,
+        "coverage_mean": 0.9642,
+        "fp_per_rec_mean": 1.625
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.5531,
+        "evt_recall_p10_p50_p90": [
+          0.1667,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3264,
+        "coverage_mean": 0.9662,
+        "fp_per_rec_mean": 1.462
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4841,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3667,
+          1.0
+        ],
+        "evt_recall_std": 0.3187,
+        "coverage_mean": 0.9902,
+        "fp_per_rec_mean": 0.3
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4728,
+        "evt_recall_p10_p50_p90": [
+          0.1625,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3209,
+        "coverage_mean": 0.9944,
+        "fp_per_rec_mean": 0.237
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4948,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.331,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.275
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4757,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3219,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.275
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.1422
+  },
+  "S1_1000000_1000": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.5348,
+        "evt_recall_p10_p50_p90": [
+          0.1803,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3066,
+        "coverage_mean": 0.9639,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 2.14
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.101
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.4778,
+        "evt_recall_p10_p50_p90": [
+          0.1111,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3301,
+        "coverage_mean": 0.9672,
+        "fp_per_rec_mean": 0.237
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4735,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3224,
+        "coverage_mean": 0.9882,
+        "fp_per_rec_mean": 0.25
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.4674,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3168,
+        "coverage_mean": 0.9875,
+        "fp_per_rec_mean": 0.325
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.459,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3176,
+        "coverage_mean": 0.9861,
+        "fp_per_rec_mean": 0.163
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4587,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.318,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.05
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.013
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.037
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0214
+  },
+  "S1_100000_1000": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.5371,
+        "evt_recall_p10_p50_p90": [
+          0.1803,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3102,
+        "coverage_mean": 0.9722,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 2.11
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.162
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.482,
+        "evt_recall_p10_p50_p90": [
+          0.1111,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3345,
+        "coverage_mean": 0.9797,
+        "fp_per_rec_mean": 0.25
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4749,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3215,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.325
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.4705,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3159,
+        "coverage_mean": 0.9906,
+        "fp_per_rec_mean": 0.388
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.459,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3176,
+        "coverage_mean": 0.9922,
+        "fp_per_rec_mean": 0.175
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4587,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.318,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.05
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.013
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.05
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0256
+  },
+  "S1_10000_1000": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.5424,
+        "evt_recall_p10_p50_p90": [
+          0.1803,
+          0.5,
+          1.0
+        ],
+        "evt_recall_std": 0.3087,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 2.17
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.273
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.4986,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3371,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.4
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4703,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3219,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.338
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.4752,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3227,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.487
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.4652,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3183,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.263
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4587,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.318,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.05
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.013
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.037
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0422
+  },
+  "S2_300000_1000_1_40": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.4573,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.319,
+        "coverage_mean": 0.9792,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.01
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.101
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 0.9927,
+        "fp_per_rec_mean": 0.087
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4578,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3187,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.025
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 0.9906,
+        "fp_per_rec_mean": 0.025
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.025
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0014
+  },
+  "S3_150000_1000_1_20": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.4685,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3142,
+        "coverage_mean": 0.9792,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.06
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.172
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.4679,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3168,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.237
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4592,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3179,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.2
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.458,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3186,
+        "coverage_mean": 0.9922,
+        "fp_per_rec_mean": 0.287
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.458,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3186,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.1
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0115
+  },
+  "S3_150000_1000_1_40": {
+    "per_condition": {
+      "clean": {
+        "n": 80,
+        "evt_recall_mean": 0.4573,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.319,
+        "coverage_mean": 0.9792,
+        "fp_per_rec_mean": 0.0
+      },
+      "music-only": {
+        "n": 100,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.02
+      },
+      "noise-only": {
+        "n": 99,
+        "evt_recall_mean": 0.0,
+        "evt_recall_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evt_recall_std": 0.0,
+        "coverage_mean": null,
+        "fp_per_rec_mean": 1.101
+      },
+      "noise20": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.087
+      },
+      "noise10": {
+        "n": 80,
+        "evt_recall_mean": 0.4578,
+        "evt_recall_p10_p50_p90": [
+          0.125,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3187,
+        "coverage_mean": 0.9969,
+        "fp_per_rec_mean": 0.025
+      },
+      "noise5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 0.9938,
+        "fp_per_rec_mean": 0.025
+      },
+      "noise0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.025
+      },
+      "music20": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music10": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music5": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      },
+      "music0": {
+        "n": 80,
+        "evt_recall_mean": 0.4564,
+        "evt_recall_p10_p50_p90": [
+          0.1236,
+          0.3333,
+          1.0
+        ],
+        "evt_recall_std": 0.3199,
+        "coverage_mean": 1.0,
+        "fp_per_rec_mean": 0.0
+      }
+    },
+    "mixed_evtrecall_snr_spread": 0.0014
+  },
+  "_perturbation": {
+    "S1_1000000_250000": {
+      "n_neighbours": 11,
+      "evt_recall_clean_delta_mean": 0.1061,
+      "evt_recall_clean_delta_max": 0.3429,
+      "detail": {
+        "S1_1000000_1000": {
+          "d_evt_recall_clean": 0.3429,
+          "d_music_FA_per_h": 202.4
+        },
+        "S1_1000000_3000": {
+          "d_evt_recall_clean": 0.2574,
+          "d_music_FA_per_h": 195.83
+        },
+        "S1_1000000_10000": {
+          "d_evt_recall_clean": 0.1785,
+          "d_music_FA_per_h": 179.87
+        },
+        "S1_10000000_250000": {
+          "d_evt_recall_clean": 0.1777,
+          "d_music_FA_per_h": 42.08
+        },
+        "S1_1000000_30000": {
+          "d_evt_recall_clean": 0.0864,
+          "d_music_FA_per_h": 159.07
+        }
+      }
+    },
+    "S1_1000000_1000": {
+      "n_neighbours": 16,
+      "evt_recall_clean_delta_mean": 0.1513,
+      "evt_recall_clean_delta_max": 0.3844,
+      "detail": {
+        "S1_1000000_1000000": {
+          "d_evt_recall_clean": 0.3844,
+          "d_music_FA_per_h": 497.23
+        },
+        "S2_1000000_1000000_3_5": {
+          "d_evt_recall_clean": 0.3844,
+          "d_music_FA_per_h": 497.23
+        },
+        "S1_1000000_250000": {
+          "d_evt_recall_clean": 0.3429,
+          "d_music_FA_per_h": 202.4
+        },
+        "S1_1000000_300000": {
+          "d_evt_recall_clean": 0.3429,
+          "d_music_FA_per_h": 225.86
+        },
+        "S1_1000000_100000": {
+          "d_evt_recall_clean": 0.3136,
+          "d_music_FA_per_h": 107.46
+        }
+      }
+    },
+    "S1_100000_1000": {
+      "n_neighbours": 12,
+      "evt_recall_clean_delta_mean": 0.0705,
+      "evt_recall_clean_delta_max": 0.2746,
+      "detail": {
+        "S1_100000_100000": {
+          "d_evt_recall_clean": 0.2746,
+          "d_music_FA_per_h": 119.34
+        },
+        "S1_100000_30000": {
+          "d_evt_recall_clean": 0.2105,
+          "d_music_FA_per_h": 48.96
+        },
+        "S1_100000_10000": {
+          "d_evt_recall_clean": 0.1385,
+          "d_music_FA_per_h": 25.03
+        },
+        "S1_100000_3000": {
+          "d_evt_recall_clean": 0.0709,
+          "d_music_FA_per_h": 6.26
+        },
+        "S1_10000000_1000": {
+          "d_evt_recall_clean": 0.065,
+          "d_music_FA_per_h": 1.25
+        }
+      }
+    },
+    "S1_10000_1000": {
+      "n_neighbours": 10,
+      "evt_recall_clean_delta_mean": 0.0406,
+      "evt_recall_clean_delta_max": 0.1486,
+      "detail": {
+        "S1_10000_10000": {
+          "d_evt_recall_clean": 0.1486,
+          "d_music_FA_per_h": 27.84
+        },
+        "S1_10000_3000": {
+          "d_evt_recall_clean": 0.0786,
+          "d_music_FA_per_h": 7.67
+        },
+        "S1_10000000_1000": {
+          "d_evt_recall_clean": 0.0703,
+          "d_music_FA_per_h": 0.31
+        },
+        "S2_10000000_1000_3_5": {
+          "d_evt_recall_clean": 0.0703,
+          "d_music_FA_per_h": 0.31
+        },
+        "S1_30000_1000": {
+          "d_evt_recall_clean": 0.0095,
+          "d_music_FA_per_h": 0.62
+        }
+      }
+    },
+    "S2_300000_1000_1_40": {
+      "n_neighbours": 14,
+      "evt_recall_clean_delta_mean": 0.0284,
+      "evt_recall_clean_delta_max": 0.1724,
+      "detail": {
+        "S2_300000_1000_1_1": {
+          "d_evt_recall_clean": 0.1724,
+          "d_music_FA_per_h": 35.82
+        },
+        "S2_300000_1000_1_3": {
+          "d_evt_recall_clean": 0.0906,
+          "d_music_FA_per_h": 17.98
+        },
+        "S2_300000_1000_1_5": {
+          "d_evt_recall_clean": 0.0673,
+          "d_music_FA_per_h": 7.04
+        },
+        "S2_300000_1000_1_10": {
+          "d_evt_recall_clean": 0.0231,
+          "d_music_FA_per_h": 2.66
+        },
+        "S2_10000000_1000_1_40": {
+          "d_evt_recall_clean": 0.0203,
+          "d_music_FA_per_h": 0.0
+        }
+      }
+    },
+    "S3_150000_1000_1_20": {
+      "n_neighbours": 7,
+      "evt_recall_clean_delta_mean": 0.008,
+      "evt_recall_clean_delta_max": 0.0274,
+      "detail": {
+        "S2_10000000_1000_1_20": {
+          "d_evt_recall_clean": 0.0274,
+          "d_music_FA_per_h": 0.16
+        },
+        "S3_150000_1000_1_40": {
+          "d_evt_recall_clean": 0.0112,
+          "d_music_FA_per_h": 0.63
+        },
+        "S3_150000_500_1_20": {
+          "d_evt_recall_clean": 0.0112,
+          "d_music_FA_per_h": 0.16
+        },
+        "S3_150000_2000_1_20": {
+          "d_evt_recall_clean": 0.0061,
+          "d_music_FA_per_h": 0.16
+        },
+        "S2_300000_1000_1_20": {
+          "d_evt_recall_clean": 0.0,
+          "d_music_FA_per_h": 0.16
+        }
+      }
+    },
+    "S3_150000_1000_1_40": {
+      "n_neighbours": 7,
+      "evt_recall_clean_delta_mean": 0.0046,
+      "evt_recall_clean_delta_max": 0.0203,
+      "detail": {
+        "S2_10000000_1000_1_40": {
+          "d_evt_recall_clean": 0.0203,
+          "d_music_FA_per_h": 0.15
+        },
+        "S3_150000_1000_1_20": {
+          "d_evt_recall_clean": 0.0112,
+          "d_music_FA_per_h": 0.63
+        },
+        "S3_150000_500_1_40": {
+          "d_evt_recall_clean": 0.0009,
+          "d_music_FA_per_h": 0.0
+        },
+        "S2_300000_1000_1_40": {
+          "d_evt_recall_clean": 0.0,
+          "d_music_FA_per_h": 0.15
+        },
+        "S3_150000_2000_1_40": {
+          "d_evt_recall_clean": 0.0,
+          "d_music_FA_per_h": 0.0
+        }
+      }
+    }
+  }
+}

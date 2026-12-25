@@ -1,0 +1,5 @@
+# per-recording.csv (18 MB, 133 configs x 919 rows) is deterministic-regenerable raw evidence:
+#   tools/venv/bin/python analysis/benchmark/param10b6_envelope.py --jobs 6
+# aggregate.csv / search-summary.json / stability.json / sensitivity.json (committed) are
+# derived from it; kept out of git for disk hygiene (user directive 2026-12-25/26).
+per-recording.csv
