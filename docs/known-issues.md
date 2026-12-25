@@ -61,19 +61,20 @@
 - **EVAL-3 (stuck-on edge case) — FIXED (10B.2):** v2 always reports event count AND
   `false_active_ratio`, `fp_event_frame_mass`, `longest_false_activation_s`,
   `detector_stuck_on`; never-turn-off cannot hide behind 1 event.
-- **EVAL-4 — RE-EVALUATED (10B.2) with corrected GT:** v2 benchmark pending final tables in
-  `docs/phase-10b.2-benchmark-results.md`.
+- **EVAL-4 — RESOLVED (10B.3):** re-evaluation completed on the independent held-out set.
+  Tables: `docs/phase-10b.2-benchmark-results.md` (previously-informed splits) and
+  `docs/phase-10b.3-heldout-results.md` (final, openvad-final-heldout-v1). Verdict consistent
+  across both corpora: advanced candidate rejected as drop-in (event FA/h and event recall
+  regressions; stuck-on wins confirmed), baseline retained as frozen reference. Decision and
+  hybrid admission gates: `docs/phase-10b.3-algorithm-decision.md`.
 - **SAMP-1 (Part B) — ANALYZED (10B.2):** measured 8k-vs-16k features
   (`samp_experiment.json`): per-frame ZCR is nearly rate-robust (music >122 fraction
   71.7%→61.2%), the ×2 scaling model is DISPROVEN (scaled 244 would zero the gate — 0.0%
   music frames above). Energy p50 halves; frame/latency durations double; EMA tau doubles
   unless shift 5. 8k scaffold config in `eval_config.py` (revalidation required; NOT run
   against test split). Decision prep: `docs/phase-10b.2-sampling-rate-decision.md`. Product
-  rate remains a USER decision.
-- **ELEC-1 (Part C):** unchanged status — mis-scaled DRT target; correction options listed,
-  none applied. `docs/phase-10b.1-electrical-constraints.md`.
-- **PWR-1 (Part D):** unchanged status — default-activity tool estimate; supply SAIF/VCD
-  before quoting absolute power. `docs/phase-10b.1-power-assumptions.md`.
+  rate remains a USER decision. 10B.3 note: held-out corpus is native 16 kHz from source
+  (no resampling); rate neutrality argument unchanged.
 - **ELEC-1 (Part C):** 290 (baseline) / 585 (advanced) "max slew" are OpenSTA max-transition
   design-rule hits against a fixed `MAX_TRANSITION_CONSTRAINT=0.75 ns` (absolute, not
   clock-scaled); violators are gate input pins at 1.3–1.4 ns, cap/fanout violations ~0, and the

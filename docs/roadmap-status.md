@@ -1,6 +1,39 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.2 — COMPLETE (evaluation integrity repair, GT rebuild, re-evaluation, sampling-rate prep)
+## Current phase: Phase 10B.3 — COMPLETE (baseline freeze, independent held-out set, final re-evaluation)
+
+- Baseline formally frozen (docs/phase-10b.3-baseline-freeze.md): RTL/model/params/config all
+  extracted from source at commit `5b1b7bd` with SHA-256 + git blob hashes; full freeze regression
+  green (run-tests 0, edge tb PASS, params 0-fail, cocotb 7/7 bit-exact, formal vad_formal PASSED /
+  vad_formal_bad FAILED-as-required, xprop PASS). Baseline is now a READ-ONLY reference; any future
+  improvement must be an independent candidate under the identical protocol.
+- Dataset independence audited (docs/phase-10b.3-dataset-independence.md): dev-clean-only source;
+  20 speakers / 200 music / 519 noise stems fully exposed to development (tuning + selection);
+  classified TRAINING/DEV/PREVIOUSLY_EXPOSED_TEST. Fresh pool proven unused (0 id leaks).
+- Independent FINAL held-out set built (openvad-final-heldout-v1): `analysis/datasets/
+  build_final_testset.py` -> `~/workspace/_openvad_mig/datasets/prepared-final/` — 20 FRESH speakers,
+  460/730 fresh musan pools; 919 entries (clean 80, music-only 100, noise-only 99, mixed 640),
+  split="final" (no tuning split). Build-time speaker/utterance/stem disjointness assertions pass;
+  immutable (refuses overwrite); versioned with builder+recipe SHA-256 + manifest sha256.
+- Held-out GT audited (docs/phase-10b.3-gt-audit-heldout.md): heuristic derived labels declared as
+  such (NOT human annotation); constructive mixed boundaries verified all-zero (640/640);
+  smoothing edge cost bounded (max Δ 0.0567, 3/80 files).
+- Protocol frozen BEFORE the run (docs/phase-10b.3-final-test-protocol.md): detectors hash-pinned,
+  EventMatchConfig adopted verbatim from 10B.2, mean/median/P95/worst aggregates, pre-registered
+  adoption gates.
+- Final held-out evaluation DONE (docs/phase-10b.3-heldout-results.md; results-final/):
+  Baseline vs Advanced vs WebRTC on identical audio/labels. Verdict (all 3 gates FAIL for advanced):
+  music-only event FA/h 15.98 -> 139.02, noise-only 171.5 -> 230.3, mixed event recall floor
+  0.8831 -> 0.4796; advanced's REAL wins (music stuck-on 99 -> 0, noise longest-FA worst 398 -> 37 s,
+  frame-FPR collapse) confirmed but insufficient. Advanced REJECTED as drop-in; baseline stays reference.
+  Consistency: same direction as previously-informed 10B.2 test split -> prior exposure not biasing.
+- Algorithm decision + Hybrid admission gates: docs/phase-10b.3-algorithm-decision.md.
+- Sampling rate: 16 kHz is the frozen EVALUATION reference, NOT declared as product spec; held-out
+  corpus is native 16 kHz (no resampling of raw audio). Product rate remains a USER decision.
+- No RTL / algorithm / ASIC-config change (git diff vs 5b1b7bd on rtl/ model/ asic/ scripts/ empty);
+  all historical results + raw archives untouched.
+
+## Previous phase: Phase 10B.2 — COMPLETE (evaluation integrity repair, GT rebuild, re-evaluation, sampling-rate prep)
 
 - EVAL-1 done: `event_metrics_v2.py` (configurable matching rules, stuck-on views, canonical
   `false_positive_frames_per_hour` + deprecated legacy alias preserved). 16 regression tests
@@ -37,7 +70,9 @@
   + results-audit/) and all Phase 10B.2 artifacts (metrics v2 + tests, corpus v2 prep + audit,
   results-v2 benchmark, docs, known-issues/roadmap updates, SAMP-1 experiment + decision table)
   are being committed as one independent commit on `cloud/eda-bootstrap` and pushed to origin,
-  per the user's Phase 10B.2 instruction (sections 6-7).
+  per the user's Phase 10B.2 instruction (sections 6-7). (Done: commit `5b1b7bd`, pushed.)
+- Phase 10B.3 artifacts (freeze/independence/GT-audit/protocol/held-out-results/decision docs,
+  build+audit scripts, results-final/) form their own independent commit per spec §12.
 
 ## Phase 10B.1 result (completed 2026-12-23, independent audit, no RTL/algorithm change)
 
