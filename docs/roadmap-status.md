@@ -1,6 +1,32 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.3 — COMPLETE (baseline freeze, independent held-out set, final re-evaluation)
+## Current phase: Phase 10B.4 — STOPPED / BLOCKED (DATA-1: audio loader corruption; verdict: INCONCLUSIVE)
+
+- §0 state verified (`cloud/eda-bootstrap`, HEAD `c4cced0`, origin in sync).
+- §1 split design + build done: remaining speaker-isolated pool audited (1,314 flac / 20 speakers,
+  360 music, 631 noise — the 10B.3 note's 2,623 included exposed-speaker flac); `prepared-hybrid-dev`
+  and `prepared-holdout-v2` built (919 entries each), isolation intersections empty (speaker /
+  utterance / stem) vs dev, history, ho-v1 utterances+stems (only ho-v1 speaker identity overlap,
+  documented boundary condition). heldout-v2 SEALED (never evaluated).
+- **BLOCKER DATA-1 found during dev feature exploration: ALL prepared corpora since Phase 5
+  contain distorted audio** (`load_mono16k` divides left-aligned int32 PCM_16 by 256 instead of
+  65536 → `int16((sample*256) mod 65536)`; only low 8 bits survive; verified bit-exact in
+  prepared/, prepared-v2/, prepared-final/, prepared-hybrid-dev/, prepared-holdout-v2/).
+  Details/evidence: `docs/phase-10b.4-blocker-audio-corruption.md`.
+- Consequence: all audio-driven evaluation evidence from Phases 5–10B.3 (baseline/advanced/
+  WebRTC metrics, candidate tuning, sampling experiment, heldout-v1 results, adoption decision)
+  is invalid as detector evidence; the RTL/model freeze and bit-exact/formal/synth checks remain
+  valid (content-independent). Phase 10B.3's heldout evaluation verdict is marked
+  INVALIDATED-EVIDENCE (artifacts kept, not modified).
+- Phase 10B.4 stopped before Hybrid design / tuning / gates. No RTL/algorithm/ASIC changes,
+  no heldout-v2 evaluation, no modification of frozen baseline/heldout-v1/protocol/history.
+- Deliverables: `docs/phase-10b.4-data-split.md` (QUARANTINED banner),
+  `docs/phase-10b.4-heldout-v2-seal.md` (SEALED+QUARANTINED), blocker doc, known-issues DATA-1.
+  `build_hybrid_splits.py`, `hybrid_explore.py`, `results-hybrid-10b.4/` kept as pre-fix evidence.
+- **Next action requires user decision** (loader fix + rebuild scope, treatment of heldout-v1
+  and historical results). Do not resume tuning until resolved.
+
+## Previous phase: Phase 10B.3 — COMPLETE formally; evaluation evidence INVALIDATED by DATA-1
 
 - Baseline formally frozen (docs/phase-10b.3-baseline-freeze.md): RTL/model/params/config all
   extracted from source at commit `5b1b7bd` with SHA-256 + git blob hashes; full freeze regression

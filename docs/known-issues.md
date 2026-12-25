@@ -85,3 +85,19 @@
   verified empty), in watts, roughly ∝ clock frequency. Not measured silicon and not
   representative of the ~1/256 duty-cycle audio workload. Treat as relative only; supply real
   VCD/SAIF before quoting absolute power. `docs/phase-10b.1-power-assumptions.md`.
+
+## Phase 10B.4 blocker (2026-12-25) — DATA-1 OPEN
+
+- **DATA-1 (audio loader corruption — OPEN, phase blocker):** `load_mono16k` in
+  `analysis/datasets/prepare_corpus.py` / `prepare_corpus_v2.py` / `build_final_testset.py`
+  reads PCM_16 with `sf.read(dtype="int32")` (left-aligned, i.e. `i16 << 16`) and then divides
+  by 256 instead of 65536 before `astype(np.int16)`. The stored `.npy` audio is the 2^16 wrap
+  `int16((sample*256) mod 65536)` — only the low 8 bits of each sample survive. Verified
+  bit-exact across `prepared/`, `prepared-v2/`, `prepared-final/`, `prepared-hybrid-dev/`,
+  `prepared-holdout-v2/` (stored RMS ~17k-19k like uniform noise vs true 2k-13k; envelope
+  correlation low). **ALL audio-driven evidence from Phase 5 through 10B.3 (v1/v2 results,
+  candidate research, sampling experiment, GT audits, heldout-v1 evaluation and the 10B.3
+  adoption decision) was computed on corrupted audio and is INVALID as evidence about the
+  detectors; the model/RTL freeze and RTL↔model bit-exact checks are content-independent and
+  remain valid.** See `docs/phase-10b.4-blocker-audio-corruption.md`. Fix: `sf.read(dtype="int16")`
+  or `i32 >> 16` / `/65536.0`; rebuild corpora as new versions. Awaiting user decision.

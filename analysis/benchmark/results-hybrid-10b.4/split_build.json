@@ -1,0 +1,110 @@
+{
+  "dev": {
+    "dataset_version": "openvad-hybrid-dev-v1",
+    "split_name": "dev",
+    "built_utc": "2026-12-25",
+    "builder": "analysis/datasets/build_hybrid_splits.py",
+    "builder_sha256": "804567dbe14936797be6f070159f6d9396abd4e6e15ebce57639f4d143250787",
+    "recipe_parent_sha256": "0edc571f1f304c1415fedda9c4a47f929627700d9fe074af7414d789fd538ab1",
+    "salt": "open-vad-rtl-phase10b.4",
+    "constants": {
+      "ACT_REL": 0.25,
+      "ACT_MIN_RUN": 3,
+      "FRAME": 256,
+      "MIX_LEAD_S": 2.0,
+      "MIX_TAIL_S": 2.0,
+      "SNRS": [
+        20.0,
+        10.0,
+        5.0,
+        0.0
+      ],
+      "SR": 16000,
+      "UTTS_PER_SPK": 8
+    },
+    "speakers": [
+      "5338",
+      "5694",
+      "6295",
+      "6313",
+      "6319",
+      "6345",
+      "777",
+      "8297",
+      "84",
+      "8842"
+    ],
+    "entries": 919,
+    "n_clean": 80,
+    "n_music_only": 100,
+    "n_noise_only": 99,
+    "n_mixed": 640,
+    "manifest_sha256": "7cb5c51c762aeef0c92f0d29e89d8b286b89b8270cd493ecaa0a6db53d7e3742",
+    "sealed": false
+  },
+  "heldout_v2": {
+    "dataset_version": "openvad-hybrid-heldout-v2-v1",
+    "split_name": "heldout-v2",
+    "built_utc": "2026-12-25",
+    "builder": "analysis/datasets/build_hybrid_splits.py",
+    "builder_sha256": "804567dbe14936797be6f070159f6d9396abd4e6e15ebce57639f4d143250787",
+    "recipe_parent_sha256": "0edc571f1f304c1415fedda9c4a47f929627700d9fe074af7414d789fd538ab1",
+    "salt": "open-vad-rtl-phase10b.4",
+    "constants": {
+      "ACT_REL": 0.25,
+      "ACT_MIN_RUN": 3,
+      "FRAME": 256,
+      "MIX_LEAD_S": 2.0,
+      "MIX_TAIL_S": 2.0,
+      "SNRS": [
+        20.0,
+        10.0,
+        5.0,
+        0.0
+      ],
+      "SR": 16000,
+      "UTTS_PER_SPK": 8
+    },
+    "speakers": [
+      "3576",
+      "3752",
+      "3853",
+      "422",
+      "5536",
+      "5895",
+      "6241",
+      "652",
+      "7850",
+      "7976"
+    ],
+    "entries": 919,
+    "n_clean": 80,
+    "n_music_only": 100,
+    "n_noise_only": 99,
+    "n_mixed": 640,
+    "manifest_sha256": "bff9c11bbbb240291afec7db8240652ac2530c4011211eaa49d5e493fb49754e",
+    "sealed": true
+  },
+  "isolation_proof": {
+    "dev_vs_ho2_speakers": 0,
+    "dev_vs_ho2_utterances": 0,
+    "dev_vs_ho2_stems": 0,
+    "dev_vs_history_speakers": 0,
+    "ho2_vs_history_speakers": 0,
+    "dev_vs_history_utterances": 0,
+    "ho2_vs_history_utterances": 0,
+    "dev_vs_history_stems": 0,
+    "ho2_vs_history_stems": 0,
+    "dev_vs_ho1_utterances": 0,
+    "ho2_vs_ho1_utterances": 0,
+    "dev_vs_ho1_stems": 0,
+    "ho2_vs_ho1_stems": 0,
+    "dev_vs_ho1_speakers": 10,
+    "ho2_vs_ho1_speakers": 10
+  },
+  "remaining_pool": {
+    "flac": 1314,
+    "music": 360,
+    "noise": 631
+  }
+}
