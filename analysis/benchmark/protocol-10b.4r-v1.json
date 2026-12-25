@@ -1,0 +1,71 @@
+{
+  "protocol_id": "protocol-10b.4r-v1",
+  "frozen_utc": "2026-12-25",
+  "status": "FROZEN_BEFORE_RUN",
+  "scope": "re-validation of the frozen Baseline and the frozen Advanced detectors on the corrected-audio dev split (prepared-v3-dev); the final heldout (prepared-v3-heldout-v2) is SEALED and NOT evaluated in this phase",
+  "data": {
+    "staging": "~/workspace/_openvad_mig/datasets/prepared-v3-dev",
+    "dataset_version": "openvad-v3-dev-v1",
+    "manifest_sha256": "e6a768096d3256ec382d00929fafefe59b623d6aae8e65700a579c5308ba5b9b",
+    "loader_sha256": "3369215e8b573d5ecd0b9577bb541b775ca476fbaf86544a63c6699195338db6",
+    "split": "dev",
+    "input_dtype": "int16",
+    "sampling_rate_hz": 16000,
+    "frame_samples": 256,
+    "frame_ms": 16.0
+  },
+  "detectors": {
+    "pcm-default": {
+      "role": "frozen baseline",
+      "driver": "analysis/benchmark/run_benchmark_v2.py:pcm_default_predict",
+      "rtl": "rtl/pcm_vad.sv",
+      "rtl_sha256": "42b723f27c8023843b71d4e156da02121b16d130855bc2aee50f7a3e2f1525a3",
+      "model": "model/pcm_vad_model.py",
+      "model_sha256": "65085983d2df938abf17dd69545071a0a4726aafbd15299ce03b147f9986624d",
+      "params": {"frame_len": 256, "sample_width": 16, "onset_thresh": 1000000,
+                 "offset_thresh": 250000, "onset_frames": 3, "offset_frames": 5}
+    },
+    "candidate-fixed": {
+      "role": "frozen advanced candidate (previous rejection rested on corrupted audio; re-measured here)",
+      "driver": "analysis/benchmark/run_benchmark_v2.py:candidate_fixed_predict",
+      "model": "model/candidate_vad.py",
+      "model_sha256": "c365297a47c169762da6d18ab6fef7ba16d9b00445420f85bb23426c0200e6d3",
+      "feature_module": "analysis/benchmark/run_candidates.py",
+      "feature_sha256": "2380fe44d59434ae3369bcac77a5bcac337a8f66b5432b566893831e66974585",
+      "params": {"frame_len": 256, "onset_thresh": 1000000, "offset_thresh": 250000,
+                 "zcr_max": 122, "mod_shift": 3, "ema_shift": 6,
+                 "onset_frames": 3, "offset_frames": 5}
+    }
+  },
+  "metrics": {
+    "module": "analysis/benchmark/event_metrics_v2.py",
+    "sha256": "3ee959e1c45bef1e89cb8fff2f2894a96b86d27ab1818e2db3a0dacf51a55294",
+    "event_match_config": {"min_event_frames": 3, "merge_gap_frames": 5,
+                           "min_pred_event_frames": 3, "overlap_ratio": 0.5,
+                           "onset_tol_ms": 320.0, "offset_tol_ms": 500.0,
+                           "stuck_on_min_nonspeech": 30, "stuck_on_frac": 0.5},
+    "frame_level": ["frame_precision", "frame_recall", "frame_f1", "frame_fpr", "fp_frames_total",
+                    "false_positive_frames_per_hour (canonical frame-level: FP frames * 3600 / eval seconds; pooled = sum fp_frames * 3600 / sum seconds_eval)"],
+    "event_level": ["gt_events", "pred_events", "tp_events", "fp_events", "fn_events",
+                    "event_precision", "event_recall", "event_f1", "false_events_per_hour (pooled fp_events * 3600 / sum seconds_eval)",
+                    "false_active_ratio", "longest_false_activation_s", "detector_stuck_on",
+                    "onset_lat_ms_{mean,median,p95}", "offset_lat_ms_{mean,median,p95}"]
+  },
+  "aggregation": {
+    "per_recording_rows": "analysis/benchmark/results-v3-dev/per-recording.csv",
+    "per_condition_x_detector": "analysis/benchmark/results-v3-dev/summary.{csv,json}",
+    "aggregates": "means of per-recording precision/recall/F1/FPR; pooled false_events_per_hour and false_positive_frames_per_hour; distribution (mean/median/P95/worst) over recordings of false_active_ratio, longest_false_activation_s, onset_latency_ms_mean, offset_latency_ms_mean; stuck_on_records count; gt_too_short_dropped and one_to_many totals",
+    "missing_values": "null latencies excluded from that distribution (counts visible in per-recording rows); no imputation"
+  },
+  "runner": {
+    "script": "analysis/benchmark/run_v3_eval.py",
+    "sha256": "5677a13a68642a7bef29d7fe781dc6b1dc6930b4cadfb8ad1514f2d08897c3db",
+    "command": "tools/venv/bin/python analysis/benchmark/run_v3_eval.py --staging ~/workspace/_openvad_mig/datasets/prepared-v3-dev --out analysis/benchmark/results-v3-dev --split dev --jobs 6"
+  },
+  "failure_conditions": ["manifest sha256 mismatch per file", "file length/dtype mismatch",
+                          "empty or missing condition group", "missing detector output"],
+  "rules": ["no tuning of any parameter", "no evaluation on heldout data",
+            "identical audio / GT / frame alignment / metrics for both detectors",
+            "historical results are NOT rewritten; legacy corpora and results remain INVALIDATED evidence"],
+  "change_control": "Any change to this protocol requires a new protocol version; different protocol versions are never merged in one table."
+}

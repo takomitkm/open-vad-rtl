@@ -101,3 +101,30 @@
   detectors; the model/RTL freeze and RTL↔model bit-exact checks are content-independent and
   remain valid.** See `docs/phase-10b.4-blocker-audio-corruption.md`. Fix: `sf.read(dtype="int16")`
   or `i32 >> 16` / `/65536.0`; rebuild corpora as new versions. Awaiting user decision.
+
+## Phase 10B.4R (2026-12-25) — DATA-1 FIXED, legacy audio-driven evidence INVALIDATED
+
+- **DATA-1 — FIXED (10B.4R):** corrected loader `analysis/datasets/audio_io.py`
+  (`pcm16-direct-v1`, SHA `3369215e…`): `sf.read(dtype="int16")` direct, validates
+  PCM_16/16 kHz/mono, raises typed `AudioFormatError` otherwise; 27 unit checks pass
+  (`analysis/datasets/test_audio_io.py`). Full audio-path audit in
+  `docs/phase-10b.4r-ingestion-audit.md` (all raw sources are PCM_16/16 kHz/mono; loader bug
+  was the only scaling path). Rebuilt all four corpora as NEW versions with per-entry source
+  provenance and object-set checks: `prepared-v3`, `prepared-v3-dev`,
+  `prepared-v3-heldout-v1`, `prepared-v3-heldout-v2` (SEALED, never evaluated).
+  Root-cause history preserved in `docs/phase-10b.4-blocker-audio-corruption.md`.
+- **INVALIDATED_FOR_AUDIO-DRIVEN_PERFORMANCE_EVIDENCE:** legacy corpora (`prepared*` old dirs)
+  and all audio-driven results from Phase 5–10B.3 (`results*`, `results-v2`, `results-final`,
+  GT audits) remain on disk read-only but are void as detector evidence. Old builder scripts
+  kept intentionally (they document the bug; do not reuse them). Content-independent evidence
+  (RTL/model hashes, cocotb bit-exact, parameter tests, formal, X-prop, synthesis, identity
+  isolation audit) stays valid; no RTL/model/ASIC change in 10B.4R.
+- Re-validation on corrected dev (protocol-10b.4r-v1, spec SHA `b1fbb33a…`,
+  manifest `e6a76809…`): baseline table `docs/phase-10b.4r-baseline-results.md` (e.g. clean
+  event F1 0.746, mixed event recall 0.47–0.62, music-only stuck-on 67/100, longest FA worst
+  962 s); advanced (frozen) equals baseline because zcr_max=122 (tuned on corrupted audio,
+  ZCR≈127) never fires on real audio (clean/music ZCR p50 4–12) —
+  `docs/phase-10b.4r-advanced-results.md`. Old numbers must not be tabulated with these.
+- Heldout-v2 sealed (manifest `25e6dd39…`, 919 entries, 10 speakers) and NOT run. No Hybrid
+  design/tuning, no Phase 10C. Next: user review; candidate/Hybrid work would be fresh on
+  corrected dev with new pre-registered gates.

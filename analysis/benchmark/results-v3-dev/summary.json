@@ -1,0 +1,1058 @@
+[
+  {
+    "condition": "clean",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 588.4,
+    "seconds_eval": 588.4,
+    "frame_f1_mean": 0.8964,
+    "frame_recall_mean": 0.8423,
+    "frame_precision_mean": 0.9767,
+    "frame_fpr_mean": 0.0892,
+    "fp_frames_total": 721,
+    "false_positive_frames_per_hour": 4411.5,
+    "fp_events_total": 145,
+    "tp_events_total": 262,
+    "fn_events_total": 46,
+    "false_events_per_hour_pooled": 887.2,
+    "event_precision_mean": 0.7059,
+    "event_recall_mean": 0.8777,
+    "event_f1_mean": 0.746,
+    "false_active_ratio": {
+      "mean": 0.0892,
+      "median": 0.0824,
+      "p95": 0.2176,
+      "worst": 0.2985
+    },
+    "longest_false_activation_s": {
+      "mean": 0.046,
+      "median": 0.064,
+      "p95": 0.064,
+      "worst": 0.08
+    },
+    "stuck_on_records": 0,
+    "onset_latency_ms": {
+      "mean": 310.6675,
+      "median": 96.0,
+      "p95": 1412.8,
+      "worst": 2608.0
+    },
+    "offset_latency_ms": {
+      "mean": -129.265,
+      "median": -4.25,
+      "p95": 739.4,
+      "worst": 3344.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 28
+  },
+  {
+    "condition": "clean",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 588.4,
+    "seconds_eval": 588.4,
+    "frame_f1_mean": 0.8964,
+    "frame_recall_mean": 0.8423,
+    "frame_precision_mean": 0.9767,
+    "frame_fpr_mean": 0.0892,
+    "fp_frames_total": 721,
+    "false_positive_frames_per_hour": 4411.5,
+    "fp_events_total": 145,
+    "tp_events_total": 262,
+    "fn_events_total": 46,
+    "false_events_per_hour_pooled": 887.2,
+    "event_precision_mean": 0.7059,
+    "event_recall_mean": 0.8777,
+    "event_f1_mean": 0.746,
+    "false_active_ratio": {
+      "mean": 0.0892,
+      "median": 0.0824,
+      "p95": 0.2176,
+      "worst": 0.2985
+    },
+    "longest_false_activation_s": {
+      "mean": 0.046,
+      "median": 0.064,
+      "p95": 0.064,
+      "worst": 0.08
+    },
+    "stuck_on_records": 0,
+    "onset_latency_ms": {
+      "mean": 310.6675,
+      "median": 96.0,
+      "p95": 1412.8,
+      "worst": 2608.0
+    },
+    "offset_latency_ms": {
+      "mean": -129.265,
+      "median": -4.25,
+      "p95": 739.4,
+      "worst": 3344.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 28
+  },
+  {
+    "condition": "music-only",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 100,
+    "total_seconds": 23016.3,
+    "seconds_eval": 23016.3,
+    "frame_f1_mean": 0.0,
+    "frame_recall_mean": 0.0,
+    "frame_precision_mean": 0.0,
+    "frame_fpr_mean": 0.9595,
+    "fp_frames_total": 1383365,
+    "false_positive_frames_per_hour": 216373.2,
+    "fp_events_total": 1508,
+    "tp_events_total": 0,
+    "fn_events_total": 0,
+    "false_events_per_hour_pooled": 235.87,
+    "event_precision_mean": 0.0,
+    "event_recall_mean": 0.0,
+    "event_f1_mean": 0.0,
+    "false_active_ratio": {
+      "mean": 0.9595,
+      "median": 0.9719,
+      "p95": 0.999,
+      "worst": 0.9997
+    },
+    "longest_false_activation_s": {
+      "mean": 147.1955,
+      "median": 130.096,
+      "p95": 295.56,
+      "worst": 962.08
+    },
+    "stuck_on_records": 67,
+    "onset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "offset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 0
+  },
+  {
+    "condition": "music-only",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 100,
+    "total_seconds": 23016.3,
+    "seconds_eval": 23016.3,
+    "frame_f1_mean": 0.0,
+    "frame_recall_mean": 0.0,
+    "frame_precision_mean": 0.0,
+    "frame_fpr_mean": 0.9595,
+    "fp_frames_total": 1383376,
+    "false_positive_frames_per_hour": 216374.9,
+    "fp_events_total": 1508,
+    "tp_events_total": 0,
+    "fn_events_total": 0,
+    "false_events_per_hour_pooled": 235.87,
+    "event_precision_mean": 0.0,
+    "event_recall_mean": 0.0,
+    "event_f1_mean": 0.0,
+    "false_active_ratio": {
+      "mean": 0.9595,
+      "median": 0.9719,
+      "p95": 0.999,
+      "worst": 0.9997
+    },
+    "longest_false_activation_s": {
+      "mean": 147.1955,
+      "median": 130.096,
+      "p95": 295.56,
+      "worst": 962.08
+    },
+    "stuck_on_records": 67,
+    "onset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "offset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 0
+  },
+  {
+    "condition": "music0",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6473,
+    "frame_recall_mean": 0.9952,
+    "frame_precision_mean": 0.4912,
+    "frame_fpr_mean": 0.9521,
+    "fp_frames_total": 25897,
+    "false_positive_frames_per_hour": 102633.7,
+    "fp_events_total": 22,
+    "tp_events_total": 88,
+    "fn_events_total": 220,
+    "false_events_per_hour_pooled": 87.19,
+    "event_precision_mean": 0.9357,
+    "event_recall_mean": 0.4757,
+    "event_f1_mean": 0.5554,
+    "false_active_ratio": {
+      "mean": 0.9521,
+      "median": 0.9935,
+      "p95": 0.9956,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3202,
+      "median": 2.4,
+      "p95": 2.592,
+      "worst": 2.64
+    },
+    "stuck_on_records": 16,
+    "onset_latency_ms": {
+      "mean": -2125.4838,
+      "median": -2336.0,
+      "p95": -410.935,
+      "worst": 1296.0
+    },
+    "offset_latency_ms": {
+      "mean": 6465.0,
+      "median": 4784.0,
+      "p95": 18090.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 63
+  },
+  {
+    "condition": "music0",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6473,
+    "frame_recall_mean": 0.9952,
+    "frame_precision_mean": 0.4912,
+    "frame_fpr_mean": 0.9521,
+    "fp_frames_total": 25897,
+    "false_positive_frames_per_hour": 102633.7,
+    "fp_events_total": 22,
+    "tp_events_total": 88,
+    "fn_events_total": 220,
+    "false_events_per_hour_pooled": 87.19,
+    "event_precision_mean": 0.9357,
+    "event_recall_mean": 0.4757,
+    "event_f1_mean": 0.5554,
+    "false_active_ratio": {
+      "mean": 0.9521,
+      "median": 0.9935,
+      "p95": 0.9956,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3202,
+      "median": 2.4,
+      "p95": 2.592,
+      "worst": 2.64
+    },
+    "stuck_on_records": 16,
+    "onset_latency_ms": {
+      "mean": -2125.4838,
+      "median": -2336.0,
+      "p95": -410.935,
+      "worst": 1296.0
+    },
+    "offset_latency_ms": {
+      "mean": 6465.0,
+      "median": 4784.0,
+      "p95": 18090.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 63
+  },
+  {
+    "condition": "music10",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6408,
+    "frame_recall_mean": 0.9972,
+    "frame_precision_mean": 0.4827,
+    "frame_fpr_mean": 0.9715,
+    "fp_frames_total": 26353,
+    "false_positive_frames_per_hour": 104440.9,
+    "fp_events_total": 19,
+    "tp_events_total": 87,
+    "fn_events_total": 221,
+    "false_events_per_hour_pooled": 75.3,
+    "event_precision_mean": 0.9409,
+    "event_recall_mean": 0.4728,
+    "event_f1_mean": 0.5553,
+    "false_active_ratio": {
+      "mean": 0.9715,
+      "median": 0.9935,
+      "p95": 0.9952,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3528,
+      "median": 2.408,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 17,
+    "onset_latency_ms": {
+      "mean": -2198.6,
+      "median": -2344.0,
+      "p95": -896.8,
+      "worst": 32.0
+    },
+    "offset_latency_ms": {
+      "mean": 6402.6,
+      "median": 4912.0,
+      "p95": 17558.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 65
+  },
+  {
+    "condition": "music10",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6408,
+    "frame_recall_mean": 0.9972,
+    "frame_precision_mean": 0.4827,
+    "frame_fpr_mean": 0.9715,
+    "fp_frames_total": 26353,
+    "false_positive_frames_per_hour": 104440.9,
+    "fp_events_total": 19,
+    "tp_events_total": 87,
+    "fn_events_total": 221,
+    "false_events_per_hour_pooled": 75.3,
+    "event_precision_mean": 0.9409,
+    "event_recall_mean": 0.4728,
+    "event_f1_mean": 0.5553,
+    "false_active_ratio": {
+      "mean": 0.9715,
+      "median": 0.9935,
+      "p95": 0.9952,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3528,
+      "median": 2.408,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 17,
+    "onset_latency_ms": {
+      "mean": -2198.6,
+      "median": -2344.0,
+      "p95": -896.8,
+      "worst": 32.0
+    },
+    "offset_latency_ms": {
+      "mean": 6402.6,
+      "median": 4912.0,
+      "p95": 17558.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 65
+  },
+  {
+    "condition": "music20",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6324,
+    "frame_recall_mean": 0.9856,
+    "frame_precision_mean": 0.4773,
+    "frame_fpr_mean": 0.9785,
+    "fp_frames_total": 26544,
+    "false_positive_frames_per_hour": 105197.9,
+    "fp_events_total": 24,
+    "tp_events_total": 92,
+    "fn_events_total": 216,
+    "false_events_per_hour_pooled": 95.12,
+    "event_precision_mean": 0.9498,
+    "event_recall_mean": 0.4841,
+    "event_f1_mean": 0.5748,
+    "false_active_ratio": {
+      "mean": 0.9785,
+      "median": 0.9935,
+      "p95": 0.9958,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3712,
+      "median": 2.416,
+      "p95": 2.592,
+      "worst": 2.688
+    },
+    "stuck_on_records": 19,
+    "onset_latency_ms": {
+      "mean": -2160.7537,
+      "median": -2352.0,
+      "p95": -180.935,
+      "worst": 784.0
+    },
+    "offset_latency_ms": {
+      "mean": 6494.71,
+      "median": 4784.0,
+      "p95": 18956.8,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 66
+  },
+  {
+    "condition": "music20",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6324,
+    "frame_recall_mean": 0.9856,
+    "frame_precision_mean": 0.4773,
+    "frame_fpr_mean": 0.9785,
+    "fp_frames_total": 26544,
+    "false_positive_frames_per_hour": 105197.9,
+    "fp_events_total": 24,
+    "tp_events_total": 92,
+    "fn_events_total": 216,
+    "false_events_per_hour_pooled": 95.12,
+    "event_precision_mean": 0.9498,
+    "event_recall_mean": 0.4841,
+    "event_f1_mean": 0.5748,
+    "false_active_ratio": {
+      "mean": 0.9785,
+      "median": 0.9935,
+      "p95": 0.9958,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 2.3712,
+      "median": 2.416,
+      "p95": 2.592,
+      "worst": 2.688
+    },
+    "stuck_on_records": 19,
+    "onset_latency_ms": {
+      "mean": -2160.7537,
+      "median": -2352.0,
+      "p95": -180.935,
+      "worst": 784.0
+    },
+    "offset_latency_ms": {
+      "mean": 6494.71,
+      "median": 4784.0,
+      "p95": 18956.8,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 66
+  },
+  {
+    "condition": "music5",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6408,
+    "frame_recall_mean": 0.9962,
+    "frame_precision_mean": 0.4832,
+    "frame_fpr_mean": 0.9684,
+    "fp_frames_total": 26254,
+    "false_positive_frames_per_hour": 104048.6,
+    "fp_events_total": 22,
+    "tp_events_total": 93,
+    "fn_events_total": 215,
+    "false_events_per_hour_pooled": 87.19,
+    "event_precision_mean": 0.9371,
+    "event_recall_mean": 0.4948,
+    "event_f1_mean": 0.5669,
+    "false_active_ratio": {
+      "mean": 0.9684,
+      "median": 0.9934,
+      "p95": 0.9956,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 2.348,
+      "median": 2.416,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 18,
+    "onset_latency_ms": {
+      "mean": -2069.1662,
+      "median": -2320.0,
+      "p95": -215.0,
+      "worst": 1072.0
+    },
+    "offset_latency_ms": {
+      "mean": 6292.8,
+      "median": 4752.0,
+      "p95": 18061.6,
+      "worst": 21584.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 63
+  },
+  {
+    "condition": "music5",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6408,
+    "frame_recall_mean": 0.9962,
+    "frame_precision_mean": 0.4832,
+    "frame_fpr_mean": 0.9684,
+    "fp_frames_total": 26254,
+    "false_positive_frames_per_hour": 104048.6,
+    "fp_events_total": 22,
+    "tp_events_total": 93,
+    "fn_events_total": 215,
+    "false_events_per_hour_pooled": 87.19,
+    "event_precision_mean": 0.9371,
+    "event_recall_mean": 0.4948,
+    "event_f1_mean": 0.5669,
+    "false_active_ratio": {
+      "mean": 0.9684,
+      "median": 0.9934,
+      "p95": 0.9956,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 2.348,
+      "median": 2.416,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 18,
+    "onset_latency_ms": {
+      "mean": -2069.1662,
+      "median": -2320.0,
+      "p95": -215.0,
+      "worst": 1072.0
+    },
+    "offset_latency_ms": {
+      "mean": 6292.8,
+      "median": 4752.0,
+      "p95": 18061.6,
+      "worst": 21584.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 63
+  },
+  {
+    "condition": "noise-only",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 99,
+    "total_seconds": 2197.1,
+    "seconds_eval": 2197.1,
+    "frame_f1_mean": 0.0,
+    "frame_recall_mean": 0.0,
+    "frame_precision_mean": 0.0,
+    "frame_fpr_mean": 0.7079,
+    "fp_frames_total": 108500,
+    "false_positive_frames_per_hour": 177779.5,
+    "fp_events_total": 319,
+    "tp_events_total": 0,
+    "fn_events_total": 0,
+    "false_events_per_hour_pooled": 522.69,
+    "event_precision_mean": 0.0,
+    "event_recall_mean": 0.0,
+    "event_f1_mean": 0.0,
+    "false_active_ratio": {
+      "mean": 0.7079,
+      "median": 0.8804,
+      "p95": 0.999,
+      "worst": 0.9998
+    },
+    "longest_false_activation_s": {
+      "mean": 15.3251,
+      "median": 5.76,
+      "p95": 71.4432,
+      "worst": 135.648
+    },
+    "stuck_on_records": 60,
+    "onset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "offset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 0
+  },
+  {
+    "condition": "noise-only",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 99,
+    "total_seconds": 2197.1,
+    "seconds_eval": 2197.1,
+    "frame_f1_mean": 0.0,
+    "frame_recall_mean": 0.0,
+    "frame_precision_mean": 0.0,
+    "frame_fpr_mean": 0.7081,
+    "fp_frames_total": 108506,
+    "false_positive_frames_per_hour": 177789.3,
+    "fp_events_total": 319,
+    "tp_events_total": 0,
+    "fn_events_total": 0,
+    "false_events_per_hour_pooled": 522.69,
+    "event_precision_mean": 0.0,
+    "event_recall_mean": 0.0,
+    "event_f1_mean": 0.0,
+    "false_active_ratio": {
+      "mean": 0.7081,
+      "median": 0.8804,
+      "p95": 0.9992,
+      "worst": 0.9998
+    },
+    "longest_false_activation_s": {
+      "mean": 15.3328,
+      "median": 5.76,
+      "p95": 71.4432,
+      "worst": 135.648
+    },
+    "stuck_on_records": 60,
+    "onset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "offset_latency_ms": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "worst": null
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 0
+  },
+  {
+    "condition": "noise0",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.691,
+    "frame_recall_mean": 0.9607,
+    "frame_precision_mean": 0.5653,
+    "frame_fpr_mean": 0.7448,
+    "fp_frames_total": 20101,
+    "false_positive_frames_per_hour": 79663.3,
+    "fp_events_total": 118,
+    "tp_events_total": 122,
+    "fn_events_total": 186,
+    "false_events_per_hour_pooled": 467.65,
+    "event_precision_mean": 0.7867,
+    "event_recall_mean": 0.5531,
+    "event_f1_mean": 0.5386,
+    "false_active_ratio": {
+      "mean": 0.7448,
+      "median": 0.9686,
+      "p95": 0.9946,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 1.7614,
+      "median": 2.272,
+      "p95": 2.5616,
+      "worst": 2.688
+    },
+    "stuck_on_records": 10,
+    "onset_latency_ms": {
+      "mean": -1311.6013,
+      "median": -1992.0,
+      "p95": 437.3,
+      "worst": 1552.0
+    },
+    "offset_latency_ms": {
+      "mean": 4541.87,
+      "median": 2896.0,
+      "p95": 13798.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 68
+  },
+  {
+    "condition": "noise0",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6909,
+    "frame_recall_mean": 0.9608,
+    "frame_precision_mean": 0.5652,
+    "frame_fpr_mean": 0.7453,
+    "fp_frames_total": 20113,
+    "false_positive_frames_per_hour": 79710.9,
+    "fp_events_total": 117,
+    "tp_events_total": 122,
+    "fn_events_total": 186,
+    "false_events_per_hour_pooled": 463.69,
+    "event_precision_mean": 0.7872,
+    "event_recall_mean": 0.5531,
+    "event_f1_mean": 0.5391,
+    "false_active_ratio": {
+      "mean": 0.7453,
+      "median": 0.9686,
+      "p95": 0.9946,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 1.7614,
+      "median": 2.272,
+      "p95": 2.5616,
+      "worst": 2.688
+    },
+    "stuck_on_records": 10,
+    "onset_latency_ms": {
+      "mean": -1311.6013,
+      "median": -1992.0,
+      "p95": 437.3,
+      "worst": 1552.0
+    },
+    "offset_latency_ms": {
+      "mean": 4541.87,
+      "median": 2896.0,
+      "p95": 13798.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 68
+  },
+  {
+    "condition": "noise10",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.645,
+    "frame_recall_mean": 0.8569,
+    "frame_precision_mean": 0.5676,
+    "frame_fpr_mean": 0.6925,
+    "fp_frames_total": 19106,
+    "false_positive_frames_per_hour": 75720.0,
+    "fp_events_total": 253,
+    "tp_events_total": 144,
+    "fn_events_total": 164,
+    "false_events_per_hour_pooled": 1002.68,
+    "event_precision_mean": 0.6967,
+    "event_recall_mean": 0.615,
+    "event_f1_mean": 0.5172,
+    "false_active_ratio": {
+      "mean": 0.6925,
+      "median": 0.838,
+      "p95": 0.9944,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 1.6012,
+      "median": 2.16,
+      "p95": 2.592,
+      "worst": 2.688
+    },
+    "stuck_on_records": 9,
+    "onset_latency_ms": {
+      "mean": -892.125,
+      "median": -896.0,
+      "p95": 785.065,
+      "worst": 2256.0
+    },
+    "offset_latency_ms": {
+      "mean": 3310.62,
+      "median": 2464.0,
+      "p95": 12643.2,
+      "worst": 21584.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 59
+  },
+  {
+    "condition": "noise10",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6449,
+    "frame_recall_mean": 0.8575,
+    "frame_precision_mean": 0.5672,
+    "frame_fpr_mean": 0.6945,
+    "fp_frames_total": 19161,
+    "false_positive_frames_per_hour": 75937.9,
+    "fp_events_total": 251,
+    "tp_events_total": 144,
+    "fn_events_total": 164,
+    "false_events_per_hour_pooled": 994.75,
+    "event_precision_mean": 0.6993,
+    "event_recall_mean": 0.615,
+    "event_f1_mean": 0.5179,
+    "false_active_ratio": {
+      "mean": 0.6945,
+      "median": 0.8855,
+      "p95": 0.9946,
+      "worst": 0.9963
+    },
+    "longest_false_activation_s": {
+      "mean": 1.6242,
+      "median": 2.208,
+      "p95": 2.592,
+      "worst": 2.688
+    },
+    "stuck_on_records": 9,
+    "onset_latency_ms": {
+      "mean": -892.3912,
+      "median": -896.0,
+      "p95": 785.065,
+      "worst": 2256.0
+    },
+    "offset_latency_ms": {
+      "mean": 3327.22,
+      "median": 2464.0,
+      "p95": 12719.2,
+      "worst": 21584.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 59
+  },
+  {
+    "condition": "noise20",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.5951,
+    "frame_recall_mean": 0.8023,
+    "frame_precision_mean": 0.5458,
+    "frame_fpr_mean": 0.6927,
+    "fp_frames_total": 18720,
+    "false_positive_frames_per_hour": 74190.2,
+    "fp_events_total": 209,
+    "tp_events_total": 155,
+    "fn_events_total": 153,
+    "false_events_per_hour_pooled": 828.3,
+    "event_precision_mean": 0.7091,
+    "event_recall_mean": 0.6112,
+    "event_f1_mean": 0.5381,
+    "false_active_ratio": {
+      "mean": 0.6927,
+      "median": 0.8696,
+      "p95": 0.9944,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 1.6526,
+      "median": 2.272,
+      "p95": 2.56,
+      "worst": 2.608
+    },
+    "stuck_on_records": 9,
+    "onset_latency_ms": {
+      "mean": -943.2772,
+      "median": -1424.0,
+      "p95": 1291.17,
+      "worst": 3536.0
+    },
+    "offset_latency_ms": {
+      "mean": 2845.2456,
+      "median": 2000.0,
+      "p95": 8174.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 61
+  },
+  {
+    "condition": "noise20",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.5951,
+    "frame_recall_mean": 0.8027,
+    "frame_precision_mean": 0.5457,
+    "frame_fpr_mean": 0.6933,
+    "fp_frames_total": 18736,
+    "false_positive_frames_per_hour": 74253.6,
+    "fp_events_total": 209,
+    "tp_events_total": 155,
+    "fn_events_total": 153,
+    "false_events_per_hour_pooled": 828.3,
+    "event_precision_mean": 0.7091,
+    "event_recall_mean": 0.6112,
+    "event_f1_mean": 0.5381,
+    "false_active_ratio": {
+      "mean": 0.6933,
+      "median": 0.8696,
+      "p95": 0.9944,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 1.6526,
+      "median": 2.272,
+      "p95": 2.56,
+      "worst": 2.608
+    },
+    "stuck_on_records": 9,
+    "onset_latency_ms": {
+      "mean": -943.2772,
+      "median": -1424.0,
+      "p95": 1291.17,
+      "worst": 3536.0
+    },
+    "offset_latency_ms": {
+      "mean": 2845.2456,
+      "median": 2000.0,
+      "p95": 8174.4,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 61
+  },
+  {
+    "condition": "noise5",
+    "detector": "candidate-fixed",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6836,
+    "frame_recall_mean": 0.9313,
+    "frame_precision_mean": 0.5731,
+    "frame_fpr_mean": 0.7109,
+    "fp_frames_total": 19434,
+    "false_positive_frames_per_hour": 77019.9,
+    "fp_events_total": 129,
+    "tp_events_total": 118,
+    "fn_events_total": 190,
+    "false_events_per_hour_pooled": 511.25,
+    "event_precision_mean": 0.785,
+    "event_recall_mean": 0.5659,
+    "event_f1_mean": 0.5486,
+    "false_active_ratio": {
+      "mean": 0.7109,
+      "median": 0.8736,
+      "p95": 0.9947,
+      "worst": 0.9959
+    },
+    "longest_false_activation_s": {
+      "mean": 1.7518,
+      "median": 2.288,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 13,
+    "onset_latency_ms": {
+      "mean": -1290.5,
+      "median": -1960.0,
+      "p95": 181.2,
+      "worst": 760.0
+    },
+    "offset_latency_ms": {
+      "mean": 4631.6663,
+      "median": 3498.65,
+      "p95": 16984.8,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 56
+  },
+  {
+    "condition": "noise5",
+    "detector": "pcm-default",
+    "split": "dev",
+    "recordings": 80,
+    "total_seconds": 908.4,
+    "seconds_eval": 908.4,
+    "frame_f1_mean": 0.6832,
+    "frame_recall_mean": 0.9314,
+    "frame_precision_mean": 0.5725,
+    "frame_fpr_mean": 0.7122,
+    "fp_frames_total": 19471,
+    "false_positive_frames_per_hour": 77166.5,
+    "fp_events_total": 130,
+    "tp_events_total": 118,
+    "fn_events_total": 190,
+    "false_events_per_hour_pooled": 515.21,
+    "event_precision_mean": 0.7842,
+    "event_recall_mean": 0.5659,
+    "event_f1_mean": 0.5481,
+    "false_active_ratio": {
+      "mean": 0.7122,
+      "median": 0.8736,
+      "p95": 0.9956,
+      "worst": 0.9967
+    },
+    "longest_false_activation_s": {
+      "mean": 1.7542,
+      "median": 2.288,
+      "p95": 2.5768,
+      "worst": 2.688
+    },
+    "stuck_on_records": 13,
+    "onset_latency_ms": {
+      "mean": -1293.0,
+      "median": -1960.0,
+      "p95": 181.2,
+      "worst": 760.0
+    },
+    "offset_latency_ms": {
+      "mean": 4631.6663,
+      "median": 3498.65,
+      "p95": 16984.8,
+      "worst": 24912.0
+    },
+    "gt_too_short_dropped": 0,
+    "one_to_many": 56
+  }
+]

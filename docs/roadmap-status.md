@@ -1,6 +1,32 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.4 — STOPPED / BLOCKED (DATA-1: audio loader corruption; verdict: INCONCLUSIVE)
+## Current phase: Phase 10B.4R — COMPLETE (data pipeline repaired & baseline revalidated)
+
+- §1 ingestion audit (docs/phase-10b.4r-ingestion-audit.md): all raw sources PCM_16/16 kHz/mono;
+  only corruption path was the shared buggy load_mono16k (4 copies); evaluation reads .npy only.
+- §2 loader fixed: analysis/datasets/audio_io.py (pcm16-direct-v1, SHA 3369215e…, direct
+  sf.read(dtype="int16"), validates subtype/rate/channels); test_audio_io.py 27 checks PASS
+  (docs/phase-10b.4r-loader-validation.md).
+- §3 rebuilt all 4 corpora as new versions (legacy untouched, QUARANTINED): prepared-v3
+  (openvad-v3-historical-v1, 1120 entries), prepared-v3-dev (openvad-v3-dev-v1, 919),
+  prepared-v3-heldout-v1 (919), prepared-v3-heldout-v2 (919, SEALED). Object-set checks vs
+  legacy manifests: identical ids + mixed noise_source/noise_start (0 mismatches).
+- §4 GT re-audit on true audio: all four PASS (0 integrity/lead/tail violations; GT identical
+  across 8 SNR variants; clean speech_fraction p50 0.79–0.81, all-one 0–6/80 vs 52–58/80
+  corrupted-era) — docs/phase-10b.4r-ground-truth-audit.md.
+- §5 dev/heldout isolation: dev↔heldout-v2 speakers/utts/stems 0/0/0; both vs v3 0/0/0;
+  heldout-v2 sealed (docs/phase-10b.4r-heldout-seal.md) — NOT evaluated.
+- §8 protocol-10b.4r-v1 frozen before runs (spec SHA b1fbb33a…,
+  docs/phase-10b.4r-experiment-protocol.md); §6/§7 dev re-evaluation (results-v3-dev/):
+  baseline real performance: clean event F1 0.746 / recall 0.878, mixed event recall 0.47–0.62,
+  music-only stuck 67/100 (worst FA 962 s), noise-only stuck 60/99; advanced (frozen) equals
+  baseline because zcr_max=122 is inert on real ZCR (p50 4–12). Old results all INVALIDATED
+  (DATA-1). Docs: phase-10b.4r-baseline-results.md, -advanced-results.md, -decision.md.
+- §9 regression re-check green; frozen baseline/model hashes unchanged; no RTL/model/ASIC edit.
+- Verdict: PASS — DATA PIPELINE REPAIRED AND BASELINE REVALIDATED. Heldout-v2 not run; Hybrid
+  and Phase 10C not started. Next step awaits user review.
+
+## Previous phase: Phase 10B.4 — STOPPED / BLOCKED (DATA-1: audio loader corruption; verdict: INCONCLUSIVE)
 
 - §0 state verified (`cloud/eda-bootstrap`, HEAD `c4cced0`, origin in sync).
 - §1 split design + build done: remaining speaker-isolated pool audited (1,314 flac / 20 speakers,

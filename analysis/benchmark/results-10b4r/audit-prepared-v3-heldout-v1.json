@@ -1,0 +1,137 @@
+{
+  "corpus": "/home/takomi/workspace/_openvad_mig/datasets/prepared-v3-heldout-v1",
+  "entries": 919,
+  "integrity": {
+    "violations": {
+      "len": 0,
+      "gt_len": 0,
+      "sha": 0,
+      "dtype": 0,
+      "samples_mod": 0
+    },
+    "checked": 919,
+    "sha_checked": true
+  },
+  "composition": {
+    "clean": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 648.0
+    },
+    "music-only": {
+      "n": 100,
+      "speakers": 0,
+      "seconds": 25455.3
+    },
+    "music0": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "music10": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "music20": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "music5": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "noise-only": {
+      "n": 99,
+      "speakers": 0,
+      "seconds": 2875.9
+    },
+    "noise0": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "noise10": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "noise20": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    },
+    "noise5": {
+      "n": 80,
+      "speakers": 20,
+      "seconds": 968.0
+    }
+  },
+  "clean_labels": {
+    "n": 80,
+    "speech_fraction_p10_p50_p90": [
+      0.7088,
+      0.7851,
+      0.8709
+    ],
+    "min": 0.6257,
+    "max": 1.0,
+    "all_one": 1,
+    "all_zero": 0,
+    "raw_vs_smoothed_mean_abs_delta": 0.0598,
+    "raw_vs_smoothed_max_delta": 0.1406,
+    "n_segments_p50_p90_max": [
+      3,
+      8,
+      13
+    ],
+    "weak_margin_band_fraction_mean": 0.05
+  },
+  "mixed": {
+    "n": 640,
+    "lead_label_violations": 0,
+    "tail_label_violations": 0,
+    "gt_identical_across_snr_variants": true,
+    "speech_fraction_p10_p50_p90": [
+      0.2937,
+      0.5194,
+      0.6381
+    ],
+    "speech_fraction_min_max": [
+      0.2447,
+      0.7725
+    ],
+    "all_one": 0,
+    "all_zero": 0
+  },
+  "anomalies": {
+    "lowest_clean": [
+      [
+        "777-126732-0000",
+        0.6257
+      ],
+      [
+        "7850-111771-0003",
+        0.6355
+      ],
+      [
+        "6295-244435-0000",
+        0.6495
+      ],
+      [
+        "5694-64025-0001",
+        0.6679
+      ],
+      [
+        "5895-34615-0000",
+        0.6731
+      ]
+    ],
+    "clean_below_0.5": [],
+    "mixed_below_0.2": 0
+  },
+  "result": "PASS",
+  "failures": []
+}

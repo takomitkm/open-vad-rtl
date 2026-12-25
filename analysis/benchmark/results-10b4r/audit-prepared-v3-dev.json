@@ -1,0 +1,137 @@
+{
+  "corpus": "/home/takomi/workspace/_openvad_mig/datasets/prepared-v3-dev",
+  "entries": 919,
+  "integrity": {
+    "violations": {
+      "len": 0,
+      "gt_len": 0,
+      "sha": 0,
+      "dtype": 0,
+      "samples_mod": 0
+    },
+    "checked": 919,
+    "sha_checked": true
+  },
+  "composition": {
+    "clean": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 588.4
+    },
+    "music-only": {
+      "n": 100,
+      "speakers": 0,
+      "seconds": 23016.3
+    },
+    "music0": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "music10": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "music20": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "music5": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "noise-only": {
+      "n": 99,
+      "speakers": 0,
+      "seconds": 2197.1
+    },
+    "noise0": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "noise10": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "noise20": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    },
+    "noise5": {
+      "n": 80,
+      "speakers": 10,
+      "seconds": 908.4
+    }
+  },
+  "clean_labels": {
+    "n": 80,
+    "speech_fraction_p10_p50_p90": [
+      0.7001,
+      0.8073,
+      0.8634
+    ],
+    "min": 0.6127,
+    "max": 1.0,
+    "all_one": 1,
+    "all_zero": 0,
+    "raw_vs_smoothed_mean_abs_delta": 0.0642,
+    "raw_vs_smoothed_max_delta": 0.1314,
+    "n_segments_p50_p90_max": [
+      3,
+      8,
+      15
+    ],
+    "weak_margin_band_fraction_mean": 0.0456
+  },
+  "mixed": {
+    "n": 640,
+    "lead_label_violations": 0,
+    "tail_label_violations": 0,
+    "gt_identical_across_snr_variants": true,
+    "speech_fraction_p10_p50_p90": [
+      0.3274,
+      0.4628,
+      0.6407
+    ],
+    "speech_fraction_min_max": [
+      0.2445,
+      0.7219
+    ],
+    "all_one": 0,
+    "all_zero": 0
+  },
+  "anomalies": {
+    "lowest_clean": [
+      [
+        "8297-275154-0005",
+        0.6127
+      ],
+      [
+        "5694-64025-0008",
+        0.6289
+      ],
+      [
+        "84-121123-0009",
+        0.6369
+      ],
+      [
+        "8297-275154-0009",
+        0.6516
+      ],
+      [
+        "5694-64025-0006",
+        0.6517
+      ]
+    ],
+    "clean_below_0.5": [],
+    "mixed_below_0.2": 0
+  },
+  "result": "PASS",
+  "failures": []
+}
