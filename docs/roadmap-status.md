@@ -1,6 +1,34 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.6 — COMPLETE (C — NO FEASIBLE OPERATING POINT; mechanism research needed)
+## Current phase: Phase 10B.7 — COMPLETE (B — PARTIAL MECHANISM EVIDENCE)
+
+- Research-only; frozen baseline/advanced/RTL/metrics/GT untouched (hashes re-verified);
+  heldout-v2 SEALED, never opened; exploratory vs confirmation strictly separated (shortlist +
+  code/RM SHAs frozen before full-dev run).
+- §1 failure model from source + 10B.5/6 evidence (docs/phase-10b.7-failure-model.md).
+- §2 additive research metrics RM-10b.7-v1 (research_metrics_10b7.py, 14/14 hand-computed tests;
+  latch detector gets zero onset credit) — frozen event_metrics_v2 untouched and emitted in
+  parallel; docs/phase-10b.7-research-metrics.md.
+- §3 feature analysis: frame-level features do NOT separate (speech-vs-music lpe AUC 0.17,
+  d1 0.63, zcr 0.57); recording-level envelope does (mod_sd8 AUC 0.815, run_hi 15.5 vs 4 vs 2,
+  ac_peak 0.86 vs 0.98) — docs/phase-10b.7-temporal-feature-analysis.md.
+- §4/§5 integer streaming candidates (cand10b7_models.py; static special case == frozen model,
+  16/16 behaviour tests incl. release/re-latch/pause-absorb/determinism; unified replay runner
+  run10b7_candidates.py with E-static==A-B0frozen 0-mismatch guard; trajectory dumps via
+  replay10b7.py under results-10b.7-mechanism-research/trajectories).
+- §6/§7 results: exploratory 452x38 -> confirmation 919x12 (frozen): research gates RG1-RG7
+  NONE pass (gate_report.json both stages, verdicts agree). Real movement: M1 latch 67->4 stuck
+  (FA trade), M3 clean FA 887->0 & frag 0.31->0.01 (stuck trade), M1+M3 keeps both (stuck 25/41,
+  coverage 0.94), M4 mild FA gain at coverage cost. F2 mixed pre-onset unsolvable by energy
+  monotonics -> RG1+RG3 structural; RG7 unattainable for all configs (intrinsic dispersion).
+- §8 hardware: +~120-170 FFs, constant-k shift-adds, no DSP; full ladder required at RTL phase
+  (docs/phase-10b.7-hardware-feasibility.md).
+- Decision: B — PARTIAL MECHANISM EVIDENCE; recommended next = Phase 10B.8 implementation of
+  refined M1(min-tracker)+M3 candidate + second onset-evidence dimension (not high-ZCR) and a
+  user decision on mixed-GT/lead construction + RG calibration
+  (docs/phase-10b.7-mechanism-decision.md).
+
+## Previous phase: Phase 10B.6 — COMPLETE (C — NO FEASIBLE OPERATING POINT; mechanism research needed)
 
 - §0/§1: state verified at 44ae272; frozen baseline params + acceptance gates restored from repo
   files (docs/phase-10b.6-frozen-baseline-and-gates.md); gate rationale noted as DATA-1-era.

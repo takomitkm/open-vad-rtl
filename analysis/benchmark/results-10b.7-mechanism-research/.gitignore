@@ -1,0 +1,6 @@
+# per-recording.csv (~6M explore + ~4M confirm) = deterministic-regenerable raw evidence:
+#   tools/venv/bin/python analysis/benchmark/run10b7_candidates.py --stage explore|confirm --jobs 6
+# aggregate.csv / gate_report.json / configs.json / confirmation-shortlist.json / trajectories
+# are committed. Disk-hygiene directive (user 2026-12-25).
+exploratory/per-recording.csv
+confirmation/per-recording.csv

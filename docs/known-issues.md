@@ -173,3 +173,27 @@
 - Positive temporal fact for 10B.7: speech intermittency (GT gaps p50 17 frames, 377/378 >=3) vs
   quasi-continuous loud music (below-250k fraction 4.55%) — envelope differs even where per-frame
   energy levels fully overlap. High-ZCR music gate stays rejected (10B.5 §7).
+
+
+## Phase 10B.7 (2026-12-26) — mechanism research: B (PARTIAL MECHANISM EVIDENCE)
+
+- **MECH-1 — PARTIAL:** integer streaming candidates (M1 adaptive floor / M2 dual criteria /
+  M3 hangover-release+refractory / M4 modulation gate) replayed on prepared-v3-dev through one
+  harness with an equivalence guard (static special case == frozen PcmVadModel: 0 field
+  mismatches on real energies). First measured movement since 10B.4R: M1 kills the music/noise
+  latch (stuck 67/100 -> 4; 60 -> 29) but explodes background FA (floor ratchets with speech —
+  listening-side min-tracker needed); M3 zeroes clean event FA (887 -> 0) and fragmentation
+  (0.31 -> 0.01) but worsens latch; **M1+M3 keeps both gains** (clean FA 73.4, music stuck 25,
+  noise 41, coverage 0.94, frag 0.08) and is stable (neighbour-grid deltas <=25%); M4 helps pure
+  backgrounds (FA 236->183, 523->297) at clean-coverage cost (0.84->0.58).
+- **F2 OPEN:** mixed pre-onset activation (0.44-1.0 pre_active) is NOT solvable by any
+  energy-monotone criterion — lead energies are physically >= speech levels in this construction;
+  RG1/RG3 jointly unreachable; recorded as task-design input (GT/lead definition is a future
+  PROTOCOL question; gates were NOT changed). RG7 std <=0.25 also unattainable for ALL configs
+  (incl. B0: per-rec event-recall std 0.32-0.34, discrete GT structure) — gate calibration is a
+  known-issues item for the next protocol version.
+- Exploratory (452 recs, 38 cfgs) vs confirmation (full 919, 12 frozen cfgs, manifest + SHAs
+  recorded before the run): verdicts identical, no flips. RG report: NONE pass in either stage.
+- Next (requires user go): Phase 10B.8 implementation of the M1(min-tracker)+M3 refined candidate
+  + second onset-evidence dimension (NOT high-ZCR) -> RTL ladder + fresh gates; mixed-GT question
+  routed to user decision.
