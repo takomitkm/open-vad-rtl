@@ -21,7 +21,9 @@ module r2_frame_top (
     output logic [4:0]  hang_cnt,
     output logic [3:0]  c_rel,
     output logic [7:0]  win_count,
-    output logic [7:0]  burst_len
+    output logic [7:0]  burst_len,
+    output logic        overflow_sticky,
+    output logic [7:0]  max_busy_cycles
 );
     logic        decide;
     logic [30:0] floor_new;
@@ -32,7 +34,8 @@ module r2_frame_top (
     r2_tracker #(.MIN_W(128), .MIN_K(8), .FLOOR_INIT(1_000_000)) u_tracker (
         .clk(clk), .rst_n(rst_n), .load(load), .load_val(load_val),
         .busy(busy), .decide(decide), .done(done), .floor(floor), .floor_new(floor_new),
-        .win_count(win_count), .burst_len(burst_len));
+        .win_count(win_count), .burst_len(burst_len),
+        .overflow_sticky(overflow_sticky), .max_busy_cycles(max_busy_cycles));
 
     r2_thrs #(.ONSET_T_ABS(1_000_000), .SUS_T_ABS(250_000), .SUS_T_MAX(16_000_000),
               .K_ON_SHIFT(2), .K_SUS_SHIFT(1)) u_thrs (

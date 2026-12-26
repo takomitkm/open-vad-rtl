@@ -128,7 +128,9 @@ module r2_tracker #(
     output logic [30:0] floor,         // registered floor (updated at the decide edge)
     output logic [30:0] floor_new,     // combinational: value floor takes at the decide edge
     output logic [7:0]  win_count,     // current window size (post-append, <= W)
-    output logic [7:0]  burst_len      // cycles this burst spends (= cnt at load)
+    output logic [7:0]  burst_len,     // cycles this burst spends (= cnt at load)
+    output logic        overflow_sticky,  // HIGH ever seen while a new load arrived (lost update)
+    output logic [7:0]  max_busy_cycles   // peak burst length observed since reset
 );
     localparam int unsigned PTR_W = $clog2(MIN_W);               // 7 for MIN_W=128; shrinks for formal
     localparam logic [30:0] SENTINEL = 31'h7FFF_FFFF;               // > max energy 2^30
@@ -145,6 +147,13 @@ module r2_tracker #(
     logic [30:0] L      [0:MIN_K];       // ascending smallest (MIN_K+1); L[MIN_K] = k-th smallest
     logic [30:0] L_next [0:MIN_K];
     logic [30:0] carry  [0:MIN_K+1];
+
+    // throughput forensics registers (declared before their drivers/uses):
+    //  overflow_q: HIGH ever while a load arrived mid-burst (a lost update — impossible at audio
+    //    cadence since burst<=W<FRAME_LEN; the sticky bit PROVES it never fired on the driven stream).
+    //  max_busy:   peak burst length observed since reset (<= MIN_W is the throughput contract).
+    logic       overflow_q;
+    logic [7:0] max_busy;
 
     // ---- combinational post-append window size and burst start (oldest index) ----
     logic [7:0]       cnt_new;
@@ -177,6 +186,18 @@ module r2_tracker #(
     assign burst_len = burst_total;
     assign busy      = running;
     assign decide    = decide_c;
+    assign overflow_sticky = overflow_q;
+    assign max_busy_cycles = max_busy;
+
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            overflow_q <= 1'b0;
+            max_busy   <= '0;
+        end else begin
+            if (load && running) overflow_q <= 1'b1;          // backlog/overlap fault
+            if (load && (cnt_new > max_busy)) max_busy <= cnt_new;  // record worst-case burst length
+        end
+    end
 
     always_ff @(posedge clk) begin
         if (!rst_n) done <= 1'b0;
@@ -377,12 +398,17 @@ module r2_vad #(
     output logic [3:0]                  c_rel,
     output logic                        tracker_busy,
     output logic [7:0]                  win_count,
-    output logic [7:0]                  burst_len
+    output logic [7:0]                  burst_len,
+    output logic                        overflow_sticky,  // lost-update fault bit (must stay 0)
+    output logic [7:0]                  max_busy_cycles   // peak burst length (must be <= MIN_W)
 );
     logic                  energy_complete;
     logic [2*SAMPLE_W-2:0] energy_next;
     logic [2*SAMPLE_W-2:0] energy_latched;   // E(t) held from the load cycle to the done cycle
 
+    /* verilator lint_off UNUSEDSIGNAL */
+    logic t_done;                        // tracker registered pulse (== frame_valid; debug parity)
+    /* verilator lint_on UNUSEDSIGNAL */
     logic                  t_decide;   // combinational decision edge (burst's last cycle)
     logic                  t_busy;
     logic [30:0]           floor_new;
@@ -399,8 +425,10 @@ module r2_vad #(
 
     r2_tracker #(.MIN_W(MIN_W), .MIN_K(MIN_K), .FLOOR_INIT(ONSET_T_ABS)) u_tracker (
         .clk(clk), .rst_n(rst_n), .load(energy_complete), .load_val(energy_next),
-        .busy(t_busy), .decide(t_decide), .done(), .floor(floor_q), .floor_new(floor_new),
-        .win_count(t_cnt), .burst_len(t_blen));
+        .busy(t_busy), .decide(t_decide), .done(t_done),
+        .floor(floor_q), .floor_new(floor_new),
+        .win_count(t_cnt), .burst_len(t_blen),
+        .overflow_sticky(overflow_sticky), .max_busy_cycles(max_busy_cycles));
 
     // thresholds for THIS frame's decision come from floor_new (the updated frame floor)
     r2_thrs #(.ONSET_T_ABS(ONSET_T_ABS), .SUS_T_ABS(SUS_T_ABS), .SUS_T_MAX(SUS_T_MAX),
