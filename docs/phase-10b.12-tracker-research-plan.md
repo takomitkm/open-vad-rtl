@@ -1,9 +1,24 @@
 # Phase 10B.12 — R2 Tracker Microarchitecture Research (PLAN ONLY — no implementation)
 
-Status: **PROPOSAL FOR USER REVIEW.** This document delivers feasibility analysis + a comparison
-framework for three directions and a per-direction execution checklist. NO RTL under
-`rtl/` is modified, NO candidate is implemented, NO decision is made here — implementation of any
-direction requires explicit user approval after this review. Heldout-v2 stays SEALED.
+Status: **SUPERSEDED by Phase 10B.12R architecture audit** (`docs/phase-10b.12r-architecture-audit.md`).
+This document is retained as the original proposal record; its A/B/C feasibility claims and the
+area/timing priority were corrected by the audit after formal analysis of the loop-carried
+insertion recurrence and the 125 ns full-corner signoff baseline. In particular:
+- **C is REJECTED** (original "pure retiming, +~100 FFs, tt ~15–20 ns" was wrong: `L_next=insert(rd_val,L)`
+  is loop-carried ⇒ II=S; S=2 has +279 FFs and 0 cycle margin, S≥3 exceeds the 256-cycle frame,
+  II=1 requires S independent contexts + exact merge; net routed area would INCREASE).
+- **B is REJECTED** on area grounds (exact parallel order-statistic networks explode comb ~9×–16×
+  or add 1–3k FFs; the current 125 ns baseline already closes all 9 corners).
+- **D (22-bit energy) is REJECTED** as not bit-exact (legal all-−32768 PCM gives E=2³⁰, 256×
+  beyond 22 bits; 22-bit saturation/truncation changes `floor` from frame 8).
+- **A stays REJECTED** (stock sky130 SRAM macros 190.7k–284.5k µm² > ring FF area).
+- Objective corrected to **routed area reduction** at the already-closed 125 ns baseline;
+  see the audit's §5 for the only remaining semantics-preserving macro route (compiled 128×31 SRAM).
+NO RTL under `rtl/` was modified, NO candidate implemented, NO new LibreLane runs; heldout-v2 SEALED.
+
+---
+
+Original proposal (for historical trace only; do not act on its superseded claims):
 Baseline facts cited below come from Phase 10B.10 (generic synth: 13,529 cells / 4,509 FFs /
 tracker ltp 170) and Phase 10B.11 (SKY130A routed: 4,505 seq cells = 95,836 µm² sequential area;
 ~90% of the 1000 worst-path endpoints terminate inside r2_tracker — ring `win` + insertion table
