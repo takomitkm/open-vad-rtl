@@ -1,6 +1,6 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.10 — R2 RTL + bit-exact verification (in progress)
+## Current phase: Phase 10B.10 — COMPLETE (A — R2 RTL-verified, DEV scope)
 
 - R2 RTL implemented (rtl/r2_vad.sv: r2_energy / r2_thrs / r2_tracker / r2_fsm / top), baseline
   handshake mirrored; Verilator -Wall 0 warnings; Icarus -g2012 clean.
@@ -9,24 +9,25 @@
   same-frame causality. The 10B.9 estimate text ("9 serial passes fit", "critical path unchanged")
   corrected by evidence — pointer notes added to state-machine §3 and hardware-estimate §2.
 - Layer-2 differential: synthetic directed (warm-up/fall-9/rise-120/dups/blips/release/cancel) +
-  dense/sparse random + frame-level real recordings bit-exact EVERY frame (floor/thr/state/
-  counters/pulses); top-level continuous PCM stream incl. sample_valid=0 holes: all streams exact.
-  All-919 frame sweep running out-of-band (log/r2-full-diff.log).
+  dense/sparse random (3600 frames) + **all 919 prepared-v3-dev recordings, 2,066,796 frames,
+  0 mismatches** (8-shard R2_REAL=full, 8/8 shards failures=0, logs log/r2-full-shard0..7.log);
+  top-level continuous PCM stream incl. sample_valid=0 holes: 15 streams exact.
 - Throughput proof (review's named risk): peak max_busy_cycles=128<=W, overflow_sticky=0 on every
   frame of every stream => no lost update / no overwrite / no wrong-frame window; frame_valid
   cadence one-per-frame single-cycle.
 - Formal: r2_formal (FL=8/MW=4 legal shrunk geometry) PASSED depth 24, P1–P8 + throughput safety +
   P8 exact threshold reconstruction; negative control r2_formal_bad refuted at step 11 (a first
   pick was vacuous within depth — caught and fixed, d2ed51b).
-- Synthesis MEASURED vs estimate (docs/phase-10b.10-synthesis-results.md): FF 4,509 (ring 3,968 +
-  L 279 exact matches, total +3%), comb 9.0k (est 2.1k, 4.3x LOW), NEW critical path r2_tracker
-  170 cells (est "unchanged" — corrected); audio-rate timing margin >=4 orders.
+- Synthesis MEASURED vs estimate (docs/phase-10b.10-synthesis-results.md): 13,529 cells final,
+  FF 4,509 (ring 3,968 + L 279 exact matches, total +3%), comb 9.0k (est 2.1k, 4.3x LOW), NEW
+  critical path r2_tracker 170 cells (est "unchanged" — corrected); audio-rate timing margin >=4 orders.
 - X-prop: 5/5 (reset-X, X-on-invalid, warm-up recovery, illegal-enc 5/6/7 next-clock unconditional
   LISTENING guard).
 - Metrics: recheck_r2_metrics.py — all 66 claimed aggregate values re-derived exactly through the
   frozen pipeline (clean 0.0/0.9637/0.0032; music stuck 33; noise stuck 49), X2-full 919 = 0 mismatches.
-- One-shot regression: scripts/run-r2-tests.sh (8 steps). Full results:
-  docs/phase-10b.10-verification-results.md (verdict line final once the 919 sweep closes).
+- One-shot regression: scripts/run-r2-tests.sh 8/8 steps exit 0 (measured 2026-12-26).
+- Full evidence + reproduction commands: docs/phase-10b.10-verification-results.md (+ synthesis,
+  implementation-plan). No semantic change to the frozen spec; heldout-v2 still SEALED.
 
 ## Previous phase: Phase 10B.9 — COMPLETE (A — SPEC READY for RTL implementation; R2 only)
 

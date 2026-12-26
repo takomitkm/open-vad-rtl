@@ -1,6 +1,8 @@
 # Phase 10B.10 — R2 RTL Implementation & Bit-Exact Verification (plan)
 
-Status: STARTED (user authorised RTL phase on 2026-12-26; heldout-v2 stays SEALED).
+Status: COMPLETE (2026-12-26) — R2 RTL-verified at DEV scope; all layers green, all-919 frame sweep
+0 mismatches (2,066,796 frames). See docs/phase-10b.10-verification-results.md and
+docs/phase-10b.10-synthesis-results.md. heldout-v2 stays SEALED.
 Golden model, spec, and Layer-0 acceptance are DONE (Phase 10B.9, `model/r2_bitexact.py`
 SHA `398e7be0…`, `tests/test_r2_bitexact.py` 70 green, `model/r2_spec_manifest.json`).
 This phase produces the RTL and proves it bit-exact + throughput + timing, per

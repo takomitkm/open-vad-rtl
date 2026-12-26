@@ -1,14 +1,16 @@
 # Phase 10B.10 — R2 RTL Verification Results (DEV scope)
 
-Verdict (pending one item): R2 is RTL-verified on all layers that have been run to completion;
-the final all-919 frame-level differential sweep completes in the background — the results table
-below is final ONLY once it reports 0 mismatches (see "Status" at the end). Heldout-v2 remains
-SEALED and untouched (SHA re-verified at session open: `25e6dd39…`). Claims stay bounded by
-10B.9 §9 (DEV-CANDIDATE; music F2/R1 gaps unchanged by this phase).
+Verdict: **R2 (M3H16RC8) is RTL-verified at DEV scope.** Every acceptance item of
+docs/phase-10b.9-verification-plan.md is green (evidence ids below), including the all-919
+frame-level differential sweep: **919/919 recordings, 2,066,796 frames, 0 mismatches**
+(8-shard run, 2026-12-26, logs log/r2-full-shard0..7.log; 8/8 shards failures=0).
+Heldout-v2 remains SEALED and untouched (SHA re-verified at session open: `25e6dd39…`).
+Claims stay bounded by 10B.9 §9 (DEV-CANDIDATE; music F2/R1 gaps unchanged by this phase).
 
 Repo state: branch cloud/eda-bootstrap; commits 3a8c837 (plan) → 4265d30 (RTL+frame diff) →
 acc8cdc (top-level throughput) → 2636ce4 (synthesis) → 7abcdf3+d2ed51b (formal, xprop) →
-8b7988e+d03d774 (regression entry, metrics recheck) → 7ba6584+41b87d0 (unit vectors, gitignore).
+8b7988e+d03d774 (regression entry, metrics recheck) → 7ba6584+41b87d0 (unit vectors, gitignore) →
+b976cea (runner isolation) → 3a57dca (one-shot regression measured) → 6c6c7f4 (919 shard support).
 
 ## Layer 0 — golden model (inherited, re-verified)
 `tests/test_r2_bitexact.py` 70/70 at session open; golden SHA matches r2_spec_manifest.json.
@@ -30,8 +32,11 @@ acc8cdc (top-level throughput) → 2636ce4 (synthesis) → 7abcdf3+d2ed51b (form
 ## Layer 2 — integration differential (bit-exact vs model/r2_bitexact.py)
 - Frame-level (tests/test_r2_core.py): synthetic directed streams (warm-up/fall/rise boundaries,
   release chain, cancel, extremes, dups, blips), 3,000 dense + 600 sparse random frames, and
-  **all 919 prepared-v3-dev recordings** (background run, 0 frame mismatches, per-frame
-  state/active/pulses/floor/thr/counters/window all equal).
+  **all 919 prepared-v3-dev recordings** — measured 2026-12-26 with `R2_REAL=full` split 8 ways
+  (`R2_SHARD=i/8`, `R2_BUILD_TAG=shard{i}`): 919 recordings = 2,066,796 frames, **0 frame
+  mismatches**, 8/8 shards `failures=0` with 0 tracebacks (log/r2-full-shard0..7.log). Per-frame
+  state/active/pulses/floor/thr/counters/window all equal; every frame also asserted
+  `busy==0 at load`, burst ≤ W, and window count == min(frame+1, W).
 - Top-level continuous samples (tests/test_r2_top.py): real PCM sample stream through the FULL
   handshake incl. sample_valid=0 holes (baseline E3 semantics preserved — invalid samples neither
   accumulate nor advance); synth release-chain / fullscale / all-min; 12 real recordings exact.
