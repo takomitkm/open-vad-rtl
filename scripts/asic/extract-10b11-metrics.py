@@ -78,10 +78,15 @@ def first_path_block(rpt: Path):
         if name not in seen:
             seen[name] = cell
     hist = Counter(seen.values())
+    arr = re.search(r"data arrival time\s*$", block, re.M)
+    arrivals = re.findall(r"^\s+[\d.]+\s+data arrival time", block, re.M)
+    slacks = re.findall(r"^\s+([-\d.]+)\s+slack \((VIOLATED|MET)\)", block, re.M)
     return {
+        "data_arrival_ns": float(arrivals[-1].split()[0]) if arrivals else None,
         "startpoint": sp.group(1) if sp else None,
         "endpoint": ep.group(1) if ep else None,
         "path_type": pt.group(1) if pt else None,
+        "slack": float(slacks[0][0]) if slacks else None,
         "cells_on_path": len(seen),
         "cell_hist_on_path": dict(hist.most_common()),
     }

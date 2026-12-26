@@ -239,8 +239,10 @@
         "sky130_fd_sc_hd__dfxtp_2": 2
       },
       "cells_on_path": 10,
+      "data_arrival_ns": 1.30142,
       "endpoint": "_26141_",
       "path_type": "min",
+      "slack": 0.108931,
       "startpoint": "_26140_"
     },
     "worst_setup_corner": "max_ss_100C_1v60",
@@ -305,8 +307,10 @@
         "sky130_fd_sc_hd__or4bb_4": 3
       },
       "cells_on_path": 155,
+      "data_arrival_ns": 78.440247,
       "endpoint": "_26155_",
       "path_type": "max",
+      "slack": -56.093273,
       "startpoint": "_26096_"
     }
   },
