@@ -53,7 +53,8 @@ def scalar_rm(rm):                          # verbatim from run10b8_candidates._
     lead = rm.pop("lead_frames") or []
     cov = rm.pop("event_coverage") or []
     ovh = rm.pop("overhang_frames") or []
-    rm.pop("gt_frames"); rm.pop("covered_gt_frames")
+    rm.pop("gt_frames")
+    rm.pop("covered_gt_frames")
     out = dict(rm)
     out["rm_onset_lat_p50"] = float(np.median(lat)) if lat else None
     out["rm_onset_lat_p95"] = float(np.percentile(lat, 95)) if lat else None

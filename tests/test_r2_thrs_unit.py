@@ -15,7 +15,6 @@ Golden values recomputed in Python with the exact spec formulas (no hand typing)
 """
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import cocotb

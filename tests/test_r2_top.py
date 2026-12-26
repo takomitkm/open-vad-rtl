@@ -56,7 +56,7 @@ async def drive(dut, samples, valids, ctx, maxf=0):
     pending: list[int] = []
     frames = 0
     prev_fv = 0
-    for i, (s, val) in enumerate(zip(samples, valids)):
+    for s, val in zip(samples, valids):
         if maxf and frames >= maxf:
             break
         dut.sample_valid.value = 1 if val else 0
