@@ -7,6 +7,13 @@ This document supersedes the informal domination proof, the drain off-by-one, th
 "8-level top-of-9" extraction and the `max_busy_cycles` wording in 12R.1; 12R.1 is annotated
 (inline notices + header) rather than silently rewritten.
 
+**Amended by Phase 10B.12R.2.1 (busy-cycle accounting, baseline `84e1cad`, documentation-only):**
+§5 verification bounds corrected `≤130/≤131` → active busy **129 (A) / 130 (B)** with exact
+counter start/stop edges and the registered `done`/`frame_valid` output cycle excluded (§5);
+§3a optional decision-path note added — the task-book identity `max(T_next) = min(T_max, c)`
+was numerically FALSIFIED and replaced by `max(T_next) = max(T[m−2], min(T[m−1], c))` (§3a).
+Cycle totals 129/130 and the §4 edge table are unchanged.
+
 ## 0. Corrections applied (delta from 12R.1)
 
 | # | 12R.1 text | corrected here |
@@ -18,6 +25,8 @@ This document supersedes the informal domination proof, the drain off-by-one, th
 | 5 | "`max_busy_cycles` peak burst length observed" | it records `cnt_new` at load = PLANNED length, not measured running cycles (§5) |
 | 6 | "final top-of-9 network ~250–400 gates" | 1 comparator + 31-bit 2:1 mux ≈ 150–200 gates (estimate) (§6) |
 | — | bitonic-128 = 1,792 (from 12R.1) | confirmed unchanged; no pruned-top-9 count invented (§6) |
+| — | (12R.2.1) busy bounds `≤130/≤131` | active busy = **129 (A) / 130 (B)**, tight equality assert; output cycle excluded; exact counter edges (§5) |
+| — | (12R.2.1) task-book shortcut `max(T_next)=min(T_max,c)` | FALSIFIED for m≥2; corrected `max(T_next)=max(T[m−2], min(T[m−1], c))` (§3a) |
 
 ## 1. Exact multiset conservation (replaces the domination argument)
 
@@ -137,6 +146,39 @@ No timing claim is made for either schedule: they are architecture estimates pen
 synthesis. Schedule A is one cycle shorter but puts the comparator after Stage 2's path;
 schedule B balances every cycle to `max(p, 9−p)` at the cost of one extra cycle.
 
+### 3a. Optional decision-path note (implementation optimization to evaluate LATER — no timing evidence)
+
+Observation for the drain/decision cycle: the tail insertion `T_next = Sort_{9−p}(T ∪ {c})`
+keeps the smallest `9−p` of `T ∪ {c}`, so the new maximum of the tail has a closed form that
+needs only the **top two** pre-insertion tail entries:
+
+```
+max(T_next) = max(T[m−2], min(T[m−1], c))      m = 9−p (tail width), T ascending
+```
+
+*Proof sketch:* if `c ≥ T[m−1]` the tail is unchanged and `max(T_next) = T[m−1]`; if
+`c < T[m−1]` the old maximum `T[m−1]` is displaced and `max(T_next) = max(T[m−2], c)`.
+Both cases equal `max(T[m−2], min(T[m−1], c))`. (m=1, i.e. p=8, is the trivial `min(T[0], c)`;
+p=8 is outside the candidate cuts p=2..7.)
+
+**The task-book's simpler identity `max(T_next) = min(T_max, c)` is FALSE for m ≥ 2** — it
+ignores the second-largest tail entry. Counterexample: `T = (3, 8)`, `c = 1` → `T_next = (1, 3)`,
+`max(T_next) = 3` but `min(8, 1) = 1`. Numerically: 200,000 random single insertions
+(m=2..7, with duplicates) → 59,114 mismatches for the task-book form, **0 for the corrected
+form**; end-to-end on 5,000 random streams (incl. duplicates, monotone, 0/2³⁰ extremes,
+p=2..7) the task-book form `max(H_max, min(T_max, c))` produced 776 wrong floors, the corrected
+`max(H_max, T[m−2], min(T[m−1], c))` 0.
+
+Consequence: at the drain cycle, `floor_new` may be computed as
+`max(H[p−1], T[m−2], min(T[m−1], c(N−1)))` — reading only the top two tail entries and the
+incoming carry — **without waiting for the full Stage 2 state update to complete** (a 2-input
+min + two-input max tree instead of tapping the (9−p)-entry `T_next` output). This may shorten
+the decision path (fewer series cells after the Stage 2 cascade), **but it does not eliminate
+the Stage 2 state update itself**: the tail registers must still be written with the full
+`Sort_{9−p}(T ∪ {c})` result for subsequent frames. Status: ANALYTICAL identity (verified on
+the reference model only) + architecture option — **no RTL, no synthesis, no timing/area
+evidence; to be evaluated in a later implementation phase if approved.**
+
 ## 4. Corrected cycle ledger and top-level semantics (exact clock edges)
 
 Let **E0** be the rising edge that latches `load` (= `energy_complete`). Burst input cycles are
@@ -173,6 +215,24 @@ RTL decides on its 128th running cycle (cycle N) and registers `done`/`frame_val
 later. Net latency increase = +1 cycle (A) or +2 cycles (B) — a harness phase-alignment change,
 not a semantic change.
 
+**Active busy duration vs registered output latency (12R.2.1 cross-check).** The ACTIVE busy
+duration is the time spent in phases that do work: `running` (cycles 1..128) + `draining`
+(cycle 129) + `deciding` (cycle 130, schedule B only; schedule A decides combinationally inside
+the drain cycle) = **129 (A) / 130 (B)** — unchanged from the table. `done`/`frame_valid` are
+REGISTERED outputs: they are clocked at the edge that ENDS the last active cycle
+(edge 129→130 in A, edge 130→131 in B), so they are first observable one cycle later —
+cycle N+2 = 130 (A) / N+3 = 131 (B) after E0, exactly as the edge table above states. Hence
+
+```
+frame_valid latency (from E0)  =  active busy duration + 1
+129 + 1 = 130 = N+2  (A);    130 + 1 = 131 = N+3  (B)
+```
+
+The +1 is the output hand-off cycle of a registered interface (the FSM/pulse latch edge), NOT
+additional work — no phase is active during it, and the busy counter of §5 must not count it.
+The §4 latency figures N+2/N+3 and the active totals 129/130 are both preserved; they are two
+different quantities (observable-output latency vs active work), consistent by construction.
+
 ## 5. Throughput telemetry — corrected requirement
 
 Inspected `rtl/r2_vad.sv:205–212`:
@@ -191,6 +251,27 @@ if (load && (cnt_new > max_busy)) max_busy <= cnt_new;
 1. A TB (or candidate-only) counter `busy_cyc` incrementing every cycle where
    `running || draining || deciding`, recording max over the run; assert
    `max(busy_cyc) ≤ 130` (schedule A) or `≤ 131` (schedule B) on continuous worst-case input.
+   > **[CORRECTED in 12R.2.1 — bound above kept for history and is LOOSE.]** Active busy
+   > duration is exactly **129 cycles (schedule A) = 128 running + 1 drain** and **130 cycles
+   > (schedule B) = 128 running + 1 drain + 1 decision**. With the counter counting exactly
+   > `running || draining || deciding`, the assertion must be the tight equality
+   > `busy_cyc == 129` (A) / `== 130` (B) — not `≤ 130/131`: the old bounds counted the
+   > registered output cycle, which is NOT busy time.
+   >
+   > **Exact counter start/stop edges** (cycle k = the k-th cycle after load edge E0):
+   > - Start: `running` is registered AT E0, so the first counted cycle is cycle 1
+   >   (the cycle immediately after E0). Cycle 0 (the cycle ending at E0) is never counted.
+   > - `running` high: cycles 1..128 (128 input cycles). `draining` high: cycle 129 (the drain
+   >   cycle, Stage 2 consumes `c(N−1)`). `deciding` high: cycle 130 **only in schedule B**
+   >   (separate decision cycle); in schedule A the decision is combinational inside the drain
+   >   cycle (no extra deciding phase).
+   > - Stop: the last counted cycle is the one ending at the edge that registers `done` —
+   >   edge 129→130 (A) / edge 130→131 (B). The counter is sampled for the assertion when
+   >   `done=1` is observed (cycle 130 (A) / 131 (B)).
+   > - **Excluded from busy duration:** the registered `done`/`frame_valid` output cycle
+   >   itself (cycle 130 (A) / 131 (B)) — by then `running || draining || deciding` are all
+   >   low, so the counter does not increment there; it must not be added by hand either.
+   >   Busy duration = active phases only; `frame_valid` latency = busy + 1 (§4).
 2. An extended sticky fault bit `overlap_fault` covering
    `load && (running || draining || deciding)` — must stay 0 across all driven streams and the
    919-recording sweep.
@@ -221,6 +302,8 @@ network synthesis — not done). B's area rejection stands.
 | exact multiset conservation → `H(N) ∪ T(N+1) = Sort_9(SENTINEL^9 ∪ x)` | **PROVEN** (§1–§2) + numerically checked |
 | `floor_new = max(H[p−1], T(N+1)[8−p])` | **PROVEN** + numerically checked |
 | cycle ledger: 129 (A) / 130 (B) cycles ≤ 256; no load overlap; same-frame causality | **PROVEN analytically** (§4) |
+| active busy duration = 129 (A) / 130 (B); `frame_valid` latency = busy + 1 (registered hand-off) | **PROVEN analytically** (§4 cross-check, 12R.2.1) |
+| tail top-two shortcut `max(T_next)=max(T[m−2], min(T[m−1], c))`; task-book `min(T_max,c)` form falsified | **PROVEN analytically + numerically checked** (§3a, 12R.2.1); optional optimization, NOT evaluated in RTL |
 | throughput telemetry requirement (busy counter + extended sticky) | **SPECIFIED** (§5; not implemented) |
 | bit-exact in RTL on 919 recordings | **NOT VERIFIED** |
 | routed area benefit at 125 ns | **NOT MEASURED** |
@@ -234,3 +317,8 @@ No RTL/model/heldout/synthesis actions in this phase.
 - `analysis/asic/phase-10b.11/r2_125ns.json` — 21.27 µm²/FF, 4,505 seq, 7,511 repair.
 - `docs/phase-10b.12r.1-pipeline-correction.md` — previous version (corrected in place with notices).
 - `docs/phase-10b.12r-architecture-audit.md` — original 12R audit (partially superseded).
+- 12R.2.1 numerical checks (reference-model Python, transient scripts, not committed):
+  tail identity 200,000 random single insertions (m=2..7, duplicates incl.) — task-book
+  `max(T_next)=min(T_max,c)` 59,114 mismatches, corrected `max(T_next)=max(T[m−2],min(T[m−1],c))`
+  0; end-to-end 5,000 streams (random/duplicate/monotone/0–2³⁰ extremes, p=2..7) — task-book
+  form 776 wrong floors, corrected form 0, full post-drain form 0.
