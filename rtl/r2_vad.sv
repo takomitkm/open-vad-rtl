@@ -132,8 +132,21 @@ module r2_tracker #(
     output logic        overflow_sticky,  // HIGH ever seen while a new load arrived (lost update)
     output logic [7:0]  max_busy_cycles   // peak burst length observed since reset
 );
-    localparam int unsigned PTR_W = $clog2(MIN_W);               // 7 for MIN_W=128; shrinks for formal
+    localparam int unsigned PTR_W = $clog2(MIN_W);               // exact iff MIN_W is a power of 2
     localparam logic [30:0] SENTINEL = 31'h7FFF_FFFF;               // > max energy 2^30
+
+    // The ring index arithmetic below (wr_ptr wraps mod 2^PTR_W; oldest = wr_ptr+1-cnt_new) is
+    // valid ONLY when MIN_W == 2^PTR_W, i.e. MIN_W is a power of two (R2 spec: W=128). Reject any
+    // other value loudly instead of silently aliasing slots.
+    localparam bit MIN_W_OK = (MIN_W >= 2) && ((MIN_W & (MIN_W - 1)) == 0) && (MIN_K < MIN_W);
+`ifndef SYNTHESIS
+    initial begin
+        if (!MIN_W_OK) begin
+            $display("R2CHECKFAIL_TRACKER_PARAMS");
+            $fatal(1, "r2_tracker requires MIN_W a power of two and MIN_K < MIN_W");
+        end
+    end
+`endif
 
     logic [30:0]      win [0:MIN_W-1];
     logic [PTR_W-1:0] wr_ptr;
@@ -350,7 +363,9 @@ module r2_fsm #(
         end else begin
             speech_start <= 1'b0;
             speech_end   <= 1'b0;
-            if (step) begin
+            if (state > 3'd4) begin
+                state <= LISTENING;                    // illegal-encoding guard: next clock,
+            end else if (step) begin                   // unconditional (state-machine §1)
                 state        <= next_state;
                 c_on         <= next_c_on;
                 hang_cnt     <= next_hang;

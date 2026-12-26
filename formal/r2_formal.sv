@@ -1,17 +1,14 @@
 // Phase 10B.10 formal harness for r2_vad (yosys-smtbmc + z3, bounded).
 // Pattern: formal/vad_formal.sv (closed system, explicit `initial` values, shrunk parameters so
 // frames, bursts, warm-up and the release chain are reachable within the depth budget).
-// Shrunk: FRAME_LEN=4, MIN_W=3, MIN_K=1, ONSET=2, HANG=2, RC=2.
-//   MIN_W=3 < FRAME_LEN=4 keeps burst (<=3 cyc) strictly inside the frame interval so the
-//   zero-margin overlap case (burst decision cycle == next load) never arises; overflow_sticky
-//   asserts it empirically on this model too.
-// Threshold constants stay at the frozen R2 values. Energy values are constrained so
-// floor <= 3_500_000 (see A-floor) to keep the P8 reconstruction bit-accurate at 32-bit width.
+// Shrunk: FRAME_LEN=8, MIN_W=4, MIN_K=1, ONSET=2, HANG=2, RC=2 (MIN_W power-of-two contract;
+//   burst <=4 < FL=8 keeps the 2x burst/interval margin of the shipped geometry).
+//   Threshold constants stay at the frozen R2 values.
 `timescale 1ns/1ps
 `default_nettype none
 module r2_formal (input logic clk);
-    localparam int unsigned FL = 4;
-    localparam int unsigned MW = 3;
+    localparam int unsigned FL = 8;
+    localparam int unsigned MW = 4;
     localparam int unsigned MK = 1;
 
     logic rst_n;

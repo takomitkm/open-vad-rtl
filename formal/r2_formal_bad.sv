@@ -5,8 +5,8 @@
 `timescale 1ns/1ps
 `default_nettype none
 module r2_formal_bad (input logic clk);
-    localparam int unsigned FL = 4;
-    localparam int unsigned MW = 3;
+    localparam int unsigned FL = 8;
+    localparam int unsigned MW = 4;
     localparam int unsigned MK = 1;
 
     logic rst_n;
@@ -51,10 +51,12 @@ module r2_formal_bad (input logic clk);
         past_valid <= 1'b1;
     end
 
-    // FALSE property: the detector can and does confirm onsets (loud PCM reaches ACTIVE),
-    // so BMC must find a counterexample — this file failing is its acceptance.
+    // FALSE property, refutable WITHIN the bound (the original pick "!speech_start" was vacuous
+    // inside depth 24 — two confirmed onset frames on FL=8 need >24 cycles — which is exactly the
+    // blind-spot this control exists to detect; a shallow-refutable false claim is the point):
+    // "every completed frame has positive energy" fails on the all-zero first frame (~13 cycles).
     always @(posedge clk) begin
-        if (past_valid) assert (!speech_start);
+        if (past_valid) assert (frame_energy > 31'd0 || !frame_valid);
     end
 endmodule
 `default_nettype wire
