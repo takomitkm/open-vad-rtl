@@ -1,11 +1,21 @@
 # Phase 10B.12R — Tracker Architecture Feasibility Audit (research only)
 
-Status: **COMPLETE — revised plan for user review.** No RTL modified (SHA `260983b1…`
-pre/post), no heldout access (SHA `25e6dd39…`), no frozen model changed, no new LibreLane runs.
-Baseline: `b5337ce` on `cloud/eda-bootstrap`; 125 ns routed SKY130A `fd_sc_hd` full-corner clean:
-29,853 stdcells / 303,376 µm² stdcell / 4,505 sequential cells (`dfxtp_2`) / 7,511 timing-repair
-buffers / 7,768 ps worst ss setup margin. All numbers below are **ESTIMATES** unless explicitly
-labelled MEASURED from the frozen RTL or the 10B.11/R run JSONs.
+Status: **PARTIALLY SUPERSEDED by Phase 10B.12R.1** (`docs/phase-10b.12r.1-pipeline-correction.md`).
+This document is retained as the historical 12R audit record; its §1–§3 rejection of C was based on
+an INCORRECT dependency claim (`carry[p]` does NOT depend on `L[p..8]`; from the recurrence
+`carry[i+1]=max(carry[i],L[i])`, `carry[p]=max(x,L[0..p-1])`). The state-partitioned pipeline has
+II=1 (129–130 cycles/frame), needs only +33 FFs (~+0.7k µm²), and is analytically feasible —
+but RTL bit-exactness, throughput forensics, and routed area benefit remain UNVERIFIED; C is
+**NOT approved for implementation**. §4's B3 comparator count (4,480) was also WRONG: the full
+128-input bitonic sorting network has **1,792** comparators (`n(n+1)/2 · N/2 = 28·64`). A/B/D
+rejections and the §5 area-first objective remain valid. See 12R.1 for the corrected proofs,
+cycle ledger, area estimate, B3 count, and E2 evidence checklist.
+No RTL modified (SHA `260983b1…` pre/post), no heldout access (SHA `25e6dd39…`), no frozen model
+changed, no new LibreLane runs during 12R or 12R.1.
+
+---
+
+Original 12R audit (historical record; §1–§3 and §4's B3 count corrected above):
 
 ## 0. What the real objective is (§5)
 
