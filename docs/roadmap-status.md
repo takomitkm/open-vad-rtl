@@ -1,6 +1,33 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.8 — COMPLETE (B — PARTIAL IMPROVEMENT; dual frontier R1/R2)
+## Current phase: Phase 10B.9 — COMPLETE (A — SPEC READY for RTL implementation; R2 only)
+
+- s0 verified: HEAD aad3053, sync, clean, dev/ho-v2 manifests unchanged, heldout SEALED unread,
+  10B.4R-10B.8 results intact.
+- s1/s2/s3 R2 (M3H16RC8, cfg SHA fa9d6610... read from 10B.8 registry) fully specified:
+  algorithm spec + state machine (LISTENING/ACTIVE/HANG/RELEASED/RELEASING, release-cancel path,
+  pulse contract: end@RELEASING entry, cancel re-asserts start) + fixed-point widths derived
+  (energy 31, F 31, thr_on 33, thr_quiet 24 after clamp; zero runtime multipliers -- k=4/2 are
+  shifts; all counters bounded).
+- s4/s5 golden model model/r2_bitexact.py (explicit masks, overflow raises, no floats; EnergyAccum
+  datapath parity incl. invalid-sample hold + out-of-range reject) + tests/test_r2_bitexact.py
+  70/70 PASS; equivalence vs 10B.8 research model: synthetic 12 streams AND all 919 prepared-v3-dev
+  recordings -- 0 frame mismatches. Manifest model/r2_spec_manifest.json (params+widths+file SHAs,
+  registry cross-check asserted).
+- s6 capabilities/limits recorded honestly in the spec: clean FA 887->0, frag->0.003, cov 0.964,
+  stuck 33/49, mixed cov held; F2 NOT solved (R1 rise gate excluded from this spec), music FA/h
+  243.5 vs B0 235.9 (PG1 miss), music GT category-level; DEV-CANDIDATE only.
+- s7 hardware: A1 ring+serial-insert min-tracker NORMATIVE (128/256 cycles/frame, 2x margin,
+  ~4.3k FF delta, critical path unchanged); histogram variant = optimization candidate only;
+  interface mirrors frozen baseline handshake, zero added latency; verification ladder 5 layers
+  defined (docs/phase-10b.9-verification-plan.md), acceptance gate for RTL bit-exact specified.
+- s9 answers: all algorithm behaviours pinned; min-tracker exact HW path exists (A1); widths
+  derived; reference model done; vectors cover 15/15 classes; F2/R1 limits documented; estimates
+  sufficient. NO spec blockers.
+- Decision: A -- SPEC READY. Next phase = RTL implementation on this spec (user go required);
+  heldout-v2 remains sealed; Phase 10C not started.
+
+## Previous phase: Phase 10B.8 — COMPLETE (B — PARTIAL IMPROVEMENT; dual frontier R1/R2)
 
 - s1 10B.7 audit: recompute 0 mismatches, denominators uniform (music 100 / noise 99 declared),
   static==frozen 69,844 comparisons 0 diffs; "25/41" = 25/100 music + 41/99 noise; audit-script

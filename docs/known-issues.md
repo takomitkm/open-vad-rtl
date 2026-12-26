@@ -228,3 +228,24 @@
   docs/phase-10b.8-hardware-feasibility.md.
 - Heldout-v2 SEALED untouched; frozen baseline/metrics/GT/protocols unchanged (hashes verified);
   10B.4R-10B.7 outputs unmodified. Next = user scope decision (decision doc s3).
+
+## Phase 10B.9 (2026-12-26) — R2 spec frozen (SPEC READY for RTL implementation)
+
+- R2 (M3H16RC8, cfg SHA fa9d6610… verified vs 10B.8 registry) specified normatively:
+  docs/phase-10b.9-{r2-algorithm-spec,fixed-point-spec,state-machine,hardware-estimate,
+  verification-plan}.md + golden model model/r2_bitexact.py (explicit bit-width masks, no floats)
+  + tests/test_r2_bitexact.py (70 checks incl. multiset-kth duplicates, 8/9-fall & 119/120-rise
+  floor boundaries, HANG 16 / RELEASING 8 frame pinning, release-cancel extra start pulse,
+  counter bounds, EMAX/E0, 60k-frame long run) + manifest model/r2_spec_manifest.json.
+- Golden == 10B.8 research model: 0 frame mismatches on synthetic streams AND on ALL 919
+  prepared-v3-dev recordings (full run) — spec fidelity to the measured DEV-CANDIDATE proven,
+  including the metric claims quoted in the spec (clean FA 887->0, frag 0.31->0.003, cov 0.964,
+  stuck 33/49, mixed coverage held 0.84).
+- Key normative choices documented: same-frame floor causality (E(t) inside thresholds used for
+  t), RELEASED==LISTENING for R=0 (merge allowed only with R tied off), min-tracker option A1
+  (ring+serial insert, 128 of 256 cycles/frame) as the bit-exact reference; histogram variant is
+  optimization-candidate only until re-verified. No runtime multipliers (k=4/2 are shifts).
+- Scope limits restated in the spec: F2 background false-starts NOT solved by R2 (R1 differentiator,
+  rise gate excluded), music FA/h marginally above B0 (243.5 vs 235.9, PG1), music GT category-level.
+  Heldout-v2 untouched (SEALED, sha unchanged); nothing here is independent validation.
+- Next: RTL implementation phase on this spec (user go required); verification ladder defined.

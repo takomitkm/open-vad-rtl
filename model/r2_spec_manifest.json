@@ -1,0 +1,124 @@
+{
+  "candidate": "M3H16RC8 (R2)",
+  "cfg88_raw": {
+    "floor_active_shift": 11,
+    "floor_fast_shift": 3,
+    "floor_mode": 1,
+    "floor_slow_shift": 9,
+    "hangover_enable": 1,
+    "hangover_frames": 16,
+    "k_on_q8": 1024,
+    "k_sus_q8": 512,
+    "min_kth": 8,
+    "min_window": 128,
+    "offset_frames": 5,
+    "onset_frames": 3,
+    "onset_t_abs": 1000000,
+    "refractory_frames": 0,
+    "release_confirm": 8,
+    "release_evidence": 0,
+    "rho_q6": 0,
+    "rise_hist": 4,
+    "sus_t_abs": 250000,
+    "sus_t_max": 16000000
+  },
+  "cfg_sha256": "fa9d66104d67c3f605bd30e9fdd767fd3fff325ad069bcb8c5e45b373074673d",
+  "equivalence": "tests/test_r2_bitexact.py X1 (synthetic) + X2 (real v3-dev); full-919 pass recorded in session log 2026-12-26: 0 frame mismatches",
+  "files_sha256": {
+    "analysis/benchmark/cand10b8_models.py": "a33092c0458745b60ed948eda162a47739c20c02b771c3cb096a6a7c61c8e41f",
+    "analysis/benchmark/event_metrics_v2.py": "3ee959e1c45bef1e89cb8fff2f2894a96b86d27ab1818e2db3a0dacf51a55294",
+    "analysis/benchmark/research_metrics_10b7.py": "ee6f8b6cf9cfee25939b3f8594e17401db98c2f228e98da4eb20a5d59de93415",
+    "model/pcm_vad_model.py": "65085983d2df938abf17dd69545071a0a4726aafbd15299ce03b147f9986624d",
+    "model/r2_bitexact.py": "398e7be01931ff9d01344ccec549a53e6cca3f89a4773a811e1e1d2d78814b1b",
+    "rtl/pcm_vad.sv": "42b723f27c8023843b71d4e156da02121b16d130855bc2aee50f7a3e2f1525a3",
+    "tests/test_r2_bitexact.py": "8f68bff8dbdd94cad06ec964d0d2c678c50cc23762baba01a4ef1e1894cb31fe"
+  },
+  "params": {
+    "energy_shift": 8,
+    "frame_len": 256,
+    "hangover_frames": 16,
+    "k_on_shift": 2,
+    "k_sus_shift": 1,
+    "min_kth": 8,
+    "min_window": 128,
+    "onset_frames": 3,
+    "onset_t_abs": 1000000,
+    "refractory_frames": 0,
+    "release_confirm": 8,
+    "sample_bits": 16,
+    "sus_t_abs": 250000,
+    "sus_t_max": 16000000
+  },
+  "registry_links": {
+    "dev_manifest_sha256": "e6a768096d3256ec382d00929fafefe59b623d6aae8e65700a579c5308ba5b9b",
+    "heldout_v2_status": "SEALED 25e6dd39fd612f4c3e07ee0a672133c0bb1a3022a3174c7ac78609ed803148e6 (never read)",
+    "sha_registry": "analysis/benchmark/results-10b.8-mechanism-research/candidate-sha256.json",
+    "shortlist": "analysis/benchmark/results-10b.8-mechanism-research/confirmation-shortlist.json"
+  },
+  "spec": "phase-10b.9-r2",
+  "widths": {
+    "acc": {
+      "bits": 39
+    },
+    "c_on": {
+      "bits": 2,
+      "max_load": 2
+    },
+    "c_rel": {
+      "bits": 4,
+      "load": 8
+    },
+    "energy": {
+      "bits": 31
+    },
+    "floor": {
+      "bits": 31
+    },
+    "frame_index": {
+      "bits": 32,
+      "role": "diagnostic"
+    },
+    "hang_cnt": {
+      "bits": 5,
+      "load": 16
+    },
+    "refr": {
+      "bits": 0,
+      "load": 0,
+      "note": "tied 0 for R2"
+    },
+    "sample": {
+      "bits": 16,
+      "signed": true
+    },
+    "square": {
+      "bits": 31
+    },
+    "state": {
+      "bits": 3,
+      "encoding": {
+        "ACTIVE": 1,
+        "HANG": 2,
+        "LISTENING": 0,
+        "RELEASED": 3,
+        "RELEASING": 4
+      }
+    },
+    "thr_on": {
+      "bits": 33
+    },
+    "thr_quiet": {
+      "bits": 24,
+      "clamp": [
+        250000,
+        16000000
+      ]
+    },
+    "thr_quiet_raw": {
+      "bits": 32
+    },
+    "window_slot": {
+      "bits": 31
+    }
+  }
+}
