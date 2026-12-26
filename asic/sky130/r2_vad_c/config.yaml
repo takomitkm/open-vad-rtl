@@ -1,0 +1,12 @@
+# Phase 10B.12.1 — C-pipeline candidate SKY130A synthesis-only assessment (NOT a tapeout,
+# NOT a replacement for the frozen r2_vad baseline config at asic/sky130/r2_vad/config.yaml).
+# Same PDK/toolchain/library as the 10B.11 baseline (LibreLane 3.0.19 nix-shell: sky130A
+# rev 8afc8346..., sky130_fd_sc_hd, Yosys 0.62 7326bb7d). Top = r2_vad_c (candidate file
+# rtl/r2_vad_c_pipeline.sv + frozen rtl/r2_vad.sv for energy/thrs/fsm). Variants via
+# SYNTH_PARAMETERS (P_CUT/SCHED/FLOOR_FORM) + run-tag.
+DESIGN_NAME: r2_vad_c
+VERILOG_FILES:
+  - dir::../../../rtl/r2_vad.sv
+  - dir::../../../rtl/r2_vad_c_pipeline.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 125

@@ -40,10 +40,11 @@ def one_config(p, sched, form, tag) -> dict:
     runner = get_runner(SIM)
     build_dir = str(RUNS / "sim_build" / f"r2c_{SIM}_{tag}")
     Path(build_dir).mkdir(parents=True, exist_ok=True)
-    gargs = ["-Wall", "-Wno-fatal",
-             f"-GP_CUT={p}", f"-GSCHED={sched}", f"-GFLOOR_FORM={form}"]
-    runner.build_args = gargs
-    runner.build(sources=RTL, hdl_toplevel="r2_vad_c", build_dir=build_dir)
+    # NB: cocotb 2.0 build() resets build_args from its parameter -> pass BOTH via build(...) kwargs.
+    # parameters= emits -G<name>=<value> (verilator) so P_CUT/SCHED/FLOOR_FORM take effect.
+    runner.build(sources=RTL, hdl_toplevel="r2_vad_c", build_dir=build_dir,
+                 build_args=["-Wall", "-Wno-fatal"], clean=True,
+                 parameters={"P_CUT": p, "SCHED": sched, "FLOOR_FORM": form})
     os.environ["R2C_P"] = str(p)
     os.environ["R2C_SCHED"] = str(sched)
     os.environ["R2C_FORM"] = str(form)
@@ -81,6 +82,8 @@ def main() -> int:
         if r["failures"] != 0:
             rc = 1
     (LOGD / "cocotb-matrix.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    if only:
+        (LOGD / f"cocotb-matrix-{only}.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     tot = sum(r["failures"] for r in results if r["failures"] > 0)
     print(f"run_r2c_top: configs={len(results)} total_failures={tot} exit={rc}")
     return rc

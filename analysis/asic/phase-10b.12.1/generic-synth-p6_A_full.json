@@ -1,0 +1,19 @@
+{
+  "total_cells": 13721,
+  "ff": 4567,
+  "comb": 9154,
+  "tracker_ltp": 115,
+  "top_ltp": 4,
+  "all_ltp": {
+    "$paramod$057ee07059447988081da2e158cf7307f7ac1c31\\r2_energy": 45,
+    "$paramod$1988be6f3c7831b9d6257961802235af34605fef\\r2_tracker_c": 115,
+    "$paramod$2007ad7e6f02617abc18113d9547ded31ae23425\\r2_fsm": 25,
+    "$paramod$b4b5793eac7820c44d53e92bccde02f2e8682cb4\\r2_thrs": 26,
+    "r2_vad_c": 4
+  },
+  "tag": "p6_A_full",
+  "p": 6,
+  "sched": 0,
+  "floor_form": 0,
+  "rc": 0
+}

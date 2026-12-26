@@ -240,10 +240,13 @@ async def c_continuous_multiframe(dut):
     incl. invalid holes) — same-window-size regime as the top throughput contract."""
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
     NSTREAMS = int(os.environ.get("R2C_NS", "1000"))
+    # frames per stream: default 24 (multi-frame incl. warm-up); 130+ reaches steady state
+    # (covered by c_random_windows' 128-frame streams). Override with R2C_CF.
+    FRAMES = int(os.environ.get("R2C_CF", "24"))
     total = {"frames": 0, "peak_busy_obs": 0}
     rng = random.Random(SEED + 1)
     for k in range(NSTREAMS):
-        nfr = 130 + (k % 8)
+        nfr = FRAMES + (k % 8)
         samples = [rng.randint(-32768, 32767) for _ in range(nfr * FL)]
         if k % 3 == 0:
             vals = [rng.random() > 0.15 for _ in samples]      # 15% invalid holes
