@@ -1,29 +1,38 @@
 # Roadmap Status
 
-## Current phase: Phase 10B.11 — COMPLETE (R2 SKY130A mapping & PPA evaluation; assessment scope)
+## Current phase: Phase 10B.11R — COMPLETE (125 ns full-corner signoff; 10B.12 plan ready, awaiting review)
 
-- Three full LibreLane 3.0.19 / sky130A (sky130_fd_sc_hd) routed runs of rtl/r2_vad.sv verbatim
-  (SHA 260983b1…, unchanged before/after; no wrapper; macros=0 by construction): 20/50/100 ns,
-  76/76 steps each, route DRC / magic DRC / klayout DRC / LVS / XOR / antenna ALL 0.
+- Four full LibreLane 3.0.19 / sky130A (sky130_fd_sc_hd) routed runs of rtl/r2_vad.sv verbatim
+  (SHA 260983b1…, unchanged before/after; no wrapper; macros=0 by construction): 20/50/100 ns
+  (10B.11) + **125 ns (10B.11R)**, 76/76 steps each, route DRC / magic DRC / klayout DRC /
+  LVS / XOR / antenna ALL 0.
 - Config-evidence: resolved.json flat-diff across runs shows CLOCK_PERIOD is the ONLY differing
   key (DESIGN_NAME/CLOCK_PORT/PDK/VERILOG_FILES identical; GP overflow 0.6846/14 tiles identical).
-- Area: ~30.0k stdcells (4,505 sequential / 10,697 comb / ~7.7k repair buffers / 646 clk buffers),
-  stdcell area 303.4k–307.0k µm², die 450,722 µm², util 0.71–0.72. Baseline pcm_vad: 2,721 cells /
-  23,641 µm² — R2 is ~11x cells, ~13x stdcell area. 10B.9's "+15–25k µm² (1.4–1.9x)" band is
-  FALSIFIED by measurement (register-file area dominates; SRAM substitution remains the lever).
-- Timing (signoff, per corner): worst-corner max_ss_100C_1v60 setup WNS −56.09/−26.20/−10.07 @
-  20/50/100 ns (TNS −47,904/−2,905/−174; viol endpoints 14,347/570/86). tt gates: −19.94/
-  +9.96/+45.64 → tt closure ≈40 ns (two independent estimates), ss closure ≈116–120 ns
-  (extrapolated, UNMEASURED). Hold clean everywhere. Flow exit codes (2,0,0) traced to the PDK's
-  TIMING_VIOLATION_CORNERS=["*tt*"] gate — rc=0 means tt-met, NOT all-corners-met.
+- Area (125 ns): 29,853 stdcells (4,505 seq / 10,697 comb / 7,511 repair buffers / 646 clk),
+  stdcell area 303,376 µm², die 450,722 µm², util 0.710. Baseline pcm_vad 2,721 / 23,641 µm²
+  → R2 ≈11× cells, 12.9× area. 10B.9's "+15–25k µm² (1.4–1.9×)" band is FALSIFIED.
+- Timing (signoff, per corner): worst max_ss_100C_1v60 WNS −56.09/−26.20/−10.07/**+7.768** @
+  20/50/100/125 ns (TNS −47,904/−2,905/−174/**0**; viol 14,347/570/86/**0**). tt ≈40 ns closure;
+  **125 ns is the measured ALL-9-CORNER clean point** (ss +7.768, hold +0.109/+0); the exact
+  minimum ss period is bracketed only to (100,125] ns — earlier ≈116–120 ns extrapolation
+  FALSIFIED by measured arrival growth (112.5→119.58 ns, path shape is constraint-dependent).
+  Flow exit codes (2,0,0,0) traced to PDK TIMING_VIOLATION_CORNERS=["*tt*"] gate — 125 ns is
+  the first run where worst ss ALSO clears.
 - Critical-path census (measured, 1000 paths/run): ~90% of worst-path endpoints terminate INSIDE
   r2_tracker (ring win ≈717–743 + insertion table L ≈156–182) — the rescan network is the mapped
   bottleneck, matching generic ltp 170; FSM/threshold regs are the long tail.
 - Product context: at 16 kHz audio cadence (62,500 ns/frame clock) every corner closes with
-  >500x margin; mapping constrains integration options, not the intended use.
-- Artifacts: config asic/sky130/r2_vad/config.yaml, runner scripts/asic/run-10b11-r2-scenarios.sh,
-  extractor scripts/asic/extract-10b11-metrics.py (self-tested vs baseline), summaries
-  analysis/asic/phase-10b.11/r2_{20,50,100}ns.json, report
+  >500× margin; mapping constrains integration options, not the intended use.
+- Artifacts: config asic/sky130/r2_vad/config.yaml, runner scripts/asic/run-10b11-r2-scenarios.sh
+  (append-mode ledgers + .archived-init), extractor scripts/asic/extract-10b11-metrics.py,
+  summaries analysis/asic/phase-10b.11/r2_{20,50,100,125}ns.json, report
+  docs/phase-10b.11-sky130-results.md.
+- **Phase 10B.12 (PLAN ONLY, no implementation, awaiting user review):**
+  docs/phase-10b.12-tracker-research-plan.md — A (SRAM macro: measured stock macros 190.7k–
+  284.5k µm² > ring FF area, predicted net-negative), B (hierarchical: staging risks k-th
+  non-closure), C (pipelined retiming: predicted best effort/benefit, +~100 FF, ~170/S depth).
+
+## Previous phase: Phase 10B.11 — COMPLETE (R2 SKY130A mapping & PPA evaluation; assessment scope)
   docs/phase-10b.11-sky130-results.md (layered evidence: generic-depth / STA closure / routed PPA
   kept strictly separate).
 - Open (user decision, NOT started): ss-bracketing run (~120–150 ns) to measure the extrapolated
