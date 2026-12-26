@@ -1,0 +1,200 @@
+[
+  {
+    "config": "p2_A_full",
+    "p": 2,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p2_A_short",
+    "p": 2,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p2_B_full",
+    "p": 2,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p3_A_full",
+    "p": 3,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p3_A_short",
+    "p": 3,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p3_B_full",
+    "p": 3,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p4_A_full",
+    "p": 4,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p4_A_short",
+    "p": 4,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p4_B_full",
+    "p": 4,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p5_A_full",
+    "p": 5,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p5_A_short",
+    "p": 5,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p5_B_full",
+    "p": 5,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p6_A_full",
+    "p": 6,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p6_A_short",
+    "p": 6,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p6_B_full",
+    "p": 6,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p7_A_full",
+    "p": 7,
+    "sched": "A",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p7_A_short",
+    "p": 7,
+    "sched": "A",
+    "floor_form": "short",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  },
+  {
+    "config": "p7_B_full",
+    "p": 7,
+    "sched": "B",
+    "floor_form": "full",
+    "directed_frames": 403,
+    "random_window_frames": 10000,
+    "n_streams": 1000,
+    "stream_frames": 25969,
+    "total_failures": 0
+  }
+]
