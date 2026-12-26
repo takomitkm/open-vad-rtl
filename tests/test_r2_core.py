@@ -159,6 +159,12 @@ async def r2_real_audio(dut):
     import numpy as np
     if mode == "sample":
         ents = ents[::9][:40]
+    shard = os.environ.get("R2_SHARD", "")
+    if shard and mode == "full":
+        si, sn = (int(t) for t in shard.split("/"))
+        assert 0 <= si < sn, f"bad R2_SHARD {shard!r}"
+        ents = ents[si::sn]
+        dut._log.info(f"shard {si}/{sn}: {len(ents)} recordings")
     max_frames = int(os.environ.get("R2_MAXF", "0"))
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
     for idx, ent in enumerate(ents):
