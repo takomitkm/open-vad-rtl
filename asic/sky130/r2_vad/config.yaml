@@ -1,0 +1,17 @@
+# Phase 10B.11 — R2 (M3H16RC8) SKY130A mapping & PPA assessment.
+# Assessment only: NOT a tapeout sign-off. The RTL is mapped VERBATIM (no wrapper, no logic
+# change); top = rtl/r2_vad.sv, SHA-256:
+#   260983b1ad5195b4d85cb5e7a751b17623e5d4cf65c684945836a7c4b563f141
+# Clock scenarios are selected per run (scripts/asic/run-10b11-r2-scenarios.sh):
+#   librelane config.yaml --override-config CLOCK_PERIOD=<ns>
+# PDK/toolchain (pinned by the LibreLane 3.0.19 nix-shell that launches the flow):
+#   sky130A rev 8afc8346a57fe1ab7934ba5a6056ea8b43078e71, SCL sky130_fd_sc_hd,
+#   Yosys 0.62 (7326bb7d), OpenROAD dcf36133; corners from the PDK
+#   (worst setup corner observed: max_ss_100C_1v60; hold: min_ff_n40C_1v95).
+# I/O constraints: none beyond the clock (no input/output delay assertions) — same convention as
+# the Phase 10A/10B mapping assessments; this is an internal clock-to-clock assessment.
+DESIGN_NAME: r2_vad
+VERILOG_FILES:
+  - dir::../../../rtl/r2_vad.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100
