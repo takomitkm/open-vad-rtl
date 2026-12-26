@@ -54,7 +54,8 @@ control pick was vacuous within depth 24; replaced by a shallow-refutable false 
 
 ## Layer 4 — synthesis (MEASURED; details + estimate comparison in
 docs/phase-10b.10-synthesis-results.md)
-r2_vad: 13,527 cells; FFs ≈4,509 (ring 3,968 + L-table 279 match the estimate exactly; total +3%);
+r2_vad: 13,529 cells (final RTL incl. illegal-encoding guard); FFs 4,509 (ring 3,968 + L-table 279 match the estimate exactly;
+total +3%);
 comb ≈9.0k cells (10B.9 estimate ~2.1k was 4.3× LOW — the insertion network is fully parallel
 9×31-wide, not time-multiplexed; documented). New critical path: **r2_tracker 170 cells**
 (energy 45, fsm 25, thrs 26) — the 10B.9 "critical path unchanged" claim did NOT hold; at audio
@@ -92,6 +93,15 @@ spec behaviour. Spec docs get pointer notes; version stays phase-10b.9-r2.
 Heldout-v2 acceptance (sealed); sky130 mapping PPA of r2_vad; RELEASED/LISTENING 2-bit merge
 (optional, semantics-pinned); A2 histogram tracker (not needed); music-mixed F2 scope decision
 (user); product sampling rate (user).
+
+## One-shot regression — end-to-end measured (2026-12-26)
+`bash scripts/run-r2-tests.sh` → **exit 0, 8/8 steps**:
+1. Verilator lint 0 warnings/errors; 2. Icarus -g2012 compile clean; 3. r2_thrs unit PASS;
+4. frame-level cocotb failures=0; 5. top-level cocotb failures=0 (peak max_busy_cycles=128 ≤ 128,
+   overflow=0); 6. xprop PASS 5/5; 7. formal exit 0 (positive PASSED / negative control FAILED);
+8. Yosys synth exit 0 — 13,529 cells, ltp tracker=170/energy=45/fsm=25.
+Runner isolation: cocotb build dirs + results.xml are per-`R2_BUILD_TAG` (a full sweep and a
+regression run must not share `r2_verilator/` or one `results.xml`).
 
 ## Reproduce everything
     bash scripts/run-r2-tests.sh                 # lint+compile+unit+frame-diff+top-stream+xprop+formal+synth (~12 min)

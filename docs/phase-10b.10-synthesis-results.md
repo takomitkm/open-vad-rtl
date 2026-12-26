@@ -12,7 +12,7 @@ as required by the phase review. The estimates were planning figures, never resu
 | window ring FFs | 3,968 (128×31) | **3,968** `$_DFFE_PP_` | exact match |
 | sorted-table L FFs | 279 (9×31) | **279** `$_SDFFE_PP1P_` | exact match |
 | total FFs | ≈4,370 | **≈4,509** (incl. 47 energy, 16 FSM, tracker ctrl, top glue) | +3% — estimate good |
-| combinational cells | ≈2,100 "one 9-cmp/10-mux stage" | **≈9,018** (13,527 total − 4,509 FFs; e.g. tracker 4,252 `$_MUX_` + 899 `$_ANDNOT_` + …) | **estimate 4.3× LOW** |
+| combinational cells | ≈2,100 "one 9-cmp/10-mux stage" | **≈9,020** (13,529 total − 4,509 FFs; e.g. tracker 4,252 `$_MUX_` + 899 `$_ANDNOT_` + …) | **estimate 4.3× LOW** |
 | memories | 0 (FF-based) | **0** | as specified |
 
 The comb underestimate has a concrete cause: hardware-estimate §1 A1 assumed heavy
@@ -69,5 +69,7 @@ Consequences for feasibility, measured against the actual operating clock:
 Generic-library counts only — no sky130 area mapping in this phase (LibreLane mapping belongs
 to a later phase per 10B.9 hardware-estimate §4; the +15k–25k µm² area figure remains an
 ESTIMATE, not a result). Baseline comparison: pcm_vad = 2,148 cells / 87 FF (10B.1 logs);
-R2 = 13,527 cells / ~4.5k FF — dominated, as predicted, by the 128×31 window memory (91%+ of
+R2 = 13,529 cells / ~4.5k FF — dominated, as predicted, by the 128×31 window memory (91%+ of
 the FF delta; register-file/SRAM substitution remains an option WITHOUT semantic change).
+(13,529 = 13,527 at the 2636ce4 snapshot + 2 comb cells from the unconditional illegal-encoding
+guard added in d2ed51b; FF total unchanged at 4,509.)
