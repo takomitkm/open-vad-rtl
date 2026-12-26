@@ -65,6 +65,15 @@ budget ⇒ 9 serial passes also trivially fit). Exact multiset semantics includi
 (append-then-oldest-evict). Area: ~3,968 FF (or 128×31 SRAM bits) + selection ≈ 300–600 gates.
 Bit-exactness: trivial to prove by construction; chosen as the reference for RTL.
 
+> **Phase 10B.10 correction (RTL phase; semantics unchanged, spec version stays phase-10b.9-r2).**
+> "9 serial passes also trivially fit" is FALSE: 9×128 = 1152 cycles/frame > the 256-cycle budget.
+> The RTL implements a SINGLE-pass scan (128 cycles, exactly the cycle budget): the post-append
+> window is walked once, each value inserted into a 9-deep ascending array seeded to a sentinel >
+> 2^30; `floor = L[8]`. This is the same Option-A ring and the same exact multiset k-th (a pure
+> function of the window — no incremental list, which is not closed under FIFO eviction for the
+> k-th statistic), proven floor/thr/state-equal to the golden model per frame on all 919 dev
+> recordings. See docs/phase-10b.10-{implementation-plan,synthesis-results,verification-results}.md.
+
 ### Option B — bucketed histogram ⇒ APPROXIMATION CANDIDATE ONLY
 32 coarse log2-buckets × 8-bit counts + per-bucket exact small lists. It can reproduce the
 multiset k-th VALUE if (i) duplicates counted, (ii) list tie-order irrelevant (values equal),

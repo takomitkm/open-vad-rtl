@@ -34,6 +34,14 @@ at 50 ns baseline / advanced closes 100 ns). The FSM path adds one max/mux (thr_
 2-bit compare — shorter than the baseline quiet path. Expected critical path: UNCHANGED
 (squarer/accumulator), no new timing risk at audio frame cadence.
 
+> **Phase 10B.10 measured correction (docs/phase-10b.10-synthesis-results.md).** With the
+> insertion network implemented combinationally per cycle (one ring element inserted per cycle),
+> Yosys `ltp -noff` gives r2_tracker = 170 cells — ~3.8× the energy path (45) and the NEW critical
+> path; the "UNCHANGED" claim did NOT hold. At audio-rate clocks (1 sample/clk, 16 kHz ⇒ 62.5 µs
+> period) the margin remains ≥4 orders of magnitude; throughput is cycle-budget-bound (128 ≤ 256,
+> proven), not gate-depth-bound. The ~2.1k comb estimate is 4.3× LOW (measured ≈9.0k cells).
+> None of this changes functionality or the acceptance conclusions.
+
 ## 3. Interface & timing (spec §7 — mirrors frozen baseline handshake; nothing assumed beyond it)
 
 - Inputs: `clk, rst_n (sync, active-low), sample_valid, pcm_sample[15:0] signed` — identical
