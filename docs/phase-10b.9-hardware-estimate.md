@@ -25,6 +25,13 @@ comb modest. Area impact sky130-HD: FF-dominant, estimate +15k–25k µm² (≈1
 activity, duty already 1/256); (iii) drop full ring in favour of A2 only if FF pressure dominates.
 Any change must re-pass `tests/test_r2_bitexact.py` X-series equivalence.
 
+> **Phase 10B.11 measured correction (docs/phase-10b.11-sky130-results.md).** The 1.4–1.9× area
+> band is FALSIFIED: routed SKY130A fd_sc_hd gives ~30.0k stdcells / ~307k µm² stdcell area vs
+> the baseline's 2,721 / 23,641 µm² — ~11× cells, ~13× area (sequential alone 95.8k µm²; the FF
+> count estimate 4,370→measured 4,505 was right, but per-FF area in hd cells and the ~7.7k repair
+> buffers put the area multiplier far above the planning band). Register-file/SRAM substitution
+> (item i) is now the only semantics-free lever of the required magnitude.
+
 ## 2. Critical path
 
 Frame boundary burst (128-cycle window): per-cycle path = 31-bit compare + 31-bit mux (9-deep
