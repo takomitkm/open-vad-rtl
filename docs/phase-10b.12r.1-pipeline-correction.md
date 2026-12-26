@@ -4,6 +4,26 @@ Status: **COMPLETE — correction to Phase 10B.12R §1–§3 and §4.** No RTL m
 (`rtl/r2_vad.sv` SHA `260983b1…` pre/post), no frozen model change, no LibreLane run,
 no heldout access (SHA `25e6dd39…`), no E2/OpenRAM work. Baseline `cae8ce0` = origin (0/0).
 
+> **⚠ SUPERSEDED IN PART by Phase 10B.12R.2 — see `docs/phase-10b.12r.2-proof-corrections.md`.**
+> Four claims in THIS document were corrected there (history below preserved verbatim, do not
+> cite the original wording without the 12R.2 fix):
+> 1. **Theorem 1 proof (§1.2)** — the "dominating / monotone replacement" prose argument is
+>    replaced by an **exact multiset conservation** proof
+>    (`H ∪ {x} = H' ∪ {c}`, telescoping to `H(0) ∪ {x(0..N−1)} = H(N) ∪ {c(0..N−1)}`).
+> 2. **Post-drain tail is `T(N+1)`, not `T(N)` (§1.2)** — drain cycle N consumes `c_reg(N)=c(N−1)`,
+>    so the completed tail after the drain edge is
+>    `T(N+1) = Sort_{9−p}({c(0..N−1)} ∪ SENTINEL^{9−p})`; the "`T(N) = Sort_{9−p}({c(0)..c(N−1)})`"
+>    line below and the `Sort_9(H(N) ∪ T(N))` claim are off by one cycle (off-by-one confirmed
+>    numerically: the pre-drain form gives a wrong k-th).
+> 3. **Final k-th extraction (§2, §3)** — `floor_new = max(H[p−1], T(N+1)[8−p])`, i.e. **one
+>    31-bit comparator + one 2:1 mux**, NOT the "~8 compare levels / 9-element merge / ~30 cells /
+>    ~250–400 gates" top-of-9 network stated below.
+> 4. **`max_busy_cycles` (§6 gate 4)** — per `rtl/r2_vad.sv:205–212` it records `cnt_new` at the
+>    load edge (= PLANNED burst length), not measured busy cycles; a separate TB counter is
+>    specified in 12R.2 §5.
+> The cycle ledger counts (129/130) are unaffected; 12R.2 §4 gives the exact per-edge schedule
+> (schedules A/B) that supersedes the prose here.
+
 ## 0. What 10B.12R got wrong (explicitly preserved, not silently rewritten)
 
 10B.12R §1 claimed `carry[p]` depends on `L[p..8]` and concluded `II = S` for a single context,
@@ -82,6 +102,11 @@ element `x(N−1)` is read at cycle N−1, one DRAIN cycle N inserts `c(N−1)` 
 
 `H(N) = Sort_p(x(0..N−1))`, `T(N) = Sort_{9−p}({c(0)..c(N−1)})`.
 
+> **[CORRECTED in 12R.2 §2 — kept verbatim for history.]** The tail line above is off by one
+> cycle: drain cycle N consumes `c_reg(N) = c(N−1)`, so the invariant during the burst is
+> `T(t) = Sort_{9−p}({c(0..t−2)} ∪ SENTINEL^{9−p})` and the completed tail after the drain
+> edge is **`T(N+1)`**, not `T(N)`.
+
 Claim: `Sort_9({x(0..N−1)}) = Sort_9(H(N) ∪ T(N))`.
 *Proof.* Consider the standard insertion-sort recurrence over the full 9-entry table. At cycle i,
 the value displaced from the head partition when `c(i)` is carried out is `c(i)` itself: by
@@ -99,6 +124,11 @@ Taking the `(9−p)` smallest of `{c(0)..c(N−1)}` together with the `p` entrie
 exactly `Sort_9(C)` (since `H(N)`'s p entries are all ≤ every `c(i)` that ever originated from
 a completed head — by construction head entries are the p smallest of the prefix). Therefore
 `Sort_9(H(N) ∪ T(N)) = Sort_9(x(0..N−1))`, and `L[8]` after drain is the exact k-th. ∎
+
+> **[CORRECTED in 12R.2 §1 — kept verbatim for history.]** This "dominating / monotone
+> replacement" argument is informal and is replaced by an exact multiset conservation proof
+> (per-head identity `H ∪ {x} = H' ∪ {c}`, telescoped). The corrected claim reads
+> `Sort_9(H(N) ∪ T(N+1)) = Sort_9(SENTINEL^9 ∪ {x(0..N−1)})` — see items 1–2 in the header.
 
 **Computational verification**: exact Python model of the recurrence & the split schedule
 over 300 streams × p=2..7 = **1,800 checks (random + duplicate-heavy + 0/2³⁰ extremes),
@@ -138,6 +168,12 @@ compare-select cells, one extra cycle of latency if implemented as a separate cy
 `T` has 9−p entries, so `H∪T` has exactly 9 entries; extracting `L[8]` = 9-element maximum
 of this 9-element multiset ≈ `8` compare levels (NOT full sort). Latency: 1 extra drain cycle
 relative to baseline (129–130 vs 128 cycles/frame), both below the 256/500 budgets below.
+
+> **[CORRECTED in 12R.2 §3 — kept verbatim for history.]** The top-of-9 extraction is NOT an
+> 8-level maximum tree over 9 values. Because `H` and `T` are each internally sorted, the
+> exact k-th is `floor_new = max(H[p−1], T(N+1)[8−p])` — **one 31-bit comparator + one 2:1
+> mux** (~150–200 gates, not ~250–400). Two schedules (A: final max in drain cycle, 129 cycles;
+> B: separate decision cycle, 130 cycles) with exact edge tables are in 12R.2 §3–§4.
 
 ### 2.1 Two timing models — kept strictly separate
 
@@ -240,6 +276,9 @@ remains a separate, unapproved long-term macro study.
    warm-up vectors (golden tests 2a/2b/3a–3g).
 4. Throughput forensics: `overflow_sticky=0`, `max_busy_cycles ≤ 129–130`, no drain-overlap
    sticky, cycle ledger asserted on continuous worst-case input.
+   > **[CORRECTED in 12R.2 §5]** `max_busy_cycles` records `cnt_new` at the load edge
+   > (`rtl/r2_vad.sv:205–212`) — the PLANNED burst length, not measured busy cycles; the gate
+   > must use a separate TB counter over `running || draining || deciding` (≤130 A / ≤131 B).
 5. Formal P1–P8 re-instantiation on the updated done/drain timing.
 6. Generic synth ltp/cells/FFs vs baseline (13,529 cells / 4,509 FF / tracker ltp 170).
 7. SKY130A routed at 125 ns with the SAME config: sequential/comb/repair/stdcell/total placed
