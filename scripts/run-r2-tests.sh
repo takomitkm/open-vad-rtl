@@ -28,12 +28,13 @@ code=$?; echo "   thrs_exit=$code  $(grep -h 'thrs-unit failures' "$LOGD/r2-thrs
 [ $code -ne 0 ] && rc=1
 
 echo "== 4/8 cocotb frame-level differential (synthetic + sample recordings)"
-"$WS/tools/venv/bin/python" "$WS/tests/run_r2_cocotb.py" > "$LOGD/r2-cocotb.log" 2>&1
+R2_BUILD_TAG="${R2_BUILD_TAG:-regress}" \
+  "$WS/tools/venv/bin/python" "$WS/tests/run_r2_cocotb.py" > "$LOGD/r2-cocotb.log" 2>&1
 code=$?; echo "   cocotb_exit=$code  $(grep -h 'cocotb failures' "$LOGD/r2-cocotb.log")"
 [ $code -ne 0 ] && rc=1
 
 echo "== 5/8 cocotb TOP-LEVEL continuous stream (throughput + real sample)"
-R2_TOP="${R2_TOP:-sample}" R2_MAXF="${R2_MAXF:-300}" \
+R2_TOP="${R2_TOP:-sample}" R2_MAXF="${R2_MAXF:-300}" R2_BUILD_TAG="${R2_BUILD_TAG:-regress}" \
   "$WS/tools/venv/bin/python" "$WS/tests/run_r2_top.py" > "$LOGD/r2-top.log" 2>&1
 code=$?; echo "   top_exit=$code  $(grep -h 'top cocotb failures' "$LOGD/r2-top.log")"
 [ $code -ne 0 ] && rc=1
