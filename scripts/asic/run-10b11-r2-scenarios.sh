@@ -14,8 +14,14 @@ LL="${HOME}/workspace/_openvad_mig/librelane"
 if [ "$#" -gt 0 ]; then periods=("$@"); else periods=(20 50 100); fi
 GNUTIME=0
 if command -v /usr/bin/time >/dev/null 2>&1; then GNUTIME=1; fi
-: > "$LOGD/scenario-map.txt"
-: > "$LOGD/scenario-exits.txt"
+# append mode: scenario ledgers must survive re-invocations (11R added 125ns without
+# losing the 20/50/100 forensics). Old truncated-on-start behavior archived once.
+[ -f "$LOGD/scenario-map.txt.archived-init" ] || true
+if [ -f "$LOGD/scenario-map.txt" ] && [ ! -f "$LOGD/.append-mode" ]; then
+  cp "$LOGD/scenario-map.txt" "$LOGD/scenario-map.txt.archived-init"
+  cp "$LOGD/scenario-exits.txt" "$LOGD/scenario-exits.txt.archived-init"
+  touch "$LOGD/.append-mode"
+fi
 echo "git_head=$(git -C "$WS" rev-parse HEAD)" >> "$LOGD/scenario-exits.txt"
 for p in "${periods[@]}"; do
   before=$(ls "$CFGDIR/runs" 2>/dev/null | grep -E '^RUN_' | sort || true)
